@@ -1,0 +1,14 @@
+import { chromium } from "playwright-core";
+const b = await chromium.launch({ executablePath: "C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe", headless: true });
+const p = await b.newPage({ viewport: { width: 390, height: 844 } });
+await p.goto("http://localhost:5173/", { waitUntil: "networkidle" });
+await p.evaluate(() => localStorage.clear());
+await p.reload({ waitUntil: "networkidle" });
+await p.fill("#email", "mona@sunrise.clinic");
+await p.fill("#password", "1234");
+await p.click("button[type=submit]");
+await p.waitForTimeout(600);
+console.log("nav box", await p.locator("nav").evaluate((el) => ({ w: el.getBoundingClientRect().width, sw: el.scrollWidth, display: getComputedStyle(el).display, justify: getComputedStyle(el).justifyContent, overflow: getComputedStyle(el).overflowX })));
+const items = await p.locator("nav .nb, nav .sos").evaluateAll((els) => els.map((el) => ({ text: el.textContent.trim(), w: Math.round(el.getBoundingClientRect().width), flex: getComputedStyle(el).flex, min: getComputedStyle(el).minWidth, fs: getComputedStyle(el).fontSize })));
+console.log(items);
+await b.close();
