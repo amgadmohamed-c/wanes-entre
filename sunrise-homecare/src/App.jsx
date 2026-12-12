@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useEffect } from 'react';
 import { NAVS } from './data';
 import { useApp } from './store';
 import Login from './pages/Login';
@@ -31,16 +31,37 @@ const MAP = {
   ausr: AdminUsers, afin: AdminFinance, asaf: AdminSafety,
 };
 
+/* The page key drives both the transition and the document title. */
+function usePageKey(user, page) {
+  const nav = (user && NAVS[user.role]) || NAVS.patient;
+  const found = nav.find((n) => n[0] === page);
+  return { key: found ? page : nav[0][0], label: (found || nav[0])[1] };
+}
+
 function Page() {
   const { user, page } = useApp();
-  const nav = NAVS[user.role] || NAVS.patient;
-  const key = nav.some((n) => n[0] === page) ? page : nav[0][0];
+  const { key } = usePageKey(user, page);
   const Comp = MAP[key];
-  return <Comp />;
+  return (
+    <div className="page" key={key}>
+      <Comp />
+    </div>
+  );
 }
 
 export default function App() {
-  const { user } = useApp();
+  const { user, page } = useApp();
+  const label = usePageKey(user, page).label;
+
+  useEffect(() => {
+    if (!user) {
+      document.title = 'WANES — Care that feels closer.';
+      return;
+    }
+    const portal = user.role === 'patient' ? 'Homecare' : `${user.role[0].toUpperCase()}${user.role.slice(1)}`;
+    document.title = `${label} · ${portal} — WANES`;
+  }, [user, label]);
+
   if (!user) return <Login />;
 
   return (
@@ -48,7 +69,7 @@ export default function App() {
       <Blobs />
       <div className="app">
         <Nav />
-        <main>
+        <main className="main">
           <AccountBar />
           <Page />
         </main>

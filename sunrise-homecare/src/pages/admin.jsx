@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import { useApp } from '../store';
 import { Avatar } from '../components/art';
-import { Card, HD, PR, Badge, Row, Em, Stats, Chips, HBars, Bars } from '../components/ui';
+import { Card, HD, PR, Badge, Row, Em, Stats, Chips, HBars, Bars, Glyph } from '../components/ui';
 import { OUT, AGN, SN, WARN_SIGNS, QA_ITEMS, PRIVACY, CARETAKERS, LAB_TECHS, DELIVERY_STAFF, EQUIP_SELLERS } from '../data';
 
 const evTuple = (ic, tx, who, mine = 0) => [ic, tx, new Date().toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' }), who, mine];
@@ -17,10 +17,10 @@ export function AdminOverview() {
       <div className="top rise"><div><small>Admin · whole platform</small><h1 className="serif">Platform <em>overview</em></h1></div></div>
       <Stats
         items={[
-          { e: '📋', label: 'Cases today', value: total, bg: '#E4DBFF', count: true },
-          { e: '👩‍⚕️', label: 'Active nurses', value: 14, bg: '#D8F5EF' },
-          { e: '⏳', label: 'To verify', value: db.PV.length, bg: '#FFF1CC' },
-          { e: '🧑', label: 'Patients', value: 1248, bg: '#FFD9E0' },
+          { e: '📋', label: 'Cases today', value: total, bg: 'var(--lil)', count: true },
+          { e: '👩‍⚕️', label: 'Active nurses', value: 14, bg: 'var(--te-soft)' },
+          { e: '⏳', label: 'To verify', value: db.PV.length, bg: 'var(--go-soft)' },
+          { e: '🧑', label: 'Patients', value: 1248, bg: 'var(--red-soft)' },
         ]}
       />
       <div className="g2 rise" style={{ '--i': 2 }}>
@@ -35,11 +35,11 @@ export function AdminOverview() {
                 </div>
               </div>
             ))}
-            <Row style={{ marginTop: 'auto' }} art={<span style={{ fontSize: 22 }}>🧠</span>} title="Average triage time 2.4 min" sub="Agents overrode 1 of 12 AI suggestions" />
+            <Row style={{ marginTop: 'auto' }} art={<Em e="🧠" size={40} />} title="Average triage time 2.4 min" sub="Agents overrode 1 of 12 AI suggestions" />
           </div>
         </Card>
         <Card className="f" style={{ background: 'var(--lil)' }}>
-          <HD badge={<span className="star" style={{ background: 'var(--mi)', color: '#007F6C' }}>All roles</span>}>Live activity</HD>
+          <HD badge={<span className="star" style={{ background: 'var(--mi)', color: 'var(--te)' }}>All roles</span>}>Live activity</HD>
           <div className="today" style={{ height: 'auto', gap: 10 }}>
             {db.EV.slice(0, 7).map((e, i) => (
               <div className="it" key={i} style={{ cursor: 'default', flex: 0 }}>
@@ -72,10 +72,10 @@ export function AdminCases() {
       <div className="top rise"><div><small>Admin · hotline and cases</small><h1 className="serif">All <em>cases</em></h1></div></div>
       <Stats
         items={[
-          { e: '📋', label: 'Open cases', value: db.CS.length, bg: '#E4DBFF' },
-          { e: '🚨', label: 'Priority', value: db.CS.filter((c) => c[3]).length, bg: '#FFD9E0' },
-          { e: '📞', label: 'Calls today', value: 128, bg: '#FFF1CC' },
-          { e: '⚡', label: 'Answer time', value: '18 s', bg: '#D8F5EF' },
+          { e: '📋', label: 'Open cases', value: db.CS.length, bg: 'var(--lil)' },
+          { e: '🚨', label: 'Priority', value: db.CS.filter((c) => c[3]).length, bg: 'var(--red-soft)' },
+          { e: '📞', label: 'Calls today', value: 128, bg: 'var(--go-soft)' },
+          { e: '⚡', label: 'Answer time', value: '18 s', bg: 'var(--te-soft)' },
         ]}
       />
       <div className="g2 rise" style={{ '--i': 2 }}>
@@ -102,7 +102,7 @@ export function AdminCases() {
                       </button>
                       <button
                         className="ob"
-                        style={{ background: c[3] ? '#FFD9E0' : 'var(--line)' }}
+                        style={{ background: c[3] ? 'var(--red-soft)' : 'var(--line)' }}
                         onClick={() => updateCase(k, (x) => [...x.slice(0, 3), x[3] ? 0 : 1, ...x.slice(4)])}
                       >
                         {c[3] ? 'PRIORITY' : 'Normal'}
@@ -163,10 +163,10 @@ export function AdminOrders() {
       <div className="top rise"><div><small>Admin · medicine, labs, equipment</small><h1 className="serif">Order <em>control</em></h1></div></div>
       <Stats
         items={[
-          { e: '📦', label: 'Open orders', value: db.ORD.filter((o) => o.st < 3).length, bg: '#E4DBFF' },
-          { e: '✅', label: 'Delivered', value: db.ORD.filter((o) => o.st === 3).length, bg: '#D8F5EF' },
-          { e: '⚠️', label: 'Disputes', value: db.ORD.filter((o) => o.st === 4).length, bg: '#FFD9E0' },
-          { e: '💰', label: 'Value', value: `EGP ${db.ORD.reduce((a, o) => a + o.price, 0)}`, bg: '#FFF1CC' },
+          { e: '📦', label: 'Open orders', value: db.ORD.filter((o) => o.st < 3).length, bg: 'var(--lil)' },
+          { e: '✅', label: 'Delivered', value: db.ORD.filter((o) => o.st === 3).length, bg: 'var(--te-soft)' },
+          { e: '⚠️', label: 'Disputes', value: db.ORD.filter((o) => o.st === 4).length, bg: 'var(--red-soft)' },
+          { e: '💰', label: 'Value', value: `EGP ${db.ORD.reduce((a, o) => a + o.price, 0)}`, bg: 'var(--go-soft)' },
         ]}
       />
       <div className="g2 rise" style={{ '--i': 2 }}>
@@ -188,7 +188,7 @@ export function AdminOrders() {
                       {o.st < 3 && <button className="ob" style={{ background: 'var(--vi)', color: '#fff' }} onClick={() => advanceOrder(i)}>Advance</button>}
                       {o.st === 4 && (
                         <>
-                          <button className="ob" style={{ background: '#FFD9E0' }} onClick={() => advanceOrder(i, 'refund')}>Refund</button>
+                          <button className="ob" style={{ background: 'var(--red-soft)' }} onClick={() => advanceOrder(i, 'refund')}>Refund</button>
                           <button className="ob" style={{ background: 'var(--mi)' }} onClick={() => advanceOrder(i, 'resolve')}>Resolve</button>
                         </>
                       )}
@@ -207,7 +207,7 @@ export function AdminOrders() {
               colors={['var(--te)', 'var(--vi)', 'var(--co)']}
             />
           </Card>
-          <Card className="f" style={{ background: '#FFF1CC', color: '#1D1A3A' }}>
+          <Card className="f" style={{ background: 'var(--go-soft)', color: 'var(--ink)' }}>
             <HD>Delivery fee</HD>
             <div className="stp">
               <button onClick={() => changePrice('Delivery fee', -10)}>−</button>
@@ -239,7 +239,7 @@ export function AdminProviders() {
                   {p[3] ? <Avatar o={p[3]} size={48} /> : <div className="pv" style={{ background: 'var(--lil)' }}>{p[4]}</div>}
                   <div style={{ flex: 1 }}><b>{p[0]}</b><small>{p[1]} · {p[2]}</small></div>
                   <button className="ob" style={{ background: 'var(--mi)' }} onClick={() => verifyProvider(i, true)}>✓</button>
-                  <button className="ob" style={{ background: '#FFD9E0' }} onClick={() => verifyProvider(i, false)}>✕</button>
+                  <button className="ob" style={{ background: 'var(--red-soft)' }} onClick={() => verifyProvider(i, false)}>✕</button>
                 </div>
               ))}
               {!db.PV.length && (
@@ -255,13 +255,13 @@ export function AdminProviders() {
             {db.VF.map((v, i) => (
               <div className="ln" key={i}>
                 <span>{v[0]} <small style={{ color: 'var(--mut)' }}>· {v[1]}</small></span>
-                <b style={{ color: '#007F6C' }}>{v[2]}</b>
+                <b style={{ color: 'var(--te)' }}>{v[2]}</b>
               </div>
             ))}
           </Card>
         </div>
         <div className="col">
-          <Card className="f" style={{ background: '#FFF1CC', color: '#1D1A3A' }}>
+          <Card className="f" style={{ background: 'var(--go-soft)', color: 'var(--ink)' }}>
             <HD>Prices</HD>
             {Object.keys(db.PRC).map((k) => (
               <div className="qr" key={k} style={{ background: '#fff' }}>
@@ -325,7 +325,7 @@ export function AdminUsers() {
                   right={(
                     <>
                       <Badge tone={u.active ? 'n' : 'h'}>{u.active ? 'ACTIVE' : 'SUSPENDED'}</Badge>
-                      <button className="ob" style={{ background: u.active ? '#FFD9E0' : 'var(--mi)' }} onClick={() => toggleUser(i)}>
+                      <button className="ob" style={{ background: u.active ? 'var(--red-soft)' : 'var(--mi)' }} onClick={() => toggleUser(i)}>
                         {u.active ? 'Suspend' : 'Activate'}
                       </button>
                       <button className="ob" style={{ background: 'var(--lil)' }} onClick={() => toast(`Reset link sent to ${u.name}`)}>Reset</button>
@@ -380,10 +380,10 @@ export function AdminFinance() {
       <div className="top rise"><div><small>Admin · money</small><h1 className="serif">Finance and <em>payouts</em></h1></div></div>
       <Stats
         items={[
-          { e: '💰', label: 'Revenue · month', value: `EGP ${rt.toLocaleString()}`, bg: '#D8F5EF' },
-          { e: '⏳', label: 'Pending payouts', value: `EGP ${pending.toLocaleString()}`, bg: '#FFF1CC' },
-          { e: '🔁', label: 'Subscribers', value: subs, bg: '#E4DBFF' },
-          { e: '↩️', label: 'Refunds', value: db.ORD.filter((o) => o.st === 5).length, bg: '#FFD9E0' },
+          { e: '💰', label: 'Revenue · month', value: `EGP ${rt.toLocaleString()}`, bg: 'var(--te-soft)' },
+          { e: '⏳', label: 'Pending payouts', value: `EGP ${pending.toLocaleString()}`, bg: 'var(--go-soft)' },
+          { e: '🔁', label: 'Subscribers', value: subs, bg: 'var(--lil)' },
+          { e: '↩️', label: 'Refunds', value: db.ORD.filter((o) => o.st === 5).length, bg: 'var(--red-soft)' },
         ]}
       />
       <div className="g2 rise" style={{ '--i': 2 }}>
@@ -391,11 +391,11 @@ export function AdminFinance() {
           <HD>Revenue by service</HD>
           <HBars
             items={rv.map((x) => [x[0], x[1], `EGP ${x[1].toLocaleString()}`])}
-            colors={['var(--vi)', 'var(--te)', 'var(--co)', 'var(--go)', '#6BA8FF', '#C05AD6']}
+            colors={['var(--vi)', 'var(--te)', 'var(--co)', 'var(--go)', 'var(--vi-2)', 'var(--co-2)']}
           />
         </Card>
         <div className="col">
-          <Card className="f" style={{ background: '#FFF1CC', color: '#1D1A3A' }}>
+          <Card className="f" style={{ background: 'var(--go-soft)', color: 'var(--ink)' }}>
             <HD>Provider payouts</HD>
             <div className="ls">
               {db.PAYO.map((p, i) => (
@@ -449,7 +449,7 @@ export function AdminSafety() {
                 emit('🧠', `Admin turned AI routing ${SAF.ai ? 'off' : 'on'}`, 'Admin', 0);
               }}
             >
-              {SAF.ai ? '🟢 AI routing on' : '⚪ AI off · every case goes to a human'}
+              {SAF.ai ? <><span className="status-dot" /> AI routing on</> : <><span className="status-dot off" /> AI off · every case goes to a human</>}
             </button>
             <div className="qr">
               <Em e="👴" />
@@ -541,7 +541,7 @@ export function AdminSafety() {
               </div>
             </div>
           </Card>
-          <Card className="f" style={{ background: '#FFF1CC', color: '#1D1A3A' }}>
+          <Card className="f" style={{ background: 'var(--go-soft)', color: 'var(--ink)' }}>
             <HD>Audit log</HD>
             <div className="ls">
               {db.EV.slice(0, 6).map((e, i) => (
@@ -580,10 +580,10 @@ export function AdminOperations() {
       <Stats
         cols={4}
         items={[
-          { e: '🤝', label: 'Caretakers on duty', value: CARETAKERS.length, bg: '#E4DBFF' },
-          { e: '🧪', label: 'Lab technicians', value: LAB_TECHS.length, bg: '#FFF1CC' },
-          { e: '🛵', label: 'Deliveries in progress', value: DELIVERY_STAFF.length, bg: '#D8F5EF' },
-          { e: '🦽', label: 'Equipment sellers', value: EQUIP_SELLERS.length, bg: '#DDEBFF' },
+          { e: '🤝', label: 'Caretakers on duty', value: CARETAKERS.length, bg: 'var(--lil)' },
+          { e: '🧪', label: 'Lab technicians', value: LAB_TECHS.length, bg: 'var(--go-soft)' },
+          { e: '🛵', label: 'Deliveries in progress', value: DELIVERY_STAFF.length, bg: 'var(--te-soft)' },
+          { e: '🦽', label: 'Equipment sellers', value: EQUIP_SELLERS.length, bg: 'var(--lil)' },
         ]}
       />
 
@@ -595,7 +595,7 @@ export function AdminOperations() {
             className={`ops-tab ${tab === t.id ? 'on' : ''}`}
             onClick={() => setTab(t.id)}
           >
-            <span>{t.icon}</span>
+            <span className="ops-tab-icon"><Glyph e={t.icon} size={18} /></span>
             {t.label}
           </button>
         ))}
@@ -668,7 +668,7 @@ export function AdminOperations() {
           <div className="ops-list">
             {EQUIP_SELLERS.map((s) => (
               <div className="ops-row" key={s.n}>
-                <span className="ops-icon">{s.icon}</span>
+                <span className="ops-icon"><Glyph e={s.icon} size={22} /></span>
                 <div className="ops-main">
                   <b>{s.n}</b>
                   <small>{s.items}</small>

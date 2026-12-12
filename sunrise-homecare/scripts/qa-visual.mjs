@@ -24,24 +24,24 @@ const shot = async (name) => {
   await page.screenshot({ path: `shots/${name}.png`, fullPage: true });
 };
 
-await login('mona@sunrise.clinic');
-await nav('Triage');
-await shot('qa-triage');
-await nav('Visits');
-await shot('qa-visits');
+await login('mona@wanes.health');
+await nav('Care line');
+await shot('qa-careline');
+await nav('Homecare');
+await shot('qa-homecare');
 
 await page.setViewportSize({ width: 390, height: 844 });
-for (const label of ['Home', 'Triage', 'Care', 'Visits', 'Orders']) {
+for (const label of ['Home', 'Care line', 'Consult', 'Homecare', 'Labs & shop']) {
   await nav(label);
   const w = await page.evaluate(() => document.documentElement.scrollWidth);
   console.log(`mobile ${label}: scrollWidth=${w}`);
-  await page.screenshot({ path: `shots/qa-mobile-${label.toLowerCase()}.png`, fullPage: true });
+  await page.screenshot({ path: `shots/qa-mobile-${label.toLowerCase().replace(/[^a-z]+/g, '-')}.png`, fullPage: true });
 }
 
 await page.setViewportSize({ width: 1440, height: 1000 });
 await page.locator('.roles button.rl', { hasText: 'Sign out' }).click();
 await page.waitForTimeout(300);
-await login('admin@sunrise.clinic');
+await login('admin@wanes.health');
 await nav('Operations');
 for (const tab of ['Lab technicians', 'Medical delivery', 'Equipment sellers']) {
   await page.locator('.ops-tab', { hasText: tab }).click();

@@ -1,10 +1,12 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { useApp } from '../store';
-import { Avatar } from '../components/art';
-import { Card, HD, PR, Badge, Row, Em, Chips, Journey, Track, CountUp } from '../components/ui';
+import { Avatar, EquipmentArt, Icon, ServiceIcon } from '../components/art';
 import {
-  SV, EQ, TP, PLAN_FEATURES, PLAN_BG, MSG, MP, CARETAKERS, CARE_REVIEWS,
-  WARN_SIGNS, LAB_TECHS, DELIVERY_STAFF, EQUIP_SELLERS,
+  Card, HD, PR, Badge, Row, Em, Chips, Journey, Track, CountUp, Top, Note, Progress, Section, Meta,
+} from '../components/ui';
+import {
+  PROVIDER_META, SERVICE_CATALOG, CARETAKERS, CARE_REVIEWS, WARN_SIGNS,
+  LAB_TECHS, DELIVERY_STAFF, EQUIP_SELLERS, EQUIPMENT, MP, MSG, TP, PLAN_FEATURES, PLAN_BG,
 } from '../data';
 
 /* ---------------- Home ---------------- */
@@ -15,49 +17,59 @@ export function PatientHome() {
   const booked = JI >= 2;
 
   const today = [
-    ['💗', 'Not feeling well?', 'Start the AI symptom check', '#F3EEFF', () => openTri()],
-    ['💊', 'Medicine refill due', 'Confirm before Tuesday', '#FFF4E5', () => go('orders')],
-    ['🧪', 'Blood test result ready', 'Care Lab · view report', '#EDF3FF', () => go('rec')],
+    { icon: 'heart', title: 'Not feeling well?', sub: 'Start the AI symptom check', bg: 'var(--lil)', run: () => openTri() },
+    { icon: 'pill', title: 'Medicine refill due', sub: 'Confirm before Tuesday', bg: 'var(--go-soft)', run: () => go('orders') },
+    { icon: 'flask', title: 'Blood test result ready', sub: 'Care Lab · view report', bg: 'var(--b1)', run: () => go('rec') },
   ];
 
   return (
-    <section className="pg on" id="home">
-      <div className="top rise">
-        <div>
-          <small>Mona Said · 72 · Family plan</small>
-          <h1 className="serif">Good morning, <em>Mona</em></h1>
-        </div>
-        <div className="sp" />
-        <div className="pill pro">Search doctors, medicines, services…</div>
-        <button type="button" className="ib" aria-label="Notifications">🔔<i /></button>
-        <Avatar o={{ ...MP, id: 'me' }} size={54} />
-      </div>
+    <section className="pg" id="home">
+      <Top
+        small="Mona Said · 72 · Family plan"
+        title="Good morning,"
+        em="Mona"
+        right={(
+          <div className="top-person">
+            <Badge tone="n"><span className="live-dot" /> Care line open</Badge>
+            <Avatar o={{ ...MP, id: 'me' }} size={50} />
+          </div>
+        )}
+      />
 
-      <div className="hero-pro rise" style={{ '--i': 1 }}>
-        <div className="hero-copy">
-          <span className="hero-kicker"><i /> 24/7 urgent & care line</span>
+      <div className="home-hero rise" style={{ '--i': 1 }}>
+        <div className="home-hero-copy">
+          <span className="hero-kicker"><i /> 24/7 urgent &amp; care line</span>
           <div className="hotline-row">
             <span className="hotline-number">123</span>
-            <a className="hotline-call" href="tel:123">📞 Call now</a>
+            <a className="hotline-call" href="tel:123"><Icon name="phone" size={17} /> Call now</a>
           </div>
           <h2 className="serif">Serious care, one call away.</h2>
-          <p>Call the hotline or let our AI care agent assess the symptoms. A clinician reviews every urgent case before care is arranged.</p>
+          <p>
+            Call the hotline or let our AI care agent assess the symptoms. A clinician reviews
+            every urgent case before care is arranged.
+          </p>
           <div className="hero-actions">
-            <a className="btn b-co" href="tel:123">Call the hotline</a>
-            <button className="btn hero-ghost" onClick={() => openTri()}>Start AI symptom check</button>
-            <button className="btn hero-ghost" onClick={() => go('care')}>Talk to a doctor</button>
+            <a className="btn b-co" href="tel:123"><Icon name="phone" size={17} /> Call the hotline</a>
+            <button type="button" className="btn hero-ghost" onClick={() => openTri()}>Start symptom check</button>
+            <button type="button" className="btn hero-ghost" onClick={() => go('care')}>Talk to a doctor</button>
           </div>
         </div>
 
         <aside className="ai-panel">
           <div className="ai-status"><span className="ai-dot" /> AI care agent · online</div>
-          <h3>How the agent works</h3>
+          <h3 className="serif">How the agent works</h3>
           <div className="ai-steps">
-            <div className="ai-step"><i>1</i><div><b>Describe the symptoms</b><small>Four short questions, no forms to fill.</small></div></div>
-            <div className="ai-step"><i>2</i><div><b>Warning signs are checked</b><small>If something is urgent, we tell you to call 123 immediately.</small></div></div>
-            <div className="ai-step"><i>3</i><div><b>The right team is arranged</b><small>A coordinator confirms a doctor, caretaker or self-care plan.</small></div></div>
+            {[
+              ['Describe the symptoms', 'Four short questions, no forms to fill.'],
+              ['Warning signs are checked', 'If something is urgent, we tell you to call 123 immediately.'],
+              ['The right team is arranged', 'A coordinator confirms a doctor, caretaker or self-care plan.'],
+            ].map(([title, sub], i) => (
+              <div className="ai-step" key={title}><i>{i + 1}</i><div><b>{title}</b><small>{sub}</small></div></div>
+            ))}
           </div>
-          <button className="btn ai-launch" onClick={() => openTri()}>Describe your symptoms →</button>
+          <button type="button" className="btn ai-launch" onClick={() => openTri()}>
+            Describe your symptoms <Icon name="arrow" size={16} />
+          </button>
           <small className="ai-note">The AI suggests. A clinician decides. You can always call 123.</small>
         </aside>
 
@@ -72,123 +84,121 @@ export function PatientHome() {
         <Card className="f status-card">
           <div className="hd">
             <div>
-              <h3 className="serif" style={{ margin: 0 }}>{booked ? 'Your caretaker today' : 'No caretaker booked yet'}</h3>
+              <h3 className="serif">{booked ? 'Your caretaker today' : 'No caretaker booked yet'}</h3>
               <small className="muted">{booked ? `Elderly sitting · ${S.ctFrom} – ${S.ctTo}` : 'Elderly sitting from EGP 120 / hour'}</small>
             </div>
             <div className="sp" />
-            <Badge tone="n">{booked ? 'With you' : 'Available'}</Badge>
+            <Badge tone={booked ? 'n' : 'c'}>{booked ? 'With you' : 'Available'}</Badge>
+          </div>
+          <div className="caretaker-row">
+            <Avatar o={caretaker.o} size={72} />
+            <div className="cr-copy">
+              <b>{caretaker.n}</b>
+              <small>{booked ? `${caretaker.s} · ★ ${caretaker.r}` : `Recommended · ${caretaker.s} · ★ ${caretaker.r}`}</small>
+            </div>
+            <b className="mono cr-rate">{booked ? `${S.ctFrom} – ${S.ctTo}` : `EGP ${caretaker.rate}/hr`}</b>
           </div>
           {booked ? (
             <>
-              <div className="caretaker-row">
-                <Avatar o={caretaker.o} size={72} />
-                <div style={{ flex: 1 }}>
-                  <b>{caretaker.n}</b>
-                  <small>{caretaker.s} · ★ {caretaker.r}</small>
-                </div>
-                <b className="mono" style={{ color: 'var(--vi)' }}>{S.ctFrom} – {S.ctTo}</b>
-              </div>
-              <Track avatar={<Avatar o={caretaker.o} size={54} />} />
+              <Track avatar={<Avatar o={caretaker.o} size={50} />} />
               <div className="steps">
-                <span className="d">✓ Confirmed</span>
-                <span className="d">✓ Assigned</span>
-                <span className="d">● With you</span>
+                <span className="d">Confirmed</span>
+                <span className="d">Assigned</span>
+                <span className="d">With you</span>
                 <span>Review</span>
               </div>
             </>
           ) : (
-            <>
-              <div className="caretaker-row">
-                <Avatar o={caretaker.o} size={72} />
-                <div style={{ flex: 1 }}>
-                  <b>{caretaker.n}</b>
-                  <small>Recommended · {caretaker.s} · ★ {caretaker.r}</small>
-                </div>
-                <b className="mono" style={{ color: 'var(--vi)' }}>EGP {caretaker.rate}/hr</b>
-              </div>
-              <button className="btn b-vi online-cta" onClick={() => go('visits')}>Book a caretaker →</button>
-            </>
+            <button type="button" className="btn b-vi online-cta" onClick={() => go('visits')}>
+              Book a caretaker <Icon name="arrow" size={16} />
+            </button>
           )}
         </Card>
 
         <Card className="f plan-card">
-          <div className="hd"><h3 className="serif" style={{ margin: 0 }}>Family plan</h3><div className="sp" /><Badge tone="n">Active</Badge></div>
+          <div className="hd">
+            <h3 className="serif">Family plan</h3>
+            <div className="sp" />
+            <Badge tone="n">Active</Badge>
+          </div>
           <div className="plan-numbers">
             <div><b>12</b><small>care hours left</small></div>
             <div><b>4</b><small>family members</small></div>
           </div>
-          <div className="mer"><b /></div>
+          <Progress value={12} max={24} tone="violet" label="Care hours remaining" />
           <div className="plan-foot">
             <span>Renews 1 January</span>
-            <button type="button" className="link-btn" onClick={() => go('plans')}>Manage plan →</button>
+            <button type="button" className="link-btn" onClick={() => go('plans')}>Manage plan <Icon name="arrow" size={14} /></button>
           </div>
         </Card>
       </div>
 
-      <div className="section-head rise" style={{ '--i': 3 }}>
-        <div>
-          <h2 className="serif">Core services</h2>
-          <p>Choose the support you need. Every booking is reviewed by our care team.</p>
-        </div>
-      </div>
+      <Section
+        eyebrow="One ecosystem"
+        title="Care built around the family"
+        sub="Every service joins the same record, the same team and the same care plan."
+      />
 
-      <div className="core-services rise" style={{ '--i': 3 }}>
-        <button type="button" className="core-card core-card-main" onClick={() => go('visits')}>
-          <span className="core-badge">Core service</span>
-          <div className="core-icon">🤝</div>
-          <h3>Elderly care & sitting</h3>
-          <p>Book a trained caretaker by the hour. Choose the same caretaker for every visit so care feels familiar.</p>
-          <div className="core-meta"><span>From EGP 120 / hour</span><b>Book care →</b></div>
-        </button>
-        <button type="button" className="core-card" onClick={() => go('care')}>
-          <div className="core-icon">🩺</div>
-          <h3>Online doctor</h3>
-          <p>Secure video or chat consultation with a doctor, usually within minutes.</p>
-          <div className="core-meta"><span>180+ doctors online</span><b>Start →</b></div>
-        </button>
-      </div>
-
-      <div className="service-grid rise" style={{ '--i': 4 }}>
-        {SV.filter((s) => s[1] !== 'Caretaker' && s[1] !== 'Online doctor').map((s) => (
-          <button key={s[1]} type="button" className="service-card" onClick={() => go(s[4])}>
-            <span className="service-icon">{s[0]}</span>
-            <b>{s[1]}</b>
-            <small>{s[2]}</small>
+      <div className="service-tiles rise" style={{ '--i': 3 }}>
+        {SERVICE_CATALOG.map((s, i) => (
+          <button
+            type="button"
+            key={s.id}
+            className={`service-tile tone-${s.tone} ${s.size || ''}`}
+            style={{ '--i': i }}
+            onClick={() => go(s.route)}
+          >
+            <span className="service-tile-top">
+              <ServiceIcon name={s.icon} size={24} />
+              <span className="service-kicker">{s.kicker}</span>
+            </span>
+            <b>{s.title}</b>
+            <small>{s.desc}</small>
+            <span className="service-price">{s.price}<Icon name="arrow" size={15} /></span>
           </button>
         ))}
       </div>
 
-      <div className="bot rise" style={{ '--i': 5 }}>
-        <div>
-          <div className="section-head"><div><h3 className="serif">Doctors available online</h3><p>Video or chat · no home visits</p></div></div>
-          <div className="docs">
+      <div className="home-bottom rise" style={{ '--i': 4 }}>
+        <Card className="f">
+          <HD badge={<Badge tone="n">Video or chat</Badge>}>Doctors available online</HD>
+          <div className="provider-strip">
             {providers.filter((p) => p.k === 'Doctor').slice(0, 3).map((p) => (
-              <div className="doc" key={p.id}>
-                <Avatar o={p} size={96} />
-                <b>{p.n}</b>
-                <small>{p.s}</small>
-                <span className="star">★ {p.r}</span>
-                <button className="btn b-vi" onClick={() => openBook(p)}>Online · {p.t[0]} · EGP {p.p}</button>
+              <div className="mini-provider" key={p.id}>
+                <Avatar o={p} size={64} />
+                <div className="mp-copy">
+                  <b>{p.n}</b>
+                  <small>{p.s}</small>
+                  <span className="stars">★ {p.r} · {PROVIDER_META[p.id]?.exp || 8} yrs</span>
+                </div>
+                <button type="button" className="btn b-vi mp-btn" onClick={() => openBook(p)}>
+                  Book · EGP {p.p}
+                </button>
               </div>
             ))}
           </div>
-        </div>
-        <div>
-          <div className="section-head"><div><h3 className="serif">Today</h3></div></div>
-          <div className="today">
+        </Card>
+
+        <Card className="f">
+          <HD badge={<span className="badge-soft">Today</span>}>For you</HD>
+          <div className="today-list">
             {today.map((t) => (
-              <div className="it" key={t[1]} onClick={t[4]}>
-                <div className="ic" style={{ background: t[3] }}>{t[0]}</div>
-                <div><b>{t[1]}</b><small>{t[2]}</small></div>
-              </div>
+              <button type="button" className="today-item" key={t.title} onClick={t.run}>
+                <span className="ti-icon" style={{ background: t.bg }}><Icon name={t.icon} size={20} /></span>
+                <span className="ti-copy"><b>{t.title}</b><small>{t.sub}</small></span>
+                <Icon name="chevron" size={16} />
+              </button>
             ))}
           </div>
-        </div>
+          <Note tone="lavender" icon="shield">
+            Your care team can see every request you make here — no need to repeat your story.
+          </Note>
+        </Card>
       </div>
 
-      <Card className="rise" style={{ '--i': 6 }}>
-        <HD badge={<span className="star">Triage · doctors · caretakers · pharmacy</span>}>Case HC-1042 timeline</HD>
-        <div className="tlg" style={{ marginTop: 16 }}>
+      <Card className="rise" style={{ '--i': 5 }}>
+        <HD badge={<span className="badge-soft">Triage · doctors · caretakers · pharmacy</span>}>Case HC-1042 timeline</HD>
+        <div className="timeline">
           {EV.filter((e) => e[4]).slice(0, 6).map((e, i) => (
             <Row key={i} art={<Em e={e[0]} />} title={e[1]} sub={`${e[2]} · ${e[3]}`} />
           ))}
@@ -203,46 +213,45 @@ export function PatientTriage() {
   const { db, openTri, openSos } = useApp();
 
   return (
-    <section className="pg on" id="tri">
-      <div className="top rise">
-        <div>
-          <small>Care line · open 24 hours</small>
-          <h1 className="serif">Tell us what is <em>happening</em></h1>
-        </div>
-        <div className="sp" />
-        <Badge tone="n">● Line open now</Badge>
-      </div>
+    <section className="pg" id="tri">
+      <Top
+        small="Care line · open 24 hours"
+        title="Tell us what is"
+        em="happening"
+        right={<Badge tone="n"><span className="live-dot" /> Line open now</Badge>}
+      />
 
-      <div className="triage-hero rise" style={{ '--i': 1 }}>
-        <div className="triage-call">
+      <div className="careline-hero rise" style={{ '--i': 1 }}>
+        <div className="careline-call">
           <span className="hero-kicker"><i /> Urgent? Do not wait</span>
           <div className="hotline-row">
             <span className="hotline-number">123</span>
-            <a className="hotline-call" href="tel:123">📞 Call the hotline</a>
+            <a className="hotline-call" href="tel:123"><Icon name="phone" size={17} /> Call the hotline</a>
           </div>
           <h2 className="serif">A clinician answers, day or night.</h2>
           <p>Call 123 for anything urgent. A care coordinator stays with you until the right team is arranged.</p>
           <div className="hero-actions">
-            <a className="btn b-co" href="tel:123">Call 123 now</a>
-            <button className="btn hero-ghost" onClick={openSos}>Emergency guidance</button>
+            <a className="btn b-em" href="tel:123"><Icon name="phone" size={17} /> Call 123 now</a>
+            <button type="button" className="btn hero-ghost" onClick={openSos}>Emergency guidance</button>
           </div>
         </div>
 
-        <div className="triage-agent">
+        <div className="careline-agent">
           <div className="ai-status"><span className="ai-dot" /> AI care agent · ready</div>
           <h3 className="serif">Prefer to type?</h3>
           <p>The agent asks four short questions, checks for warning signs and passes urgent cases straight to a clinician.</p>
-          <button className="btn b-vi" onClick={() => openTri()}>Start the symptom check →</button>
+          <button type="button" className="btn b-vi" onClick={() => openTri()}>
+            Start the symptom check <Icon name="arrow" size={16} />
+          </button>
           <small className="ai-note">About 2 minutes. No forms, no waiting room.</small>
         </div>
       </div>
 
-      <div className="section-head rise" style={{ '--i': 2 }}>
-        <div>
-          <h2 className="serif">How your call is handled</h2>
-          <p>One clear path from first contact to the right care.</p>
-        </div>
-      </div>
+      <Section
+        eyebrow="One clear path"
+        title="How your call is handled"
+        sub="From first contact to the right care, with a clinician in the loop."
+      />
 
       <div className="steps-pro rise" style={{ '--i': 3 }}>
         {[
@@ -262,13 +271,17 @@ export function PatientTriage() {
       <Card className="warn-card rise" style={{ '--i': 4 }}>
         <HD badge={<Badge tone="h">Call 123 immediately</Badge>}>Warning signs that should not wait</HD>
         <div className="warn-grid">
-          {WARN_SIGNS.map((w) => <span key={w} className="warn-item">● {w}</span>)}
+          {WARN_SIGNS.map((w) => (
+            <span key={w} className="warn-item"><Icon name="alert" size={16} /> {w}</span>
+          ))}
         </div>
-        <p className="warn-note">If you notice any of these, call the hotline now and stay with the person. Do not wait for an online answer.</p>
+        <Note tone="coral" icon="phone">
+          If you notice any of these, call the hotline now and stay with the person. Do not wait for an online answer.
+        </Note>
       </Card>
 
       <Card className="rise" style={{ '--i': 5 }}>
-        <HD badge={<span className="star">Case HC-1042 · updated live</span>}>Your care right now</HD>
+        <HD badge={<span className="badge-soft">Case HC-1042 · updated live</span>}>Your care right now</HD>
         <Journey index={db.JI} />
       </Card>
     </section>
@@ -323,26 +336,24 @@ export function PatientCare() {
   const doctors = db.providers.filter((p) => p.k === 'Doctor');
 
   return (
-    <section className="pg on" id="care">
-      <div className="top rise">
-        <div>
-          <small>Online consultations · video or chat</small>
-          <h1 className="serif">A doctor, <em>without the trip</em></h1>
-        </div>
-        <div className="sp" />
-        <Badge tone="n">180+ doctors online</Badge>
-      </div>
+    <section className="pg" id="care">
+      <Top
+        small="Online consultations · video or chat"
+        title="A doctor,"
+        em="without the trip"
+        right={<Badge tone="n">180+ doctors online</Badge>}
+      />
 
       <div className="g2 rise" style={{ '--i': 1 }}>
         <Card className="f chat-card">
           <div className="hd">
-            <Avatar o={db.providers[0]} size={64} />
-            <div>
-              <b style={{ fontSize: 20 }}>Dr. Nour Adel</b>
-              <small className="muted">Internal medicine · online now</small>
+            <Avatar o={db.providers[0]} size={58} />
+            <div className="chat-doctor">
+              <b>Dr. Nour Adel</b>
+              <small><span className="live-dot" /> Internal medicine · online now</small>
             </div>
             <div className="sp" />
-            <Badge tone="n">● In consultation</Badge>
+            <Badge tone="n">In consultation</Badge>
           </div>
           <div className="chat" ref={chatRef}>
             {msgs.map((m, i) => <div key={i} className={`m ${m.who}`}>{m.text}</div>)}
@@ -350,12 +361,12 @@ export function PatientCare() {
           </div>
           {showRx && (
             <div className="rx">
-              <div style={{ flex: 1, minWidth: 180 }}>
-                <b>Summary · prescription · tests · remarks</b><br />
-                {db.RS.map((r) => r[0]).join(', ')} · {db.TESTS.join(', ')}
+              <div className="rx-copy">
+                <b><Icon name="file" size={15} /> Summary · prescription · tests</b>
+                <small>{db.RS.map((r) => r[0]).join(', ')} · {db.TESTS.join(', ')}</small>
               </div>
-              <button className="ob" style={{ background: '#fff' }} onClick={() => go('orders')}>💊 To pharmacy</button>
-              <button className="ob" style={{ background: '#fff' }} onClick={() => go('orders')}>🧪 Book test</button>
+              <button type="button" className="ob" onClick={() => go('orders')}><Icon name="pill" size={15} /> Pharmacy</button>
+              <button type="button" className="ob" onClick={() => go('orders')}><Icon name="flask" size={15} /> Book test</button>
             </div>
           )}
           <div className="chat-input">
@@ -366,16 +377,18 @@ export function PatientCare() {
               onChange={(e) => setInput(e.target.value)}
               onKeyDown={(e) => { if (e.key === 'Enter') send(); }}
             />
-            <button className="btn b-vi" onClick={send}>Send</button>
+            <button type="button" className="btn b-vi" onClick={send}>
+              Send <Icon name="send" size={16} />
+            </button>
           </div>
         </Card>
 
         <Card className="f online-book">
           <HD badge={<PR tone="c">ONLINE ONLY</PR>}>Book a consultation</HD>
           <Row
-            art={<Avatar o={db.providers[1]} size={64} />}
+            art={<Avatar o={db.providers[1]} size={58} />}
             title="Dr. Omar Samy"
-            sub="Family medicine · video or chat · 20 minutes"
+            sub={`Family medicine · video or chat · ★ ${db.providers[1].r}`}
           />
           <div className="field-block">
             <b>Choose a day</b>
@@ -385,31 +398,38 @@ export function PatientCare() {
             <b>Choose a time</b>
             <Chips options={['6:30 pm', '7:15 pm', '8:00 pm']} value={slot} onPick={setSlot} />
           </div>
-          <div className="online-note">
+          <Note tone="violet" icon="video">
             <b>No home visits.</b> All doctor consultations are online. A caretaker can be sent home when hands-on help is needed.
-          </div>
-          <button className="btn b-vi online-cta" onClick={() => bookClinic('Online', day, slot)}>
+          </Note>
+          <button type="button" className="btn b-vi online-cta" onClick={() => bookClinic('Online', day, slot)}>
             Confirm online consultation · EGP 200
+            <Icon name="arrow" size={16} />
           </button>
         </Card>
       </div>
 
-      <div className="section-head rise" style={{ '--i': 2 }}>
-        <div>
-          <h2 className="serif">Doctors available online</h2>
-          <p>Every doctor is licensed and verified by Sunrise Clinic.</p>
-        </div>
-      </div>
+      <Section
+        eyebrow="Verified network"
+        title="Doctors available online"
+        sub="Every doctor is licensed and verified by WANES."
+      />
 
       <div className="grid3 rise" style={{ '--i': 3 }}>
         {doctors.map((p) => (
           <div className="doc" key={p.id}>
-            <Avatar o={p} size={104} />
+            <div className="doc-top">
+              <Avatar o={p} size={96} />
+              <span className="doc-badge">★ {p.r}</span>
+            </div>
             <b>{p.n}</b>
             <small>{p.s}</small>
-            <span className="star">★ {p.r}</span>
-            <span className="doc-mode">📹 Video or 💬 chat</span>
-            <button className="btn b-vi" onClick={() => openBook(p)}>Book {p.t[0]} · EGP {p.p}</button>
+            <div className="doc-meta">
+              <span><Icon name="video" size={14} /> Video or chat</span>
+              <span><Icon name="clock" size={14} /> {p.t[0]}</span>
+            </div>
+            <button type="button" className="btn b-vi" onClick={() => openBook(p)}>
+              Book {p.t[0]} · EGP {p.p}
+            </button>
           </div>
         ))}
       </div>
@@ -428,7 +448,7 @@ const toHour = (v) => {
 };
 
 export function PatientVisits() {
-  const { db, setForm, bookCaretaker, toast } = useApp();
+  const { db, setForm, bookCaretaker, toast, setSheet } = useApp();
   const S = db.S;
   const [day, setDay] = useState('Sat');
   const [rating, setRating] = useState(5);
@@ -448,15 +468,13 @@ export function PatientVisits() {
   };
 
   return (
-    <section className="pg on" id="visits">
-      <div className="top rise">
-        <div>
-          <small>Home care · core service</small>
-          <h1 className="serif">Elderly care & <em>sitting</em></h1>
-        </div>
-        <div className="sp" />
-        <Badge tone="n">From EGP 120 / hour</Badge>
-      </div>
+    <section className="pg" id="visits">
+      <Top
+        small="Home care · core service"
+        title="Elderly care &"
+        em="sitting"
+        right={<Badge tone="c">From EGP 120 / hour</Badge>}
+      />
 
       <div className="care-hero rise" style={{ '--i': 1 }}>
         <div className="care-hero-copy">
@@ -473,10 +491,17 @@ export function PatientVisits() {
           </div>
         </div>
         <div className="care-hero-side">
-          <Avatar o={selected.o} size={104} />
+          <Avatar o={selected.o} size={100} />
           <b>{selected.n}</b>
           <small>{selected.s}</small>
           <span className="care-rate">EGP {selected.rate} / hour</span>
+          <button
+            type="button"
+            className="link-btn"
+            onClick={() => setSheet({ kind: 'profile', caretaker: selected })}
+          >
+            View full profile <Icon name="arrow" size={14} />
+          </button>
         </div>
       </div>
 
@@ -485,20 +510,29 @@ export function PatientVisits() {
           <HD badge={<Badge tone="n">Step 1</Badge>}>Choose your caretaker</HD>
           <div className="caretaker-grid">
             {CARETAKERS.map((c) => (
-              <button
+              <div
                 key={c.id}
-                type="button"
+                role="button"
+                tabIndex={0}
                 className={`caretaker-card ${S.ct === c.id ? 'on' : ''}`}
                 onClick={() => setForm({ ct: c.id })}
+                onKeyDown={(e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); setForm({ ct: c.id }); } }}
               >
-                <Avatar o={c.o} size={64} />
+                <Avatar o={c.o} size={60} />
                 <div className="caretaker-info">
                   <b>{c.n}</b>
                   <small>{c.s}</small>
                   <span>{c.exp} years · ★ {c.r}</span>
+                  <button
+                    type="button"
+                    className="mini-link"
+                    onClick={(e) => { e.stopPropagation(); setSheet({ kind: 'profile', caretaker: c }); }}
+                  >
+                    Profile
+                  </button>
                 </div>
-                <span className="caretaker-rate">EGP {c.rate}/hr</span>
-              </button>
+                <span className="caretaker-rate">EGP {c.rate}<small>/hr</small></span>
+              </div>
             ))}
           </div>
           <small className="muted">Not sure who to choose? The care team matches you with the right caretaker.</small>
@@ -536,10 +570,12 @@ export function PatientVisits() {
             </div>
           </div>
           <button
+            type="button"
             className="btn b-vi online-cta"
             onClick={() => bookCaretaker(selected, S.ctFrom, S.ctTo, hours, S.ctSame)}
           >
             Book {hours} hour{hours > 1 ? 's' : ''} · EGP {total}
+            <Icon name="arrow" size={16} />
           </button>
           <small className="muted">No payment now. The care team confirms before the visit.</small>
         </Card>
@@ -559,6 +595,7 @@ export function PatientVisits() {
               checked={!!S.ctSame}
               onChange={(e) => setForm({ ctSame: e.target.checked })}
             />
+            <span className="switch" aria-hidden="true" />
             <div>
               <b>Keep the same caretaker for every visit</b>
               <small>{S.ctSame ? `On · ${selected.n} will be requested for all visits` : 'Off · the first available caretaker is assigned'}</small>
@@ -566,34 +603,34 @@ export function PatientVisits() {
           </label>
         </div>
         <div className="continuity-points">
-          <div><i>✓</i><div><b>Familiar routine</b><small>No repeating the same instructions.</small></div></div>
-          <div><i>✓</i><div><b>Continuity of notes</b><small>One caretaker follows the whole plan.</small></div></div>
-          <div><i>✓</i><div><b>Better for memory care</b><small>Especially helpful for dementia and confusion.</small></div></div>
+          <div><i><Icon name="check" size={15} /></i><div><b>Familiar routine</b><small>No repeating the same instructions.</small></div></div>
+          <div><i><Icon name="check" size={15} /></i><div><b>Continuity of notes</b><small>One caretaker follows the whole plan.</small></div></div>
+          <div><i><Icon name="check" size={15} /></i><div><b>Better for memory care</b><small>Especially helpful for dementia and confusion.</small></div></div>
         </div>
       </Card>
 
       <Card className="f rise current-care" style={{ '--i': 4 }}>
-        <HD badge={<Badge tone="n">● Live</Badge>}>Today&apos;s care</HD>
+        <HD badge={<Badge tone="n"><span className="live-dot" /> Live</Badge>}>Today&apos;s care</HD>
         <div className="caretaker-row">
-          <Avatar o={selected.o} size={80} />
-          <div style={{ flex: 1 }}>
+          <Avatar o={selected.o} size={76} />
+          <div className="cr-copy">
             <b>{selected.n}</b>
             <small>{selected.s} · {S.ctFrom} – {S.ctTo}</small>
           </div>
-          <b className="mono" style={{ color: 'var(--vi)' }}>{hours} hrs booked</b>
+          <b className="mono cr-rate">{hours} hrs booked</b>
         </div>
-        <Track avatar={<Avatar o={selected.o} size={54} />} />
+        <Track avatar={<Avatar o={selected.o} size={50} />} />
         <div className="steps">
-          <span className="d">✓ Confirmed</span>
-          <span className="d">✓ Assigned</span>
-          <span className="d">● With you</span>
+          <span className="d">Confirmed</span>
+          <span className="d">Assigned</span>
+          <span className="d">With you</span>
           <span>Visit ends</span>
         </div>
       </Card>
 
       <div className="g2 rise" style={{ '--i': 5 }}>
         <Card className="f reviews-card">
-          <HD badge={<span className="star">★ 4.9 average</span>}>Reviews from the latest care visit</HD>
+          <HD badge={<span className="stars">★ 4.9 average</span>}>Reviews from the latest care visit</HD>
           <div className="review-meta">Amina Fathy · 4 hours · 2 days ago</div>
           <div className="review-list">
             {CARE_REVIEWS.map((r) => (
@@ -621,17 +658,17 @@ export function PatientVisits() {
               placeholder="Add a comment about your latest care visit…"
               onChange={(e) => setComment(e.target.value)}
             />
-            <button className="btn b-vi" onClick={submitReview}>Post review</button>
+            <button type="button" className="btn b-vi" onClick={submitReview}>Post review</button>
           </div>
         </Card>
 
         <Card className="f">
-          <HD badge={<span className="star">Updated after each visit</span>}>Care notes</HD>
-          <div className="today" style={{ height: 'auto', gap: 12 }}>
+          <HD badge={<span className="badge-soft">Updated after each visit</span>}>Care notes</HD>
+          <div className="today-list">
             {db.NT.slice(0, 3).map((n, i) => (
-              <div className="it" key={i} style={{ cursor: 'default' }}>
-                <div className="ic" style={{ background: n[2] }}>{n[3]}</div>
-                <div><b>{n[1]}</b><small>{n[0]} · by {selected.n}</small></div>
+              <div className="today-item static" key={i}>
+                <span className="ti-icon" style={{ background: n[2] }}><Icon name="file" size={19} /></span>
+                <span className="ti-copy"><b>{n[1]}</b><small>{n[0]} · by {selected.n}</small></span>
               </div>
             ))}
           </div>
@@ -647,39 +684,38 @@ export function PatientVisits() {
 
 /* ---------------- Orders ---------------- */
 const ORDER_SERVICES = [
-  { id: 'medicine', icon: '💊', label: 'Medicine', desc: 'Prescription delivery and refills' },
-  { id: 'labs', icon: '🧪', label: 'Lab tests', desc: 'Home sample collection' },
-  { id: 'equipment', icon: '🦽', label: 'Equipment', desc: 'Buy or rent mobility aids' },
-  { id: 'radiology', icon: '🩻', label: 'Radiology', desc: 'Portable X-ray, ultrasound, ECG' },
+  { id: 'medicine', icon: 'pill', label: 'Medicine', desc: 'Prescription delivery and refills' },
+  { id: 'labs', icon: 'flask', label: 'Lab tests', desc: 'Home sample collection' },
+  { id: 'equipment', icon: 'wheelchair', label: 'Equipment', desc: 'Buy or rent mobility aids' },
+  { id: 'radiology', icon: 'pulse', label: 'Radiology', desc: 'Portable X-ray, ultrasound, ECG' },
 ];
 
 export function PatientOrders() {
-  const { db, setForm, orderMedicine, bookLab, orderEquipment, askRadiology, bookRadiology, toast } = useApp();
+  const {
+    db, setForm, orderMedicine, bookLab, orderEquipment, askRadiology, bookRadiology, toast, setSheet,
+  } = useApp();
   const S = db.S;
   const [service, setService] = useState('medicine');
   const hasD = db.RS.some((r) => r[0] === 'Vitamin D3');
   const tot = db.RS.filter((r) => r[0] !== 'Vitamin D3').reduce((a, r) => a + r[1], 0)
     + (S.sub === 'ok' ? 55 : 0) + db.PRC['Delivery fee'];
   const labTotal = db.TESTS.reduce((a, t) => a + (TP[t] || 0), 0);
-  const eqs = EQ.filter((e) => (S.cond === 'All' || e[2] === S.cond) && (S.mode === 'All' || e[3] === S.mode));
+  const eqs = EQUIPMENT.filter((e) => (S.cond === 'All' || e.condition === S.cond) && (S.mode === 'All' || e.mode === S.mode));
 
   return (
-    <section className="pg on" id="orders">
-      <div className="top rise">
-        <div>
-          <small>Medicine · labs · equipment · radiology</small>
-          <h1 className="serif">Order what you need, <em>delivered</em></h1>
-        </div>
-        <div className="sp" />
-        <Badge tone="n">Case HC-1042</Badge>
-      </div>
+    <section className="pg" id="orders">
+      <Top
+        small="Medicine · labs · equipment · radiology"
+        title="Order what you need,"
+        em="delivered"
+        right={<Badge tone="n">Case HC-1042</Badge>}
+      />
 
-      <div className="section-head rise" style={{ '--i': 1 }}>
-        <div>
-          <h2 className="serif">Choose a service</h2>
-          <p>Pick one service first. Its details and the care team handling it will appear below.</p>
-        </div>
-      </div>
+      <Section
+        eyebrow="One place"
+        title="Choose a service"
+        sub="Pick one service first. Its details and the care team handling it will appear below."
+      />
 
       <div className="order-picker rise" style={{ '--i': 2 }}>
         {ORDER_SERVICES.map((s) => (
@@ -690,10 +726,10 @@ export function PatientOrders() {
             className={`order-pick ${service === s.id ? 'on' : ''}`}
             onClick={() => setService(s.id)}
           >
-            <span className="order-pick-icon">{s.icon}</span>
+            <span className="order-pick-icon"><Icon name={s.icon} size={22} /></span>
             <b>{s.label}</b>
             <small>{s.desc}</small>
-            <span className="order-pick-cta">{service === s.id ? 'Selected' : 'Open'}</span>
+            <span className="order-pick-cta">{service === s.id ? 'Selected' : 'Open'} <Icon name="chevron" size={13} /></span>
           </button>
         ))}
       </div>
@@ -706,35 +742,36 @@ export function PatientOrders() {
               <div className="rx-list">
                 {db.RS.map((r) => (
                   <div className="rx-line" key={r[0]}>
-                    <span>💊 {r[0]}</span>
+                    <span><Icon name="pill" size={15} /> {r[0]}</span>
                     <b>EGP {r[1]}</b>
                   </div>
                 ))}
               </div>
               {hasD && (
-                <div className="qr" style={{ background: 'var(--bg)' }}>
-                  <div style={{ flex: 1 }}>
+                <div className="inline-note">
+                  <div>
                     <b>Vitamin D3 is out of stock</b>
                     <small>Substitute: Generic D3 · EGP 55 · needs your approval</small>
                   </div>
                   {S.sub ? (
                     <Badge tone="n">{S.sub === 'ok' ? 'APPROVED' : 'DECLINED'}</Badge>
                   ) : (
-                    <>
-                      <button className="ob" style={{ background: 'var(--mi)' }} onClick={() => setForm({ sub: 'ok' })}>Approve</button>
-                      <button className="ob" style={{ background: '#FFD9E0' }} onClick={() => setForm({ sub: 'no' })}>Decline</button>
-                    </>
+                    <div className="inline-actions">
+                      <button type="button" className="ob" onClick={() => setForm({ sub: 'ok' })}>Approve</button>
+                      <button type="button" className="ob danger" onClick={() => setForm({ sub: 'no' })}>Decline</button>
+                    </div>
                   )}
                 </div>
               )}
               {S.medOrdered ? (
                 <>
-                  <Track avatar={<span style={{ fontSize: 30 }}>🛵</span>} />
+                  <Track avatar={<span className="track-icon"><Icon name="truck" size={22} /></span>} />
                   <small className="muted">Medical courier on the way · about 35 minutes</small>
                 </>
               ) : (
-                <button className="btn b-co online-cta" onClick={orderMedicine}>
+                <button type="button" className="btn b-co online-cta" onClick={orderMedicine}>
                   Order delivery · EGP {tot}
+                  <Icon name="arrow" size={16} />
                 </button>
               )}
             </div>
@@ -743,7 +780,7 @@ export function PatientOrders() {
               <div className="staff-list">
                 {DELIVERY_STAFF.slice(0, 2).map((d) => (
                   <div className="staff-row" key={d.n}>
-                    <Avatar o={d.o} size={46} />
+                    <Avatar o={d.o} size={44} />
                     <div>
                       <b>{d.n}</b>
                       <small>{d.zone} · {d.order}</small>
@@ -766,7 +803,7 @@ export function PatientOrders() {
               <div className="rx-list">
                 {db.TESTS.map((t) => (
                   <div className="rx-line" key={t}>
-                    <span>🧪 {t}</span>
+                    <span><Icon name="flask" size={15} /> {t}</span>
                     <b>EGP {TP[t] || 0}</b>
                   </div>
                 ))}
@@ -778,15 +815,19 @@ export function PatientOrders() {
               </div>
               {S.labBooked ? (
                 <>
-                  <div className="jr" style={{ padding: 0 }}>
+                  <div className="mini-journey">
                     {['Booked', 'Sample taken', 'Results'].map((t, i) => (
-                      <div key={t} className={`js ${i < 2 ? 'd' : 'n'}`}><i>{i < 2 ? '✓' : '📊'}</i>{t}</div>
+                      <div key={t} className={`mj-step ${i < 2 ? 'd' : 'n'}`}>
+                        <i><Icon name={i < 2 ? 'check' : 'flask'} size={15} /></i>{t}
+                      </div>
                     ))}
                   </div>
-                  <Row title="Results sent to patient and Dr. Nour ✓" sub="Care Lab · case HC-1042" />
+                  <Row title="Results sent to patient and Dr. Nour" sub="Care Lab · case HC-1042" art={<Em e="flask" />} />
                 </>
               ) : (
-                <button className="btn b-vi online-cta" onClick={bookLab}>Book a home sample</button>
+                <button type="button" className="btn b-vi online-cta" onClick={bookLab}>
+                  Book a home sample <Icon name="arrow" size={16} />
+                </button>
               )}
             </div>
             <aside className="order-side">
@@ -794,7 +835,7 @@ export function PatientOrders() {
               <div className="staff-list">
                 {LAB_TECHS.slice(0, 2).map((t) => (
                   <div className="staff-row" key={t.n}>
-                    <Avatar o={t.o} size={46} />
+                    <Avatar o={t.o} size={44} />
                     <div>
                       <b>{t.n}</b>
                       <small>{t.service} · {t.area}</small>
@@ -811,20 +852,36 @@ export function PatientOrders() {
 
       {service === 'equipment' && (
         <Card className="f order-card rise" style={{ '--i': 3 }}>
-          <HD badge={<Badge tone="n">Vetted external sellers</Badge>}>Equipment rental & purchase</HD>
+          <HD badge={<Badge tone="n">Vetted external sellers</Badge>}>Equipment rental &amp; purchase</HD>
           <div className="order-columns">
             <div className="order-main">
-              <div className="chips">
+              <div className="chips filter-row">
                 <Chips options={['All', 'New', 'Used']} value={S.cond} onPick={(v) => setForm({ cond: v })} />
                 <Chips options={['All', 'Rent', 'Buy']} value={S.mode} onPick={(v) => setForm({ mode: v })} />
               </div>
-              <div className="eq">
+              <div className="equipment-grid">
                 {eqs.length ? eqs.map((e) => (
-                  <div className="ei" key={e[1]} onClick={() => orderEquipment(e[1], e[4])}>
-                    <span>{e[0]}</span>
-                    <b>{e[1]}</b>
-                    <small>{e[2]} · {e[3]}</small>
-                    <b style={{ color: 'var(--vi)' }}>{e[4]}</b>
+                  <div className="equipment-card" key={e.id}>
+                    <button
+                      type="button"
+                      className="equipment-art-btn"
+                      aria-label={`View ${e.name}`}
+                      onClick={() => setSheet({ kind: 'product', product: e })}
+                    >
+                      <EquipmentArt kind={e.art} />
+                    </button>
+                    <div className="equipment-copy">
+                      <span className="eq-badge">{e.condition} · {e.mode}</span>
+                      <b>{e.name}</b>
+                      <small>{e.seller} · ★ {e.rating}</small>
+                      <div className="equipment-foot">
+                        <span className="eq-price">{e.priceLabel}</span>
+                        <button type="button" className="btn b-vi eq-btn" onClick={() => orderEquipment(e.name, e.priceLabel)}>
+                          {e.mode === 'Rent' ? 'Rent' : 'Order'}
+                        </button>
+                      </div>
+                      <button type="button" className="mini-link" onClick={() => setSheet({ kind: 'product', product: e })}>View details</button>
+                    </div>
                   </div>
                 )) : <small className="muted">No matches. Try another filter.</small>}
               </div>
@@ -834,19 +891,19 @@ export function PatientOrders() {
               <div className="seller-list">
                 {EQUIP_SELLERS.map((s) => (
                   <div className="seller-row" key={s.n}>
-                    <span className="seller-icon">{s.icon}</span>
+                    <span className="seller-icon"><Icon name={s.n === 'Care Lab' ? 'flask' : 'building'} size={18} /></span>
                     <div>
                       <b>{s.n}</b>
                       <small>{s.area} · {s.items}</small>
                     </div>
                     <div className="seller-meta">
-                      <span className="star">★ {s.rating}</span>
+                      <span className="stars">★ {s.rating}</span>
                       <small>{s.verified ? 'Verified seller' : 'Under review'}</small>
                     </div>
                   </div>
                 ))}
               </div>
-              <small className="muted">External sellers are reviewed by Sunrise Clinic before they can appear here.</small>
+              <small className="muted">External sellers are reviewed by WANES before they can appear here.</small>
             </aside>
           </div>
         </Card>
@@ -861,32 +918,38 @@ export function PatientOrders() {
                 <b>Choose the scan</b>
                 <Chips options={['X-ray', 'Ultrasound', 'ECG']} value={S.rad} onPick={(v) => setForm({ rad: v })} />
               </div>
-              <div className="qr" style={{ background: 'var(--bg)' }}>
-                <div style={{ flex: 1 }}>
-                  <b>Doctor request {S.rq ? 'received ✓' : 'required'}</b>
+              <div className="inline-note">
+                <div>
+                  <b>Doctor request {S.rq ? 'received' : 'required'} {S.rq ? <Icon name="check" size={14} /> : null}</b>
                   <small>Portable equipment and trained staff come to your home.</small>
                 </div>
-                {!S.rq && <button className="ob" style={{ background: 'var(--lil)' }} onClick={askRadiology}>Ask Dr. Nour</button>}
+                {!S.rq && <button type="button" className="ob" onClick={askRadiology}>Ask Dr. Nour</button>}
               </div>
               <Row
-                art={<Em e="📄" size={46} />}
+                art={<Em e="file" size={42} />}
                 title="Last report · Chest X-ray"
                 sub="Viewed by Dr. Salma · normal"
               />
               <button
+                type="button"
                 className="btn b-vi online-cta"
                 style={{ opacity: S.rq ? 1 : 0.55 }}
                 onClick={() => bookRadiology(S.rad)}
               >
                 Book home {S.rad}
+                <Icon name="arrow" size={16} />
               </button>
             </div>
             <aside className="order-side">
               <b>What to expect</b>
               <div className="expect-list">
-                <div><i>1</i><div><b>Request confirmed</b><small>A doctor approves the scan first.</small></div></div>
-                <div><i>2</i><div><b>Technician scheduled</b><small>We confirm a two-hour arrival window.</small></div></div>
-                <div><i>3</i><div><b>Report in your records</b><small>Usually within 24 hours.</small></div></div>
+                {[
+                  ['Request confirmed', 'A doctor approves the scan first.'],
+                  ['Technician scheduled', 'We confirm a two-hour arrival window.'],
+                  ['Report in your records', 'Usually within 24 hours.'],
+                ].map(([title, sub], i) => (
+                  <div key={title}><i>{i + 1}</i><div><b>{title}</b><small>{sub}</small></div></div>
+                ))}
               </div>
               <small className="muted">Home radiology is carried out by a licensed technician with portable equipment.</small>
             </aside>
@@ -894,8 +957,8 @@ export function PatientOrders() {
         </Card>
       )}
 
-      <button type="button" className="link-btn back-link" onClick={() => toast('A care coordinator will call you shortly')}>
-        Need help choosing? Ask the care team →
+      <button type="button" className="help-link" onClick={() => toast('A care coordinator will call you shortly')}>
+        Need help choosing? Ask the care team <Icon name="arrow" size={15} />
       </button>
     </section>
   );
@@ -917,85 +980,97 @@ export function PatientRecords() {
   };
 
   return (
-    <section className="pg on" id="rec">
-      <div className="top rise"><div><small>Mona, 72 · live vitals</small><h1 className="serif">Your <em>records</em></h1></div></div>
+    <section className="pg" id="rec">
+      <Top
+        small="Mona, 72 · live vitals"
+        title="Your"
+        em="records"
+        right={<Badge tone="n">Dr. Nour · care team</Badge>}
+      />
 
-      <div className="vit rise" style={{ '--i': 1 }}>
-        <Card>
-          <span className="mono" style={{ color: 'var(--mut)', fontSize: 13 }}>HEART RATE</span>
-          <div className="big serif"><span className="heart" style={{ display: 'inline-block', color: 'var(--co)' }}>♥</span> <CountUp to={v.hr} /><small> bpm</small></div>
-          <svg className="ecg" viewBox="0 0 300 70">
-            <path d="M0 40 H60 L70 40 L78 10 L88 62 L96 40 H150 L160 40 L168 14 L178 58 L186 40 H300" fill="none" stroke="#00A88F" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" />
+      <div className="vitals rise" style={{ '--i': 1 }}>
+        <Card className="vital-card">
+          <span className="vital-label">Heart rate</span>
+          <div className="big serif"><span className="heart-icon"><Icon name="heart" size={24} /></span><CountUp to={v.hr} /><small>bpm</small></div>
+          <svg className="ecg" viewBox="0 0 300 70" aria-hidden="true">
+            <path d="M0 40 H60 L70 40 L78 10 L88 62 L96 40 H150 L160 40 L168 14 L178 58 L186 40 H300" fill="none" stroke="var(--te)" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" />
           </svg>
         </Card>
-        <Card style={{ background: 'var(--bl)' }}>
-          <span className="mono" style={{ color: 'var(--mut)', fontSize: 13 }}>TEMPERATURE</span>
-          <div className="big serif"><CountUp to={v.temp} decimals={1} /><small> °C</small></div>
-          <div className="mer" style={{ marginTop: 14 }}><b /></div>
-          <small style={{ color: 'var(--mut)' }}>A little high. A caretaker will check the wound.</small>
+        <Card className="vital-card warm">
+          <span className="vital-label">Temperature</span>
+          <div className="big serif"><CountUp to={v.temp} decimals={1} /><small>°C</small></div>
+          <Progress value={v.temp} max={42} tone="coral" label="Temperature" />
+          <small className="muted">A little high. A caretaker will check the wound.</small>
         </Card>
-        <Card style={{ background: 'var(--mi)' }}>
-          <span className="mono" style={{ color: 'var(--mut)', fontSize: 13 }}>BLOOD SUGAR</span>
-          <div className="big serif"><CountUp to={v.sugar} /><small> mg/dL</small></div>
-          <small style={{ color: '#007F6C', fontWeight: 700 }}>● In range after breakfast</small>
+        <Card className="vital-card mint">
+          <span className="vital-label">Blood sugar</span>
+          <div className="big serif"><CountUp to={v.sugar} /><small>mg/dL</small></div>
+          <span className="in-range"><span className="live-dot" /> In range after breakfast</span>
         </Card>
       </div>
 
-      <div className="bot rise" style={{ '--i': 2 }}>
-        <div className="today">
-          {[
-            ['💊', 'Prescription', 'Dr. Nour · today · 2 items', '#FFF1CC'],
-            ['🧪', 'Blood test result', 'Ready to view · Care Lab', '#E4DBFF'],
-            ['📄', 'Insurance and paperwork', 'Upload or download signed remarks', '#D8F5EF'],
-            ['🫁', 'Home radiology', 'A doctor request is required', '#FFD9E0'],
-          ].map((t) => (
-            <div className="it" key={t[1]}>
-              <div className="ic" style={{ background: t[3] }}>{t[0]}</div>
-              <div><b>{t[1]}</b><small>{t[2]}</small></div>
-            </div>
-          ))}
-        </div>
-        <Card style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', textAlign: 'center', gap: 8 }}>
-          <Avatar o={db.providers[0]} size={120} />
-          <b style={{ fontSize: 18 }}>Dr. Nour reviewed today</b>
-          <span style={{ color: 'var(--mut)', fontSize: 14 }}>Everything you order joins case HC-1042.</span>
-          <button className="btn b-vi" onClick={() => go('care')}>Message doctor</button>
+      <div className="home-bottom rise" style={{ '--i': 2 }}>
+        <Card className="f">
+          <HD>Everything in one record</HD>
+          <div className="today-list">
+            {[
+              { icon: 'pill', title: 'Prescription', sub: 'Dr. Nour · today · 2 items', bg: 'var(--go-soft)', run: () => go('orders') },
+              { icon: 'flask', title: 'Blood test result', sub: 'Ready to view · Care Lab', bg: 'var(--lil)', run: () => toast('Opening latest CBC report…') },
+              { icon: 'file', title: 'Insurance and paperwork', sub: 'Upload or download signed remarks', bg: 'var(--te-soft)', run: () => toast('Opening paperwork…') },
+              { icon: 'pulse', title: 'Home radiology', sub: 'A doctor request is required', bg: 'var(--red-soft)', run: () => go('orders') },
+            ].map((t) => (
+              <button type="button" className="today-item" key={t.title} onClick={t.run}>
+                <span className="ti-icon" style={{ background: t.bg }}><Icon name={t.icon} size={20} /></span>
+                <span className="ti-copy"><b>{t.title}</b><small>{t.sub}</small></span>
+                <Icon name="chevron" size={16} />
+              </button>
+            ))}
+          </div>
+        </Card>
+        <Card className="doctor-side">
+          <Avatar o={db.providers[0]} size={104} />
+          <b>Dr. Nour reviewed today</b>
+          <span>Everything you order joins case HC-1042.</span>
+          <button type="button" className="btn b-vi" onClick={() => go('care')}>
+            Message doctor <Icon name="chat" size={16} />
+          </button>
         </Card>
       </div>
 
       <div className="g2 rise" style={{ '--i': 3 }}>
         <Card className="f">
-          <HD badge={<PR tone="s">SUPPORTING</PR>}>Insurance & paperwork</HD>
-          <div className="drop" onClick={doUpload}>
+          <HD badge={<PR tone="s">SUPPORTING</PR>}>Insurance &amp; paperwork</HD>
+          <button type="button" className={`drop ${db.uploaded ? 'uploaded' : ''}`} onClick={doUpload}>
             {db.uploaded ? (
               <>
-                <div className="stamp" style={{ fontSize: 28 }}>Uploaded</div>
-                <small style={{ color: 'var(--mut)' }}>A doctor will sign it. No queue.</small>
+                <div className="stamp">Uploaded</div>
+                <small className="muted">A doctor will sign it. No queue.</small>
               </>
             ) : uploading ? (
               <>
-                <div style={{ fontSize: 42 }}>📎</div>
+                <span className="drop-icon"><Icon name="upload" size={30} /></span>
                 <b>Uploading claim-form.pdf</b>
-                <div className="mer" style={{ width: '80%' }}><b /></div>
+                <Progress value={70} max={100} tone="violet" label="Upload progress" />
               </>
             ) : (
               <>
-                <div style={{ fontSize: 42 }} className="fl">📄</div>
+                <span className="drop-icon"><Icon name="upload" size={30} /></span>
                 <b>Drop insurance papers here</b>
-                <small style={{ color: 'var(--mut)' }}>Photo or PDF · tap to upload</small>
+                <small className="muted">Photo or PDF · tap to upload</small>
               </>
             )}
-          </div>
+          </button>
         </Card>
-        <Card className="f" style={{ background: 'var(--lil)' }}>
+        <Card className="f soft-lavender">
           <HD>Signed remarks</HD>
-          <div className="today" style={{ height: 'auto', flex: 1 }}>
+          <div className="today-list">
             {db.REM.slice(0, 4).map((t, i) => (
-              <div className="it" key={i}>
-                <div className="ic" style={{ background: t[3] }}>{t[0]}</div>
-                <div><b>{t[1]}</b><small>{t[2]}</small></div>
-                <div className="sp" />
-                <button className="ob" style={{ background: 'var(--lil)', color: 'var(--vi)' }} onClick={() => toast('Downloading…')}>⬇</button>
+              <div className="today-item static" key={i}>
+                <span className="ti-icon" style={{ background: t[3] }}><Icon name={t[0] === '✅' ? 'check' : 'clock'} size={18} /></span>
+                <span className="ti-copy"><b>{t[1]}</b><small>{t[2]}</small></span>
+                <button type="button" className="ob" aria-label={`Download ${t[1]}`} onClick={() => toast('Downloading…')}>
+                  <Icon name="download" size={16} />
+                </button>
               </div>
             ))}
           </div>
@@ -1018,27 +1093,34 @@ export function PatientPlans() {
   ];
 
   return (
-    <section className="pg on" id="plans">
-      <div className="top rise">
-        <div><small>Subscriptions & bundles · one family bill</small><h1 className="serif">One plan, <em>whole family</em></h1></div>
-        <div className="sp" />
-        <PR tone="l">LATER</PR>
-      </div>
+    <section className="pg" id="plans">
+      <Top
+        small="Subscriptions & bundles · one family bill"
+        title="One plan,"
+        em="whole family"
+        right={<Badge tone="n"><Icon name="family" size={14} /> 4 members</Badge>}
+      />
 
-      <div className="g3 rise" style={{ '--i': 1 }}>
+      <div className="plan-grid rise" style={{ '--i': 1 }}>
         {Object.keys(db.PLP).map((k) => (
           <div
             key={k}
-            className={`pl ${k === 'Family' ? 'v' : ''} ${plan === k ? 'on' : ''}`}
+            className={`plan-card-lg ${k === 'Family' ? 'featured' : ''} ${plan === k ? 'on' : ''}`}
             style={PLAN_BG[k] ? { background: PLAN_BG[k] } : undefined}
             onClick={() => setForm({ plan: k })}
+            role="button"
+            tabIndex={0}
+            onKeyDown={(e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); setForm({ plan: k }); } }}
           >
-            <b style={{ fontSize: 18 }}>{k}{k === 'Family' ? ' ⭐' : ''}</b>
-            <div className="pc">EGP {db.PLP[k].toLocaleString()}<small style={{ font: '600 14px Figtree' }}> /mo</small></div>
-            <ul style={{ padding: 0, display: 'grid', gap: 6 }}>
-              {PLAN_FEATURES[k].map((x) => <li key={x}>{x}</li>)}
+            <div className="plan-lg-top">
+              <b>{k}</b>
+              {k === 'Family' && <span className="badge-coral">Most chosen</span>}
+            </div>
+            <div className="plan-price">EGP {db.PLP[k].toLocaleString()}<small>/mo</small></div>
+            <ul>
+              {PLAN_FEATURES[k].map((x) => <li key={x}><Icon name="check" size={15} /> {x}</li>)}
             </ul>
-            {plan === k && <span className="stamp" style={{ fontSize: 18, alignSelf: 'flex-start', borderWidth: 3, padding: '0 10px' }}>Your plan</span>}
+            {plan === k && <span className="stamp">Your plan</span>}
           </div>
         ))}
       </div>
@@ -1046,31 +1128,33 @@ export function PatientPlans() {
       <div className="g2 rise" style={{ '--i': 2 }}>
         <Card className="f">
           <HD>Family bill · December</HD>
-          <div style={{ display: 'flex', gap: 0 }}>
+          <div className="avatar-stack">
             {avatars.map((a) => (
-              <span key={a.id} style={{ marginRight: -10 }}><Avatar o={a} size={54} /></span>
+              <span key={a.id}><Avatar o={a} size={50} /></span>
             ))}
           </div>
           <div className="ln"><span>{plan} plan</span><span>EGP {price}</span></div>
           <div className="ln"><span>Extra lab test</span><span>EGP 90</span></div>
           <div className="ln"><span>Equipment rental</span><span>EGP 150</span></div>
-          <div className="ln" style={{ border: 0, fontSize: 20 }}><b>One bill</b><b style={{ color: 'var(--vi)' }}>EGP {price + 240}</b></div>
-          <button className="btn b-co" style={{ justifyContent: 'center' }} onClick={() => toast('Paid · receipt in records')}>Pay family bill</button>
+          <div className="ln total"><b>One bill</b><b>EGP {price + 240}</b></div>
+          <button type="button" className="btn b-co online-cta" onClick={() => toast('Paid · receipt in records')}>
+            Pay family bill <Icon name="arrow" size={16} />
+          </button>
         </Card>
 
-        <Card className="f" style={{ background: 'var(--mi)' }}>
+        <Card className="f soft-mint">
           <HD>Included this month</HD>
-          <div className="mer"><b /></div>
-          <small style={{ color: 'var(--mut)' }}>12 care hours left · renews 1 January</small>
-          <div className="today" style={{ height: 'auto', flex: 1 }}>
+          <Progress value={12} max={24} tone="mint" label="Care hours remaining" />
+          <small className="muted">12 care hours left · renews 1 January</small>
+          <div className="today-list">
             {[
-              ['🤝', 'Caretaker hours', '12 hours left this month', '#E4DBFF'],
-              ['🩺', 'Doctor chats', 'Unlimited', '#D8F5EF'],
-              ['🧪', 'Home labs', '1 used', '#FFE3D6'],
-            ].map((t) => (
-              <div className="it" key={t[1]} style={{ cursor: 'default' }}>
-                <div className="ic" style={{ background: t[3] }}>{t[0]}</div>
-                <div><b>{t[1]}</b><small>{t[2]}</small></div>
+              ['hands', 'Caretaker hours', '12 hours left this month', 'var(--lil)'],
+              ['stethoscope', 'Doctor chats', 'Unlimited', 'var(--te-soft)'],
+              ['flask', 'Home labs', '1 used', 'var(--co-soft)'],
+            ].map(([icon, title, sub, bg]) => (
+              <div className="today-item static" key={title}>
+                <span className="ti-icon" style={{ background: bg }}><Icon name={icon} size={19} /></span>
+                <span className="ti-copy"><b>{title}</b><small>{sub}</small></span>
               </div>
             ))}
           </div>

@@ -42,10 +42,10 @@ export const ROLE_META = {
 export const ROLES = ['patient', 'nurse', 'doctor', 'admin'];
 
 export const DEMO_ACCOUNTS = [
-  { email: 'mona@sunrise.clinic', password: '1234', role: 'patient' },
-  { email: 'dr.nour@sunrise.clinic', password: '1234', role: 'doctor' },
-  { email: 'nurse.hana@sunrise.clinic', password: '1234', role: 'nurse' },
-  { email: 'admin@sunrise.clinic', password: '1234', role: 'admin' },
+  { email: 'mona@wanes.health', password: '1234', role: 'patient' },
+  { email: 'dr.nour@wanes.health', password: '1234', role: 'doctor' },
+  { email: 'nurse.hana@wanes.health', password: '1234', role: 'nurse' },
+  { email: 'admin@wanes.health', password: '1234', role: 'admin' },
 ];
 
 /**
@@ -66,7 +66,7 @@ export function userFromEmail(email) {
   return { email, role, name: ROLE_META[role].who };
 }
 
-const KEY = 'sunrise.session.v1';
+const KEY = 'wanes.session.v1';
 
 export function loadSession() {
   try {

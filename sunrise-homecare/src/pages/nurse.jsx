@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import { useApp } from '../store';
 import { Avatar } from '../components/art';
-import { Card, HD, PR, Badge, Row, Em, Stats, Chips, Bars, Spark } from '../components/ui';
+import { Card, HD, PR, Badge, Row, Em, Stats, Chips, Bars, Spark, Glyph } from '../components/ui';
 import { NURSE_ST, NURSE_SB, NURSE_SC, PTS, WEEK } from '../data';
 
 /* ---------------- Today's visits ---------------- */
@@ -23,15 +23,15 @@ export function NurseVisits() {
       <Stats
         cols={3}
         items={[
-          { e: '📅', label: 'Visits today', value: db.VIS.length, bg: '#E4DBFF' },
-          { e: '✅', label: 'Completed', value: done, bg: '#D8F5EF' },
-          { e: '⏰', label: 'Next stop', value: next ? next.t : 'All done', bg: '#FFF1CC' },
+          { e: '📅', label: 'Visits today', value: db.VIS.length, bg: 'var(--lil)' },
+          { e: '✅', label: 'Completed', value: done, bg: 'var(--te-soft)' },
+          { e: '⏰', label: 'Next stop', value: next ? next.t : 'All done', bg: 'var(--go-soft)' },
         ]}
       />
 
       <div className="g2 rise" style={{ '--i': 2 }}>
         <Card className="f">
-          <HD badge={<span className="star" style={{ background: 'var(--mi)', color: '#007F6C' }}>Live</span>}>Visit list</HD>
+          <HD badge={<span className="star" style={{ background: 'var(--mi)', color: 'var(--te)' }}>Live</span>}>Visit list</HD>
           <div className="today" style={{ height: 'auto', flex: 1 }}>
             {db.VIS.map((v, i) => (
               <div className="qr" key={i}>
@@ -40,7 +40,7 @@ export function NurseVisits() {
                   <b>{v.n}{v.me ? ' ⭐' : ''}</b>
                   <small>{v.a} · {v.s} · {v.t} · {v.ad}</small>
                 </div>
-                <Badge style={{ background: NURSE_SC[v.st], color: '#1D1A3A' }}>{NURSE_SB[v.st]}</Badge>
+                <Badge style={{ background: NURSE_SC[v.st], color: 'var(--ink)' }}>{NURSE_SB[v.st]}</Badge>
                 <button
                   className="ob"
                   style={{ background: v.st < 3 ? 'var(--vi)' : 'var(--line)', color: v.st < 3 ? '#fff' : 'var(--mut)' }}
@@ -57,27 +57,27 @@ export function NurseVisits() {
         <Card className="f" style={{ background: 'var(--mi)' }}>
           <HD>Route</HD>
           <svg viewBox="0 0 340 200" width="100%" style={{ background: 'var(--card)', borderRadius: 20, border: '2px solid var(--line)' }}>
-            <path d={d} fill="none" stroke="#6C4CF1" strokeWidth="4" strokeDasharray="8 8" strokeLinecap="round">
+            <path d={d} fill="none" stroke="var(--vi)" strokeWidth="4" strokeDasharray="8 8" strokeLinecap="round">
               <animate attributeName="stroke-dashoffset" from="32" to="0" dur="1.2s" repeatCount="indefinite" />
             </path>
             {db.VIS.map((v, i) => {
               const p = PTS[i % PTS.length];
               return (
                 <g key={i}>
-                  <circle cx={p[0]} cy={p[1]} r="14" fill={['#6C4CF1', '#FFC24B', '#00A88F', '#00A88F'][v.st]} />
+                  <circle cx={p[0]} cy={p[1]} r="14" fill={['var(--vi)', 'var(--go)', 'var(--te-2)', 'var(--te-2)'][v.st]} />
                   <text x={p[0]} y={p[1] + 5} textAnchor="middle" fontSize="13" fontWeight="800" fill="#fff">{i + 1}</text>
                 </g>
               );
             })}
-            <circle r="8" fill="#FF6A3D" stroke="#fff" strokeWidth="3">
+            <circle r="8" fill="var(--co)" stroke="#fff" strokeWidth="3">
               <animateMotion dur="6s" repeatCount="indefinite" path={d} />
             </circle>
           </svg>
           <div className="col" style={{ gap: 8 }}>
             {db.VIS.filter((v) => v.a >= 65 && v.st < 3).map((v, i) => (
-              <Row key={i} art={<span style={{ fontSize: 22 }}>⚠️</span>} title={`Elderly priority · ${v.n}`} sub={`${v.a} years · ${v.s} · ${v.t}`} />
+              <Row key={i} art={<Em e="⚠️" size={40} />} title={`Elderly priority · ${v.n}`} sub={`${v.a} years · ${v.s} · ${v.t}`} />
             ))}
-            {!db.VIS.some((v) => v.a >= 65 && v.st < 3) && <Row art={<span style={{ fontSize: 22 }}>🌿</span>} title="No elderly stops left today" />}
+            {!db.VIS.some((v) => v.a >= 65 && v.st < 3) && <Row art={<Em e="🌿" size={40} />} title="No elderly stops left today" />}
           </div>
         </Card>
       </div>
@@ -143,7 +143,7 @@ export function NurseNotes() {
           />
           <div style={{ display: 'flex', gap: 10, marginTop: 'auto' }}>
             <button className="btn b-vi" style={{ flex: 1, justifyContent: 'center' }} onClick={saveVitals}>Save to case HC-1042</button>
-            <button className="btn b-co" onClick={escalate}>🚩 Escalate</button>
+            <button className="btn b-co" onClick={escalate}><Glyph e="🚩" size={18} /> Escalate</button>
           </div>
         </Card>
 
@@ -153,9 +153,9 @@ export function NurseNotes() {
               <Avatar o={v.o} size={64} />
               <div><b style={{ fontSize: 18 }}>{v.n}, {v.a}</b><br /><small style={{ color: 'var(--mut)' }}>{v.s} · {v.ad}</small></div>
             </div>
-            <Row art={<span style={{ fontSize: 22 }}>🩺</span>} title="Conditions" sub={cnd} />
-            {v.a >= 65 && <Row art={<span style={{ fontSize: 22 }}>⚠️</span>} title="Elderly priority" sub="Check mobility and medicine intake" />}
-            <Row art={<span style={{ fontSize: 22 }}>📝</span>} title="Last note" sub={lastNote || 'No note yet'} />
+            <Row art={<Em e="🩺" size={40} />} title="Conditions" sub={cnd} />
+            {v.a >= 65 && <Row art={<Em e="⚠️" size={40} />} title="Elderly priority" sub="Check mobility and medicine intake" />}
+            <Row art={<Em e="📝" size={40} />} title="Last note" sub={lastNote || 'No note yet'} />
           </Card>
 
           <Card className="f">
@@ -188,9 +188,9 @@ export function NurseRequests() {
         <Stats
           cols={3}
           items={[
-            { e: '📥', label: 'Pending', value: db.REQ.length, bg: '#FFF1CC' },
-            { e: '✅', label: 'Accepted today', value: X.nacc, bg: '#D8F5EF' },
-            { e: '💰', label: 'Potential pay', value: `EGP ${total}`, bg: '#E4DBFF' },
+            { e: '📥', label: 'Pending', value: db.REQ.length, bg: 'var(--go-soft)' },
+            { e: '✅', label: 'Accepted today', value: X.nacc, bg: 'var(--te-soft)' },
+            { e: '💰', label: 'Potential pay', value: `EGP ${total}`, bg: 'var(--lil)' },
           ]}
         />
         <div className="g2">
@@ -207,7 +207,7 @@ export function NurseRequests() {
                     <>
                       {r.hi ? <Badge tone="h">PRIORITY</Badge> : null}
                       <button className="ob" style={{ background: 'var(--mi)' }} onClick={() => acceptRequest(i)}>Accept</button>
-                      <button className="ob" style={{ background: '#FFD9E0' }} onClick={() => declineRequest(i)}>Decline</button>
+                      <button className="ob" style={{ background: 'var(--red-soft)' }} onClick={() => declineRequest(i)}>Decline</button>
                     </>
                   )}
                 />
@@ -218,7 +218,7 @@ export function NurseRequests() {
             <Card className="f">
               <HD>Duty status</HD>
               <button className={`btn ${X.duty ? 'b-co' : 'b-vi'}`} style={{ justifyContent: 'center', fontSize: 18 }} onClick={toggleDuty}>
-                {X.duty ? '🟢 On duty · tap to pause' : '⚪ Off duty · tap to go on'}
+                {X.duty ? <><span className="status-dot" /> On duty · tap to pause</> : <><span className="status-dot off" /> Off duty · tap to go on</>}
               </button>
               <div className="stp">
                 <button onClick={() => setDb((d) => ({ ...d, X: { ...d.X, rad: Math.max(0, d.X.rad - 1) } }))}>−</button>
@@ -279,8 +279,8 @@ export function PatientChart({ role = 'nurse' }) {
 
   const vit = (
     <div className="g2" style={{ flex: 0 }}>
-      <div className="pp"><small className="mono" style={{ color: 'var(--mut)' }}>TEMP °C · last 5</small><Spark data={p.v} color="#FF6A3D" /></div>
-      <div className="pp"><small className="mono" style={{ color: 'var(--mut)' }}>SUGAR · last 5</small><Spark data={p.g} color="#00A88F" /></div>
+      <div className="pp"><small className="mono" style={{ color: 'var(--mut)' }}>TEMP °C · last 5</small><Spark data={p.v} color="var(--co)" /></div>
+      <div className="pp"><small className="mono" style={{ color: 'var(--mut)' }}>SUGAR · last 5</small><Spark data={p.g} color="var(--te-2)" /></div>
     </div>
   );
 
@@ -307,7 +307,7 @@ export function PatientChart({ role = 'nurse' }) {
                   ) : (
                     <>
                       <button className="ob" style={{ background: 'var(--mi)' }} onClick={() => giveMed(p.n, m[0], 1)}>Given</button>
-                      <button className="ob" style={{ background: '#FFD9E0' }} onClick={() => giveMed(p.n, m[0], 2)}>Missed</button>
+                      <button className="ob" style={{ background: 'var(--red-soft)' }} onClick={() => giveMed(p.n, m[0], 2)}>Missed</button>
                     </>
                   )}
                 />
@@ -380,9 +380,9 @@ export function NurseSchedule() {
         <Stats
           cols={3}
           items={[
-            { e: '🗓️', label: 'Shifts this week', value: count, bg: '#E4DBFF' },
-            { e: '⏱️', label: 'Hours', value: count * 6, bg: '#D8F5EF' },
-            { e: '💉', label: 'Visits booked', value: db.VIS.length, bg: '#FFF1CC' },
+            { e: '🗓️', label: 'Shifts this week', value: count, bg: 'var(--lil)' },
+            { e: '⏱️', label: 'Hours', value: count * 6, bg: 'var(--te-soft)' },
+            { e: '💉', label: 'Visits booked', value: db.VIS.length, bg: 'var(--go-soft)' },
           ]}
         />
         <div className="g2">
@@ -442,10 +442,10 @@ export function NurseEarnings() {
       <div className="pb rise" style={{ '--i': 1 }}>
         <Stats
           items={[
-            { e: '💰', label: 'This week', value: `EGP ${tot}`, bg: '#D8F5EF' },
-            { e: '💉', label: 'Visits', value: 17 + dn, bg: '#E4DBFF' },
-            { e: '⭐', label: 'Rating', value: '4.9', bg: '#FFF1CC' },
-            { e: '🎁', label: 'Tips', value: 'EGP 85', bg: '#FFD9E0' },
+            { e: '💰', label: 'This week', value: `EGP ${tot}`, bg: 'var(--te-soft)' },
+            { e: '💉', label: 'Visits', value: 17 + dn, bg: 'var(--lil)' },
+            { e: '⭐', label: 'Rating', value: '4.9', bg: 'var(--go-soft)' },
+            { e: '🎁', label: 'Tips', value: 'EGP 85', bg: 'var(--red-soft)' },
           ]}
         />
         <div className="g2">

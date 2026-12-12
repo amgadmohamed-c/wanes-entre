@@ -24,9 +24,9 @@ export function DoctorQueue() {
       <Stats
         cols={3}
         items={[
-          { e: '⏳', label: 'Waiting now', value: waiting.length, bg: '#FFF1CC' },
-          { e: '✅', label: 'Seen today', value: seen, bg: '#D8F5EF' },
-          { e: '⚡', label: 'Average wait', value: '4 min', bg: '#E4DBFF' },
+          { e: '⏳', label: 'Waiting now', value: waiting.length, bg: 'var(--go-soft)' },
+          { e: '✅', label: 'Seen today', value: seen, bg: 'var(--te-soft)' },
+          { e: '⚡', label: 'Average wait', value: '4 min', bg: 'var(--lil)' },
         ]}
       />
 
@@ -47,10 +47,10 @@ export function DoctorQueue() {
                 </button>
               </div>
             ))}
-            {!waiting.length && <Row art={<span style={{ fontSize: 26 }}>☕</span>} title="Queue is clear. Take a break." />}
+            {!waiting.length && <Row art={<Em e="☕" size={40} />} title="Queue is clear. Take a break." />}
             {db.DS.seen.concat(db.DS.fin.map((n) => [n, 'Consult finished'])).slice(-3).map((x, i) => (
               <div className="qr" key={`s${i}`} style={{ opacity: 0.75 }}>
-                <span style={{ fontSize: 22 }}>✓</span>
+                <Em e="✅" size={40} />
                 <div><b>{x[0]}</b><small>{x[1]} · seen</small></div>
               </div>
             ))}
@@ -66,7 +66,7 @@ export function DoctorQueue() {
                 <div className="sp" />
                 <Badge tone={cur[3] ? 'h' : 'n'}>{cur[3] ? 'PRIORITY' : 'NORMAL'}</Badge>
               </div>
-              <Row art={<span style={{ fontSize: 22 }}>🧭</span>} title={`Triage: ${OUT[cur[4]][0]}`} sub="AI suggestion · agent can override" />
+              <Row art={<Em e="🧭" size={40} />} title={`Triage: ${OUT[cur[4]][0]}`} sub="AI suggestion · agent can override" />
               <div className="chat" style={{ minHeight: 120 }}>
                 <div className="m p" style={{ animation: 'none', background: 'var(--card)', color: 'var(--ink)' }}>
                   Hello doctor, I have {cur[2].toLowerCase()}.
@@ -153,12 +153,12 @@ export function DoctorPrescribe() {
         </Card>
 
         <div className="col">
-          <Card className="f" style={{ background: '#FFF1CC', color: '#1D1A3A' }}>
+          <Card className="f" style={{ background: 'var(--go-soft)', color: 'var(--ink)' }}>
             <HD>Issued today</HD>
             <div className="today" style={{ height: 'auto' }}>
               {db.D_RX.map((r, i) => (
                 <div className="qr" key={i}>
-                  <span style={{ fontSize: 22 }}>💊</span>
+                  <Em e="💊" size={40} />
                   <div style={{ flex: 1 }}><b>{r[0]}</b><small>{r[1]}</small></div>
                   <Badge tone="n">{r[2]}</Badge>
                 </div>
@@ -168,12 +168,12 @@ export function DoctorPrescribe() {
           <Card className="f">
             <h3 className="serif">{pt.replace(' (you)', '')}</h3>
             <Row
-              art={<span style={{ fontSize: 22 }}>📋</span>}
+              art={<Em e="📋" size={40} />}
               title="Test results"
               sub={pt.includes('you') ? 'CBC normal · sugar 126 mg/dL' : 'No recent results'}
             />
             <Row
-              art={<span style={{ fontSize: 22 }}>💬</span>}
+              art={<Em e="💬" size={40} />}
               title="Triage answers"
               sub={caseRow ? caseRow[2] : 'No triage case yet'}
             />
@@ -208,9 +208,9 @@ export function DoctorAppointments() {
         <Stats
           cols={3}
           items={[
-            { e: '📅', label: 'Appointments', value: db.APP.length, bg: '#E4DBFF' },
-            { e: '🟢', label: 'Status', value: X.on ? 'Online' : 'Offline', bg: '#D8F5EF' },
-            { e: '⏰', label: 'Next', value: next ? next.t : 'None', bg: '#FFF1CC' },
+            { e: '📅', label: 'Appointments', value: db.APP.length, bg: 'var(--lil)' },
+            { e: '🟢', label: 'Status', value: X.on ? 'Online' : 'Offline', bg: 'var(--te-soft)' },
+            { e: '⏰', label: 'Next', value: next ? next.t : 'None', bg: 'var(--go-soft)' },
           ]}
         />
         <div className="g2">
@@ -226,7 +226,7 @@ export function DoctorAppointments() {
                   right={a.st === 2 ? <Badge tone="n">DONE</Badge> : (
                     <>
                       <button className="ob" style={{ background: 'var(--vi)', color: '#fff' }} onClick={() => startAppt(i)}>{a.st ? 'Finish' : 'Start'}</button>
-                      <button className="ob" style={{ background: '#FFD9E0' }} onClick={() => cancelAppt(i)}>Cancel</button>
+                      <button className="ob" style={{ background: 'var(--red-soft)' }} onClick={() => cancelAppt(i)}>Cancel</button>
                     </>
                   )}
                 />
@@ -241,7 +241,7 @@ export function DoctorAppointments() {
                 style={{ justifyContent: 'center' }}
                 onClick={() => setDb((d) => ({ ...d, X: { ...d.X, on: d.X.on ? 0 : 1 } }))}
               >
-                {X.on ? '🟢 Online for consults' : '⚪ Offline'}
+                {X.on ? <><span className="status-dot" /> Online for consults</> : <><span className="status-dot off" /> Offline</>}
               </button>
               <small className="mono" style={{ color: 'var(--mut)' }}>OPEN SLOTS</small>
               <Chips
@@ -253,7 +253,7 @@ export function DoctorAppointments() {
             </Card>
             <Card className="f" style={{ background: 'var(--lil)' }}>
               <HD>Clinic</HD>
-              <Row art={<Em e="🏥" />} title="Sunrise Clinic · Giza" sub="Sat to Tue · 6 pm to 9 pm" />
+              <Row art={<Em e="🏥" />} title="WANES Clinic · Giza" sub="Sat to Tue · 6 pm to 9 pm" />
               <Row art={<Em e="🏠" />} title="Home visits" sub="Within 10 km · EGP 300" />
             </Card>
           </div>
@@ -277,9 +277,9 @@ export function DoctorResults() {
         <Stats
           cols={3}
           items={[
-            { e: '🧪', label: 'Waiting review', value: db.RESU.filter((r) => !r.st).length, bg: '#FFF1CC' },
-            { e: '⚠️', label: 'Abnormal', value: abnormal, bg: '#FFD9E0' },
-            { e: '✅', label: 'Reviewed', value: db.RESU.filter((r) => r.st).length, bg: '#D8F5EF' },
+            { e: '🧪', label: 'Waiting review', value: db.RESU.filter((r) => !r.st).length, bg: 'var(--go-soft)' },
+            { e: '⚠️', label: 'Abnormal', value: abnormal, bg: 'var(--red-soft)' },
+            { e: '✅', label: 'Reviewed', value: db.RESU.filter((r) => r.st).length, bg: 'var(--te-soft)' },
           ]}
         />
         <div className="g2">
@@ -305,7 +305,7 @@ export function DoctorResults() {
               <div key={i}>
                 <div className="ln" style={{ border: 0, padding: 0 }}>
                   <span>{r[0]}</span>
-                  <b style={{ color: r[1] < r[2] || r[1] > r[3] ? 'var(--red)' : '#007F6C' }}>
+                  <b style={{ color: r[1] < r[2] || r[1] > r[3] ? 'var(--red)' : 'var(--te)' }}>
                     {r[1]} {r[4]} {r[1] > r[3] ? '· high' : r[1] < r[2] ? '· low' : '· normal'}
                   </b>
                 </div>
@@ -345,9 +345,9 @@ export function DoctorPapers() {
         <Stats
           cols={3}
           items={[
-            { e: '✍️', label: 'To sign', value: db.PAP.filter((p) => !p.st).length, bg: '#FFF1CC' },
-            { e: '✅', label: 'Signed', value: db.PAP.filter((p) => p.st === 1).length, bg: '#D8F5EF' },
-            { e: '✕', label: 'Rejected', value: db.PAP.filter((p) => p.st === 2).length, bg: '#FFD9E0' },
+            { e: '✍️', label: 'To sign', value: db.PAP.filter((p) => !p.st).length, bg: 'var(--go-soft)' },
+            { e: '✅', label: 'Signed', value: db.PAP.filter((p) => p.st === 1).length, bg: 'var(--te-soft)' },
+            { e: '✕', label: 'Rejected', value: db.PAP.filter((p) => p.st === 2).length, bg: 'var(--red-soft)' },
           ]}
         />
         <div className="g2">
@@ -370,8 +370,8 @@ export function DoctorPapers() {
           <div className="col">
             <Card className="f" style={{ background: 'var(--lil)' }}>
               <HD>Preview</HD>
-              <div className="pp" style={{ background: '#fff', color: '#1D1A3A' }}>
-                <b style={{ font: "400 24px 'DM Serif Display'" }}>{p0.ty}</b>
+              <div className="pp" style={{ background: '#fff', color: 'var(--ink)' }}>
+                <b className="serif">{p0.ty}</b>
                 <small>Patient: {p0.pt.replace(' (you)', '')}</small>
                 {Array.from({ length: 7 }).map((_, i) => <i key={i} />)}
                 <div style={{ display: 'flex', justifyContent: 'flex-end' }}>
@@ -409,10 +409,10 @@ export function DoctorInsights() {
       <div className="pb rise" style={{ '--i': 1 }}>
         <Stats
           items={[
-            { e: '🩺', label: 'Consults this week', value: 31 + seen, bg: '#E4DBFF' },
-            { e: '⭐', label: 'Rating', value: '4.9', bg: '#FFF1CC' },
-            { e: '⏱️', label: 'Average consult', value: '11 min', bg: '#D8F5EF' },
-            { e: '🔁', label: 'Follow-ups', value: 9, bg: '#FFD9E0' },
+            { e: '🩺', label: 'Consults this week', value: 31 + seen, bg: 'var(--lil)' },
+            { e: '⭐', label: 'Rating', value: '4.9', bg: 'var(--go-soft)' },
+            { e: '⏱️', label: 'Average consult', value: '11 min', bg: 'var(--te-soft)' },
+            { e: '🔁', label: 'Follow-ups', value: 9, bg: 'var(--red-soft)' },
           ]}
         />
         <div className="g2">

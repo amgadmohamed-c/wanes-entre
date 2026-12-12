@@ -1,4 +1,6 @@
-/* Shared demo data for the Sunrise Clinic homecare prototype. */
+/* Shared demo data for the Wanes homecare prototype. */
+
+export const TAGLINE = 'Care that feels closer.';
 
 export const MP = { id: 'u', bg: '#EFE9FF', skin: '#E3B08C', hair: '#C9C4D9', style: 'bun', scrub: '#FF6A3D' };
 
@@ -11,6 +13,49 @@ export const P = [
   { id: 'l', k: 'Lab', n: 'Care Lab', s: 'Blood test at home', p: 180, r: 4.8, t: ['Tomorrow 8 am', 'Tomorrow 10 am'], bg: '#DCD3FF', skin: '#F2C9A7', hair: '#8A4B2A', style: 'bun', scrub: '#FF6A3D', mask: 1 },
   { id: 'm', k: 'Doctor', n: 'Dr. Yara Nabil', s: 'Cardiology', p: 220, r: 4.9, t: ['6:00 pm', '7:30 pm'], bg: '#FFE9A8', skin: '#D9A07A', hair: '#2B1F1F', style: 'hijab', scrub: '#6C4CF1', steth: 1 },
   { id: 'z', k: 'Nurse', n: 'Nurse Adel', s: 'Catheter & injections', p: 140, r: 4.6, t: ['7:00 pm', '8:00 pm'], bg: '#D8F5EF', skin: '#E8B18B', hair: '#3A2A2A', style: 'cap', cap: '#FF6A3D', scrub: '#FF6A3D', glasses: 1 },
+];
+
+/* Extra, presentation-only provider details. */
+export const PROVIDER_META = {
+  n: { exp: 14, langs: 'Arabic · English', reviews: 214, next: 'Today, 6:30 pm', quals: 'MD, Internal medicine · Cairo University', bio: 'Nour focuses on complex adult care, wound recovery and long-term condition management. Known for clear explanations and calm follow-ups.' },
+  o: { exp: 9, langs: 'Arabic · English · French', reviews: 168, next: 'Today, 7:00 pm', quals: 'MD, Family medicine · Ain Shams University', bio: 'Omar cares for the whole family, from everyday illness to preventive check-ups and coordinating specialist referrals.' },
+  s: { exp: 16, langs: 'Arabic · English', reviews: 301, next: 'Today, 8:15 pm', quals: 'MD, Geriatrics · Cairo University', bio: 'Salma specialises in memory care, frailty and medication reviews for older adults, with a gentle, family-first approach.' },
+  h: { exp: 11, langs: 'Arabic · English', reviews: 189, next: 'Today, 5:00 pm', quals: 'Registered nurse · Wound care certified', bio: 'Hana handles wound dressings, injections and post-operative checks at home. Families describe her as punctual, gentle and thorough.' },
+  k: { exp: 7, langs: 'Arabic', reviews: 94, next: 'Today, 6:00 pm', quals: 'Registered nurse · Elderly care', bio: 'Karim supports older adults with mobility, medication routines and companionship, with a steady and patient manner.' },
+  l: { exp: 6, langs: 'Arabic · English', reviews: 122, next: 'Tomorrow, 8:00 am', quals: 'Licensed laboratory · Home collection', bio: 'Care Lab brings sample collection, ECG and routine panels to your door with same-day courier pickup.' },
+  m: { exp: 12, langs: 'Arabic · English', reviews: 176, next: 'Today, 6:00 pm', quals: 'MD, Cardiology · Cairo University', bio: 'Yara supports blood pressure, rhythm and heart-failure care, and works closely with home nursing teams.' },
+  z: { exp: 8, langs: 'Arabic', reviews: 71, next: 'Today, 7:00 pm', quals: 'Registered nurse · Catheter care', bio: 'Adel specialises in catheter care, injections and home recovery checks for adults and older patients.' },
+};
+
+export const SERVICE_CATALOG = [
+  { id: 'homecare', route: 'visits', icon: 'nurse', title: 'Homecare & nursing', kicker: 'At home', desc: 'Wound care, injections and recovery support from verified nurses.', price: 'From EGP 150 / visit', tone: 'violet', size: 'wide' },
+  { id: 'elderly', route: 'visits', icon: 'hands', title: 'Elderly care', kicker: 'Human-first', desc: 'Companionship, daily routines and sitting by the hour.', price: 'From EGP 120 / hr', tone: 'coral', size: 'tall' },
+  { id: 'consult', route: 'care', icon: 'stethoscope', title: 'Online consultations', kicker: 'Same day', desc: 'Video or chat with a licensed doctor, without the trip.', price: 'From EGP 200', tone: 'mint', size: '' },
+  { id: 'lab', route: 'orders', icon: 'flask', title: 'Home laboratory', kicker: 'At your door', desc: 'Tests and panels collected at home, results in your record.', price: 'From EGP 90', tone: 'lavender', size: '' },
+  { id: 'equipment', route: 'orders', icon: 'wheelchair', title: 'Equipment marketplace', kicker: 'Buy or rent', desc: 'Vetted new and used equipment from trusted sellers.', price: '6 listings near you', tone: 'cream', size: 'wide' },
+  { id: 'records', route: 'rec', icon: 'folder', title: 'Family health record', kicker: 'One story', desc: 'Prescriptions, results, documents and appointments together.', price: '4 family members', tone: 'white', size: '' },
+];
+
+export const CARE_TYPES = [
+  { id: 'elderly', label: 'Elderly sitting', desc: 'Companionship, routines and daily support.' },
+  { id: 'postop', label: 'Post-surgery care', desc: 'Recovery support after a procedure.' },
+  { id: 'nursing', label: 'Home nursing', desc: 'Clinical visits by registered nurses.' },
+];
+
+export const LAB_PACKAGES = [
+  { id: 'essential', name: 'Essential health check', tests: ['CBC', 'HbA1c'], price: 180, duration: '15 min', fasting: false, desc: 'A clear baseline for energy, blood sugar and general health.', popular: true, prep: 'No fasting needed. Drink water normally.' },
+  { id: 'heart', name: 'Heart & cholesterol panel', tests: ['Lipid profile', 'CBC'], price: 210, duration: '15 min', fasting: true, desc: 'Cholesterol, triglycerides and a full blood count in one visit.', popular: false, prep: 'Fast for 9 hours. Water is fine.' },
+  { id: 'vitamin', name: 'Vitamin & wellness panel', tests: ['Vitamin D', 'CBC'], price: 230, duration: '15 min', fasting: false, desc: 'A focused check for fatigue, bone health and low vitamin D.', popular: false, prep: 'No fasting needed.' },
+  { id: 'family', name: 'Family basics', tests: ['CBC', 'HbA1c', 'Lipid profile'], price: 300, duration: '20 min', fasting: true, desc: 'A shared panel for two adults, collected in one home visit.', popular: true, prep: 'Fast for 9 hours. Water is fine.' },
+];
+
+export const EQUIPMENT = [
+  { id: 'wheelchair', name: 'Lightweight wheelchair', cat: 'Mobility', condition: 'Used', mode: 'Rent', price: 150, priceLabel: 'EGP 150 / week', seller: 'MediRent', rating: 4.8, orders: 126, verified: true, art: 'wheelchair', badge: 'Best seller', stock: '2 available', desc: 'A foldable, serviced wheelchair for everyday indoor and outdoor use. Delivered clean with a safety check.', specs: ['Folds flat for transport', 'Seat width 46 cm', 'Serviced before every rental'] },
+  { id: 'oxygen', name: 'Oxygen concentrator', cat: 'Respiratory', condition: 'New', mode: 'Buy', price: 14500, priceLabel: 'EGP 14,500', seller: 'Cairo Medical Supply', rating: 4.7, orders: 84, verified: true, art: 'oxygen', badge: 'New arrival', stock: 'In stock', desc: 'Quiet 5 L/min concentrator with a two-year warranty and a home set-up visit.', specs: ['5 L/min continuous flow', 'Includes humidifier bottle', 'Two-year warranty'] },
+  { id: 'bed', name: 'Adjustable hospital bed', cat: 'Home care', condition: 'Used', mode: 'Rent', price: 600, priceLabel: 'EGP 600 / month', seller: 'MediRent', rating: 4.8, orders: 126, verified: true, art: 'bed', badge: '', stock: '1 available', desc: 'A three-function bed with side rails and a pressure-relief mattress for safer home recovery.', specs: ['Three adjustable positions', 'Side rails included', 'Pressure-relief mattress'] },
+  { id: 'glucometer', name: 'Smart glucometer kit', cat: 'Monitoring', condition: 'New', mode: 'Buy', price: 450, priceLabel: 'EGP 450', seller: 'HomeCare Equipment', rating: 4.6, orders: 57, verified: false, art: 'glucometer', badge: '', stock: 'In stock', desc: 'A compact blood glucose meter with 50 strips and a companion app for family sharing.', specs: ['50 test strips included', 'Results in 5 seconds', 'Bluetooth family sharing'] },
+  { id: 'walker', name: 'Foldable walking frame', cat: 'Mobility', condition: 'New', mode: 'Buy', price: 900, priceLabel: 'EGP 900', seller: 'MediRent', rating: 4.8, orders: 126, verified: true, art: 'walker', badge: '', stock: 'In stock', desc: 'A lightweight walking frame with a padded grip and height adjustment for confident daily movement.', specs: ['Aluminium frame', 'Height adjustable', 'Folds for storage'] },
+  { id: 'bp', name: 'Upper-arm BP monitor', cat: 'Monitoring', condition: 'Used', mode: 'Buy', price: 350, priceLabel: 'EGP 350', seller: 'HomeCare Equipment', rating: 4.6, orders: 57, verified: false, art: 'bp', badge: '', stock: '3 available', desc: 'A clinically validated upper-arm monitor with a large display and memory for two users.', specs: ['Clinically validated cuff', 'Two-user memory', 'Large backlit display'] },
 ];
 
 export const mk = (id, bg, skin, hair, style, scrub) => ({ ...MP, id, bg, skin, hair, style, scrub });
@@ -82,16 +127,22 @@ export const CARETAKERS = [
   {
     id: 'a1', n: 'Amina Fathy', s: 'Elderly sitting · dementia care', exp: 8, r: 4.9, rate: 120,
     tags: ['Elderly sitting', 'Medication reminders', 'Mobility support'],
+    bio: 'Amina creates a calm, predictable day for older adults, especially families living with dementia. She is known for gentle routines and clear family updates.',
+    quals: 'Certified caregiver · Dementia care · First aid', langs: 'Arabic · English', reviews: 96, avail: 'Today', care: ['elderly'],
     o: mk('ca1', '#E4DBFF', '#D9A07A', '#2B1F1F', 'bun', '#6C4CF1'),
   },
   {
     id: 'a2', n: 'Mariam Saleh', s: 'Post-surgery care · companionship', exp: 11, r: 4.8, rate: 140,
     tags: ['Post-surgery care', 'Meal preparation', 'Companionship'],
+    bio: 'Mariam helps families settle back into a safe routine after surgery, from meal preparation to mobility and wound-care reminders.',
+    quals: 'Certified caregiver · Post-operative support · Nutrition basics', langs: 'Arabic · English · French', reviews: 142, avail: 'Tomorrow', care: ['postop', 'elderly'],
     o: mk('ca2', '#FFE9A8', '#E3A97F', '#C9C4D9', 'hijab', '#00A88F'),
   },
   {
     id: 'a3', n: 'Hassan Ali', s: 'Mobility support · transfers', exp: 5, r: 4.7, rate: 110,
     tags: ['Mobility support', 'Transfers', 'Light housekeeping'],
+    bio: 'Hassan focuses on safe movement at home: transfers, walking support and confidence-building after a fall or hospital stay.',
+    quals: 'Certified caregiver · Safe transfers · First aid', langs: 'Arabic', reviews: 58, avail: 'Today', care: ['elderly', 'postop'],
     o: mk('ca3', '#D8F5EF', '#C98F6B', '#241B1B', 'short', '#6C4CF1'),
   },
 ];
@@ -261,10 +312,10 @@ export const VF_SEED = [
 export const NAVS = {
   patient: [
     ['home', 'Home', 'M3 10l9-7 9 7v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2zM9 22V12h6v10'],
-    ['tri', 'Triage', 'M22 12h-4l-3 9L9 3l-3 9H2'],
-    ['care', 'Care', 'M12 5v14M5 12h14'],
-    ['visits', 'Visits', 'M3 4h18v18H3zM16 2v4M8 2v4M3 10h18'],
-    ['orders', 'Orders', 'M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4zM3 6h18M16 10a4 4 0 0 1-8 0'],
+    ['tri', 'Care line', 'M22 12h-4l-3 9L9 3l-3 9H2'],
+    ['care', 'Consult', 'M12 5v14M5 12h14'],
+    ['visits', 'Homecare', 'M3 4h18v18H3zM16 2v4M8 2v4M3 10h18'],
+    ['orders', 'Labs & shop', 'M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4zM3 6h18M16 10a4 4 0 0 1-8 0'],
     ['rec', 'Records', 'M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7zM14 2v5h6'],
     ['plans', 'Plans', 'M12 2l3 7h7l-5.5 4.5L18 21l-6-4-6 4 1.5-7.5L2 9h7z'],
   ],
