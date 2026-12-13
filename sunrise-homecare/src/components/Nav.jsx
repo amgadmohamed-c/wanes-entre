@@ -1,7 +1,7 @@
 import React, { useEffect, useRef } from 'react';
 import { NAVS, TOUR_STEPS } from '../data';
 import { useApp } from '../store';
-import { Icon, Wordmark } from './art';
+import { Icon } from './art';
 
 const NAV_ICON = {
   home: 'home', tri: 'pulse', care: 'stethoscope', visits: 'hands', orders: 'bag', rec: 'folder', plans: 'sparkle',
@@ -44,63 +44,45 @@ export default function Nav() {
 
   const isOn = (key, index) => page === key || (!page && index === 0);
 
-  /* Keep the active item visible when the mobile dock overflows. */
+  /* Keep the active item visible when the mobile bar overflows. */
   useEffect(() => {
     const box = scrollRef.current;
-    const active = box?.querySelector('.nb.on');
+    const active = box?.querySelector('.rail-btn.on');
     if (!box || !active || box.scrollWidth <= box.clientWidth + 1) return;
     active.scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'center' });
   }, [page, user.role]);
 
+  /* A floating icon rail on the fridge door; a bottom bar on phones. */
   return (
-    <nav className="nav" aria-label={`${user.role} navigation`}>
-      <div className="nav-brand">
-        <Wordmark />
-      </div>
+    <nav className="rail" aria-label={`${user.role} navigation`}>
+      <img className="rail-mark" src="/wanes-logo-mark.png" width="48" height="48" alt="WANES" draggable="false" />
 
-      <div className="nav-scroll" ref={scrollRef}>
+      <div className="rail-list" ref={scrollRef}>
         {groups.map(([label, list]) => (
-          <div className="nav-group" key={label}>
-            <span className="nav-group-label">{label}</span>
+          <div className="rail-group" role="group" aria-label={label} key={label}>
             {list.map(([key, name], index) => (
               <button
                 key={key}
                 type="button"
-                className={`nb ${isOn(key, index) ? 'on' : ''} ${tourKey === key ? 'tour-focus' : ''}`}
+                className={`rail-btn ${isOn(key, index) ? 'on' : ''} ${tourKey === key ? 'tour-focus' : ''}`}
                 aria-current={page === key ? 'page' : undefined}
+                aria-label={name}
                 onClick={() => go(key)}
               >
-                <span className="nb-icon"><Icon name={NAV_ICON[key] || 'sparkle'} size={20} /></span>
-                <span className="nb-label">{name}</span>
+                <Icon name={NAV_ICON[key] || 'sparkle'} size={20} />
+                <span className="rail-tip" aria-hidden="true">{name}</span>
               </button>
             ))}
           </div>
         ))}
       </div>
 
-      <div className="nav-foot">
-        <a className="nav-help" href="tel:123">
-          <span className="nav-help-icon"><Icon name="phone" size={18} /></span>
-          <span>
-            <b>Care line · 123</b>
-            <small>Answering day and night</small>
-          </span>
-        </a>
-        {user.role === 'patient' ? (
-          <button type="button" className="sos" onClick={openSos}>
-            <span className="sos-icon"><Icon name="alert" size={18} /></span>
-            <span>
-              <b>SOS 123</b>
-              <small>Urgent guidance</small>
-            </span>
-          </button>
-        ) : (
-          <div className="nav-role-chip">
-            <span className="dot" />
-            {user.role} portal
-          </div>
-        )}
-      </div>
+      {user.role === 'patient' && (
+        <button type="button" className="rail-sos" onClick={openSos} aria-label="SOS 123, urgent guidance">
+          <b>SOS</b>
+          <span className="rail-tip" aria-hidden="true">Urgent guidance</span>
+        </button>
+      )}
     </nav>
   );
 }

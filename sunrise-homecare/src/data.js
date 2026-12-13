@@ -2,16 +2,23 @@
 
 export const TAGLINE = 'Care that feels closer.';
 
+/* Arabic first names for the demo accounts, for the greeting. */
+export const AR_NAMES = { Ashraqat: 'أشرقت', Neblo: 'نبلو', Mona: 'منى', Nour: 'نور', Hana: 'هنا', Dina: 'دينا' };
+const TITLES = /^(dr\.?|nurse|mr\.?|mrs\.?|ms\.?)$/i;
+/* First real name in a display name, skipping titles like "Dr." or "Nurse". */
+export const firstName = (name = '') => name.split(/\s+/).find((w) => w && !TITLES.test(w)) || '';
+export const arabicName = (name) => AR_NAMES[firstName(name)] || '';
+
 export const MP = { id: 'u', bg: '#EFE9FF', skin: '#E3B08C', hair: '#C9C4D9', style: 'bun', scrub: '#FF6A3D' };
 
 export const P = [
   { id: 'n', k: 'Doctor', n: 'Dr. Neblo', s: 'Internal medicine', p: 250, r: 4.9, t: ['6:30 pm', '7:15 pm', '8:00 pm'], bg: '#FFD9C7', skin: '#EBB68F', hair: '#3A2A2A', style: 'bun', scrub: '#00A88F', steth: 1 },
-  { id: 'o', k: 'Doctor', n: 'Dr. Omar Samy', s: 'Family medicine', p: 200, r: 4.8, t: ['7:00 pm', '7:45 pm', '9:00 pm'], bg: '#DCD3FF', skin: '#C98F6B', hair: '#241B1B', style: 'short', scrub: '#6C4CF1', glasses: 1, steth: 1 },
+  { id: 'o', k: 'Doctor', n: 'Dr. Omar Samy', s: 'Family medicine', p: 200, r: 4.8, t: ['7:00 pm', '7:45 pm', '9:00 pm'], bg: '#DCD3FF', skin: '#C98F6B', hair: '#241B1B', style: 'short', scrub: 'var(--accent)', glasses: 1, steth: 1 },
   { id: 's', k: 'Doctor', n: 'Dr. Salma Hany', s: 'Geriatrics', p: 300, r: 4.9, t: ['8:15 pm', '9:00 pm', '9:30 pm'], bg: '#FFE9A8', skin: '#E3A97F', hair: '#FF6A3D', style: 'hijab', scrub: '#fff', steth: 1 },
-  { id: 'h', k: 'Nurse', n: 'Nurse Hana', s: 'Wound care · home visits', p: 150, r: 4.9, t: ['5:00 pm', '6:00 pm', '7:00 pm'], bg: '#D8F5EF', skin: '#F0C4A0', hair: '#6B3A1E', style: 'cap', cap: '#6C4CF1', scrub: '#6C4CF1', mask: 1 },
+  { id: 'h', k: 'Nurse', n: 'Nurse Hana', s: 'Wound care · home visits', p: 150, r: 4.9, t: ['5:00 pm', '6:00 pm', '7:00 pm'], bg: '#D8F5EF', skin: '#F0C4A0', hair: '#6B3A1E', style: 'cap', cap: 'var(--accent)', scrub: 'var(--accent)', mask: 1 },
   { id: 'k', k: 'Nurse', n: 'Nurse Karim', s: 'Elderly care', p: 120, r: 4.7, t: ['Today 6 pm', 'Tomorrow 9 am'], bg: '#FFD9C7', skin: '#A9714F', hair: '#1D1A3A', style: 'curly', scrub: '#00A88F' },
   { id: 'l', k: 'Lab', n: 'Care Lab', s: 'Blood test at home', p: 180, r: 4.8, t: ['Tomorrow 8 am', 'Tomorrow 10 am'], bg: '#DCD3FF', skin: '#F2C9A7', hair: '#8A4B2A', style: 'bun', scrub: '#FF6A3D', mask: 1 },
-  { id: 'm', k: 'Doctor', n: 'Dr. Yara Nabil', s: 'Cardiology', p: 220, r: 4.9, t: ['6:00 pm', '7:30 pm'], bg: '#FFE9A8', skin: '#D9A07A', hair: '#2B1F1F', style: 'hijab', scrub: '#6C4CF1', steth: 1 },
+  { id: 'm', k: 'Doctor', n: 'Dr. Yara Nabil', s: 'Cardiology', p: 220, r: 4.9, t: ['6:00 pm', '7:30 pm'], bg: '#FFE9A8', skin: '#D9A07A', hair: '#2B1F1F', style: 'hijab', scrub: 'var(--accent)', steth: 1 },
   { id: 'z', k: 'Nurse', n: 'Nurse Adel', s: 'Catheter & injections', p: 140, r: 4.6, t: ['7:00 pm', '8:00 pm'], bg: '#D8F5EF', skin: '#E8B18B', hair: '#3A2A2A', style: 'cap', cap: '#FF6A3D', scrub: '#FF6A3D', glasses: 1 },
 ];
 
@@ -61,37 +68,37 @@ export const EQUIPMENT = [
 export const mk = (id, bg, skin, hair, style, scrub) => ({ ...MP, id, bg, skin, hair, style, scrub });
 
 export const OUT = [
-  ['Urgent', '🚑', '#FFD9E0', 'Call 123 now'],
-  ['Nurse', '💉', '#E4DBFF', 'Home visit today'],
-  ['Doctor now', '🩺', '#D8F5EF', 'Online consult'],
-  ['Advice', '💬', '#FFF1CC', 'Self-care tips'],
+  ['Urgent', '🚑', 'var(--urgent-soft)', 'Call 123 now'],
+  ['Nurse', '💉', 'var(--accent-soft)', 'Home visit today'],
+  ['Doctor now', '🩺', 'var(--accent-soft)', 'Online consult'],
+  ['Advice', '💬', 'var(--accent-soft)', 'Self-care tips'],
 ];
 
 export const SV = [
-  ['🩺', 'Online doctor', 'Video or chat', '#EFE9FF', 'care'],
-  ['🤝', 'Caretaker', 'Elderly care & sitting', '#E4DBFF', 'visits'],
-  ['🧪', 'Lab test', 'At your door', '#F3EEFF', 'orders'],
-  ['💊', 'Medicine', 'Fast delivery', '#FFF4E5', 'orders'],
-  ['🩻', 'Radiology', 'With request', '#FFEDEE', 'orders'],
-  ['🦽', 'Equipment', 'Buy or rent', '#EDF3FF', 'orders'],
+  ['🩺', 'Online doctor', 'Video or chat', 'var(--accent-soft)', 'care'],
+  ['🤝', 'Caretaker', 'Elderly care & sitting', 'var(--accent-soft)', 'visits'],
+  ['🧪', 'Lab test', 'At your door', 'var(--accent-soft)', 'orders'],
+  ['💊', 'Medicine', 'Fast delivery', 'var(--accent-soft)', 'orders'],
+  ['🩻', 'Radiology', 'With request', 'var(--accent-soft)', 'orders'],
+  ['🦽', 'Equipment', 'Buy or rent', 'var(--accent-soft)', 'orders'],
 ];
 
 export const TD = [
-  ['💗', 'Not feeling well?', 'Answer 3 questions and we guide you', '#FFD9E0', 'triage'],
-  ['💊', 'Medicine refill due', 'Confirm before Tuesday', '#FFF1CC', 'records'],
-  ['🧪', 'Blood test result ready', 'Care Lab · tap to view', '#E4DBFF', 'records'],
+  ['💗', 'Not feeling well?', 'Answer 3 questions and we guide you', 'var(--urgent-soft)', 'triage'],
+  ['💊', 'Medicine refill due', 'Confirm before Tuesday', 'var(--accent-soft)', 'records'],
+  ['🧪', 'Blood test result ready', 'Care Lab · tap to view', 'var(--accent-soft)', 'records'],
 ];
 
 export const NT = [
-  ['6 Apr', 'BP 130/80 · wound clean', '#D8F5EF', '🩹'],
-  ['3 Apr', 'Sugar 126 · medicine taken', '#FFF1CC', '🩸'],
-  ['30 Mar', 'Walk 10 min · good mood', '#E4DBFF', '🚶'],
+  ['6 Apr', 'BP 130/80 · wound clean', 'var(--accent-soft)', '🩹'],
+  ['3 Apr', 'Sugar 126 · medicine taken', 'var(--accent-soft)', '🩸'],
+  ['30 Mar', 'Walk 10 min · good mood', 'var(--accent-soft)', '🚶'],
 ];
 
 export const REM = [
-  ['✅', 'Insurance remark', 'Signed by Dr. Neblo · today', '#D8F5EF'],
-  ['✅', 'Sick leave paper', 'Signed by Dr. Omar · 2 Apr', '#D8F5EF'],
-  ['⏳', 'Referral form', 'Waiting for signature', '#FFF1CC'],
+  ['✅', 'Insurance remark', 'Signed by Dr. Neblo · today', 'var(--accent-soft)'],
+  ['✅', 'Sick leave paper', 'Signed by Dr. Omar · 2 Apr', 'var(--accent-soft)'],
+  ['⏳', 'Referral form', 'Waiting for signature', 'var(--accent-soft)'],
 ];
 
 export const EQ = [
@@ -115,7 +122,7 @@ export const TPL = {
 
 export const PLP = { Solo: 299, Family: 749, 'Care Plus': 1290 };
 export const SUBS = { Solo: 120, Family: 150, 'Care Plus': 42 };
-export const PLAN_BG = { Solo: '#E4DBFF', Family: '', 'Care Plus': '#FFF1CC' };
+export const PLAN_BG = { Solo: '', Family: '', 'Care Plus': '' };
 export const PLAN_FEATURES = {
   Solo: ['2 caretaker hours', 'Online doctor chat', '24/7 care line'],
   Family: ['12 caretaker hours for 4 people', 'Unlimited online chat', 'Elderly sitting included', 'One family bill'],
@@ -129,7 +136,7 @@ export const CARETAKERS = [
     tags: ['Elderly sitting', 'Medication reminders', 'Mobility support'],
     bio: 'Amina creates a calm, predictable day for older adults, especially families living with dementia. She is known for gentle routines and clear family updates.',
     quals: 'Certified caregiver · Dementia care · First aid', langs: 'Arabic · English', reviews: 96, avail: 'Today', care: ['elderly'],
-    o: mk('ca1', '#E4DBFF', '#D9A07A', '#2B1F1F', 'bun', '#6C4CF1'),
+    o: mk('ca1', '#E4DBFF', '#D9A07A', '#2B1F1F', 'bun', 'var(--accent)'),
   },
   {
     id: 'a2', n: 'Mariam Saleh', s: 'Post-surgery care · companionship', exp: 11, r: 4.8, rate: 140,
@@ -143,7 +150,7 @@ export const CARETAKERS = [
     tags: ['Mobility support', 'Transfers', 'Light housekeeping'],
     bio: 'Hassan focuses on safe movement at home: transfers, walking support and confidence-building after a fall or hospital stay.',
     quals: 'Certified caregiver · Safe transfers · First aid', langs: 'Arabic', reviews: 58, avail: 'Today', care: ['elderly', 'postop'],
-    o: mk('ca3', '#D8F5EF', '#C98F6B', '#241B1B', 'short', '#6C4CF1'),
+    o: mk('ca3', '#D8F5EF', '#C98F6B', '#241B1B', 'short', 'var(--accent)'),
   },
 ];
 
@@ -155,13 +162,13 @@ export const CARE_REVIEWS = [
 
 /* ---------- Field operations ---------- */
 export const LAB_TECHS = [
-  { n: 'Yara Mostafa', area: 'Giza · Dokki', service: 'Home blood draw', next: 'Today, 11:30 am', st: 'On the way', o: mk('lt1', '#FFE9A8', '#E3A97F', '#2B1F1F', 'bun', '#6C4CF1') },
+  { n: 'Yara Mostafa', area: 'Giza · Dokki', service: 'Home blood draw', next: 'Today, 11:30 am', st: 'On the way', o: mk('lt1', '#FFE9A8', '#E3A97F', '#2B1F1F', 'bun', 'var(--accent)') },
   { n: 'Mahmoud Adel', area: 'Agouza', service: 'Sample pickup', next: 'Today, 1:00 pm', st: 'Assigned', o: mk('lt2', '#DCD3FF', '#C98F6B', '#241B1B', 'short', '#00A88F') },
-  { n: 'Nourhan Samir', area: 'Zamalek', service: 'Home ECG', next: 'Tomorrow, 9:00 am', st: 'Available', o: mk('lt3', '#D8F5EF', '#F0C4A0', '#6B3A1E', 'hijab', '#6C4CF1') },
+  { n: 'Nourhan Samir', area: 'Zamalek', service: 'Home ECG', next: 'Tomorrow, 9:00 am', st: 'Available', o: mk('lt3', '#D8F5EF', '#F0C4A0', '#6B3A1E', 'hijab', 'var(--accent)') },
 ];
 
 export const DELIVERY_STAFF = [
-  { n: 'Omar Khaled', zone: 'Giza · Dokki', order: '#2041 · Nile Pharmacy', eta: '12 min', st: 'Delivering', o: mk('dl1', '#FFD9C7', '#A9714F', '#1D1A3A', 'short', '#6C4CF1') },
+  { n: 'Omar Khaled', zone: 'Giza · Dokki', order: '#2041 · Nile Pharmacy', eta: '12 min', st: 'Delivering', o: mk('dl1', '#FFD9C7', '#A9714F', '#1D1A3A', 'short', 'var(--accent)') },
   { n: 'Tamer Nabil', zone: 'Agouza', order: '#2044 · Nile Pharmacy', eta: '28 min', st: 'Preparing', o: mk('dl2', '#DDEBFF', '#E8B18B', '#3A2A2A', 'curly', '#00A88F') },
   { n: 'Salma Hany', zone: 'Mohandessin', order: '#2043 · MediRent', eta: '45 min', st: 'Assigned', o: mk('dl3', '#E4DBFF', '#C98F6B', '#241B1B', 'bun', '#FF6A3D') },
 ];
@@ -193,7 +200,7 @@ export const AGN = ['Dina (agent)', 'Yusuf (agent)', 'Hala (agent)'];
 export const JS_ = [['📝', 'New'], ['🧭', 'Triaged'], ['👩‍⚕️', 'Assigned'], ['🏠', 'In progress'], ['✅', 'Completed']];
 export const NURSE_ST = ['Start route', 'Check in', 'Complete visit', '✓ Done'];
 export const NURSE_SB = ['Assigned', 'On the way', 'Checked in', 'Done'];
-export const NURSE_SC = ['#E4DBFF', '#FFF1CC', '#D8F5EF', '#fff'];
+export const NURSE_SC = ['var(--accent-soft)', 'var(--warn-soft)', 'var(--ok-soft)', 'var(--bg-2)'];
 export const DS_SEEN = [['Layla S.', 'Blood pressure follow-up'], ['Youssef A.', 'Skin rash']];
 export const D_RX_SEED = [
   ['Sara Ali', 'Paracetamol · CBC', 'Delivered', 0],
@@ -218,13 +225,13 @@ export const EV_SEED = [
 
 export const CS_SEED = [
   ['Ashraqat', 72, 'Wound care · blood pressure', 1, 2, MP, 1],
-  ['Hoda Mahmoud', 78, 'Heart condition', 1, 0, mk('q1', '#FFD9C7', '#C98F6B', '#C9C4D9', 'hijab', '#6C4CF1')],
+  ['Hoda Mahmoud', 78, 'Heart condition', 1, 0, mk('q1', '#FFD9C7', '#C98F6B', '#C9C4D9', 'hijab', 'var(--accent)')],
   ['Ibrahim Fawzy', 81, 'Diabetes', 1, 1, mk('q2', '#DCD3FF', '#E3B08C', '#C9C4D9', 'short', '#00A88F')],
   ['Sara Ali', 34, 'Fever 2 days', 0, 2, mk('q3', '#FFE9A8', '#E8B18B', '#3A2A2A', 'bun', '#FF6A3D')],
-  ['Karim Adel', 27, 'Mild cough', 0, 3, mk('q4', '#D8F5EF', '#A9714F', '#1D1A3A', 'curly', '#6C4CF1')],
+  ['Karim Adel', 27, 'Mild cough', 0, 3, mk('q4', '#D8F5EF', '#A9714F', '#1D1A3A', 'curly', 'var(--accent)')],
   ['Mariam Tarek', 66, 'Blood pressure', 1, 2, mk('q5', '#FFD9E0', '#E3A97F', '#C9C4D9', 'hijab', '#FF6A3D')],
   ['Tamer Nabil', 45, 'Back pain', 0, 2, mk('q6', '#DDEBFF', '#C98F6B', '#241B1B', 'short', '#00A88F')],
-  ['Dalia Ahmed', 58, 'Dizziness', 1, 1, mk('q7', '#FFE9A8', '#F0C4A0', '#6B3A1E', 'bun', '#6C4CF1')],
+  ['Dalia Ahmed', 58, 'Dizziness', 1, 1, mk('q7', '#FFE9A8', '#F0C4A0', '#6B3A1E', 'bun', 'var(--accent)')],
 ];
 
 export const VIS_SEED = [
@@ -244,7 +251,7 @@ export const PT_SEED = [
 ];
 
 export const REQ_SEED = [
-  { n: 'Layla Hassan', a: 69, s: 'Insulin injection', d: '2.1 km', t: 'Tomorrow 9 am', p: 140, hi: 1, o: mk('r1', '#FFE9A8', '#E3A97F', '#C9C4D9', 'hijab', '#6C4CF1') },
+  { n: 'Layla Hassan', a: 69, s: 'Insulin injection', d: '2.1 km', t: 'Tomorrow 9 am', p: 140, hi: 1, o: mk('r1', '#FFE9A8', '#E3A97F', '#C9C4D9', 'hijab', 'var(--accent)') },
   { n: 'Mahmoud Gad', a: 74, s: 'Catheter care', d: '3.4 km', t: 'Today 8 pm', p: 160, hi: 1, o: mk('r2', '#DCD3FF', '#C98F6B', '#C9C4D9', 'short', '#00A88F') },
   { n: 'Nada Samy', a: 29, s: 'Blood pressure check', d: '1.2 km', t: 'Tomorrow 11 am', p: 120, hi: 0, o: mk('r3', '#D8F5EF', '#F0C4A0', '#6B3A1E', 'bun', '#FF6A3D') },
   { n: 'Fatma Osman', a: 81, s: 'Wound dressing', d: '4.8 km', t: 'Tomorrow 1 pm', p: 150, hi: 1, o: mk('r4', '#FFD9C7', '#E8B18B', '#C9C4D9', 'hijab', '#00A88F') },

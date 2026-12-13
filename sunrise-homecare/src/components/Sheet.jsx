@@ -110,7 +110,7 @@ export default function Sheet() {
         )}
         <Note tone="violet" icon="info">
           {isOnline
-            ? 'Online consultation only. Doctors do not make home visits — a caretaker can be arranged separately when hands-on help is needed.'
+            ? 'Online consultation only. Doctors do not make home visits, but a caretaker can be arranged separately when hands-on help is needed.'
             : 'A verified professional comes to the address on your case. The care team confirms the visit before it starts.'}
         </Note>
         <button type="button" className="btn b-vi sheet-cta" onClick={() => confirmBooking(p, time)}>
@@ -242,7 +242,7 @@ export default function Sheet() {
         <button type="button" className="btn b-em" onClick={openSos}>
           <Icon name="phone" size={17} /> Emergency? Call 123
         </button>
-        <small className="sheet-disclaimer">This routes your care — it is not a diagnosis. A clinician reviews urgent cases.</small>
+        <small className="sheet-disclaimer">This routes your care. It is not a diagnosis. A clinician reviews urgent cases.</small>
       </div>
     );
   } else if (sheet.kind === 'result') {
