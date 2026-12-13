@@ -108,24 +108,20 @@ export default function AccountBar() {
     <header className="topbar">
       <div className="tb-left">
         <div className="tb-mobile-brand"><Wordmark compact /></div>
-        <div className="crumbs">
-          <span className="crumbs-portal">{meta.short} portal</span>
-          <Icon name="chevron" size={14} />
-          <b>{current[1]}</b>
-        </div>
+        <p className="bar-title">{current[1]}</p>
       </div>
 
-      <div className="tb-actions">
-        <button type="button" className="tb-search" onClick={() => setSearchOpen(true)} aria-label="Search Wanes">
+      <div className="tb-actions bar-actions">
+        <button type="button" className="bar-find" onClick={() => setSearchOpen(true)} aria-label="Search Wanes">
           <Icon name="search" size={18} />
-          <span className="tb-search-text">Search services, people, equipment…</span>
-          <kbd>⌘K</kbd>
+          <span className="bar-find-text">Search services, people, equipment</span>
         </button>
 
         <div className="tb-notif">
           <button
             type="button"
-            className="tb-icon"
+            className="bar-icon"
+            title="Notifications"
             aria-label="Notifications"
             aria-expanded={notifOpen}
             onClick={openNotif}
@@ -161,22 +157,20 @@ export default function AccountBar() {
           )}
         </div>
 
-        <div className="tb-account" title={`${user.name} · ${user.email}`}>
-          {meta.avatar ? <Avatar o={meta.avatar} size={38} /> : (
-            <span className="tb-initials">{user.name.split(' ').map((s) => s[0]).slice(0, 2).join('')}</span>
+        {/* The account is a name label held to the door by a small magnet. */}
+        <div className="bar-name" title={`${user.name} · ${user.email}`}>
+          {meta.avatar ? <Avatar o={meta.avatar} size={30} /> : (
+            <span className="bar-initials" aria-hidden="true">{user.name.split(' ').map((s) => s[0]).slice(0, 2).join('')}</span>
           )}
-          <span className="tb-account-copy">
+          <span className="bar-name-copy">
             <b>{user.name}</b>
             <small>{meta.short}</small>
           </span>
         </div>
 
-        <div className="roles">
-          <button type="button" className="rl" onClick={signOut} aria-label="Sign out">
-            <Icon name="logout" size={16} />
-            <span>Sign out</span>
-          </button>
-        </div>
+        <button type="button" className="bar-icon" onClick={signOut} title="Sign out" aria-label="Sign out">
+          <Icon name="logout" size={18} />
+        </button>
       </div>
 
       {searchOpen && (

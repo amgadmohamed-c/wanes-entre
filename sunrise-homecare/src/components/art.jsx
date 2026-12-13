@@ -309,14 +309,10 @@ export function EquipmentArt({ kind, className = '' }) {
   );
 }
 
+/* Ambient blobs were retired with the flat colour system. Kept as a no-op so
+   existing imports (Login) keep working until they are removed. */
 export function Blobs() {
-  return (
-    <>
-      <div className="blob b1" />
-      <div className="blob b2" />
-      <div className="blob b3" />
-    </>
-  );
+  return null;
 }
 
 /* Celebration confetti, same behaviour as the prototype. */

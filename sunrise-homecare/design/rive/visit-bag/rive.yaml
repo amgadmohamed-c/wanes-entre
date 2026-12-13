@@ -1,0 +1,5 @@
+name: wanes-visit-bag
+main: VisitBag
+exclude:
+  - tools
+  - art

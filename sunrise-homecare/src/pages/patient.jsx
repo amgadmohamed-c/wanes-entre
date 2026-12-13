@@ -7,203 +7,201 @@ import {
 import {
   PROVIDER_META, SERVICE_CATALOG, CARETAKERS, CARE_REVIEWS, WARN_SIGNS,
   LAB_TECHS, DELIVERY_STAFF, EQUIP_SELLERS, EQUIPMENT, MP, MSG, TP, PLAN_FEATURES, PLAN_BG,
+  arabicName, firstName,
 } from '../data';
+import {
+  Blister, Envelope, FridgeObject, PhoneList, Receipt, Slip, Ticket,
+} from '../components/fridge';
 
-/* ---------------- Home ---------------- */
+/* ---------------- Home: the family fridge ---------------- */
+const PLAN_HOURS = 12;
+const PLAN_USED = 4;
+/* Remembers what the fridge last showed, so the pop and the tear play once, on the change. */
+const fridgeSeen = { booked: null };
+const calm = () => typeof window !== 'undefined'
+  && window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
+
 export function PatientHome() {
-  const { db, go, openTri, openBook } = useApp();
-  const { JI, EV, providers, S } = db;
-  const caretaker = CARETAKERS.find((c) => c.id === S.ct) || CARETAKERS[0];
+  const { db, user, go, openTri, openBook } = useApp();
+  const { JI, EV, VIS, providers } = db;
+  const caretaker = CARETAKERS.find((c) => c.id === db.S.ct) || CARETAKERS[0];
   const booked = JI >= 2;
+  const myVisit = VIS.find((v) => v.me);
 
-  const today = [
-    { icon: 'heart', title: 'Not feeling well?', sub: 'Start the AI symptom check', bg: 'var(--lil)', run: () => openTri() },
-    { icon: 'pill', title: 'Medicine refill due', sub: 'Confirm before Tuesday', bg: 'var(--go-soft)', run: () => go('orders') },
-    { icon: 'flask', title: 'Blood test result ready', sub: 'Care Lab · view report', bg: 'var(--b1)', run: () => go('rec') },
-  ];
+  /* Play the moment only when the booking is new since the fridge was last seen. */
+  const [moment, setMoment] = useState(() => (
+    booked && fridgeSeen.booked === false && !calm() ? 'tear' : null
+  ));
+  const [stubGone, setStubGone] = useState(() => booked && moment !== 'tear');
+  useEffect(() => {
+    if (booked && fridgeSeen.booked === false && moment !== 'tear') {
+      if (calm()) setStubGone(true);
+      else setMoment('tear');
+    }
+    if (!booked) setStubGone(false);
+    fridgeSeen.booked = booked;
+  }, [booked]); // eslint-disable-line react-hooks/exhaustive-deps
+
+  const first = firstName(user?.name || 'Mona Said') || 'there';
+  const morning = new Date().getHours() < 12;
+  const arName = arabicName(user?.name);
+  const greetAr = `${morning ? 'صباح الخير' : 'مساء الخير'}${arName ? ` يا ${arName}` : ''}`;
+  const greetEn = `${morning ? 'Good morning' : 'Good evening'}, ${first}.`;
+
+  const used = PLAN_USED + (booked ? 1 : 0);
+  const left = PLAN_HOURS - used;
+  const doctors = providers.filter((p) => p.k === 'Doctor').slice(0, 3);
+  const events = EV.filter((e) => e[4]).slice(0, 6);
 
   return (
-    <section className="pg" id="home">
-      <Top
-        small="Mona Said · 72 · Family plan"
-        title="Good morning,"
-        em="Mona"
-        right={(
-          <div className="top-person">
-            <Badge tone="n"><span className="live-dot" /> Care line open</Badge>
-            <Avatar o={{ ...MP, id: 'me' }} size={50} />
-          </div>
-        )}
-      />
-
-      <div className="home-hero rise" style={{ '--i': 1 }}>
-        <div className="home-hero-copy">
-          <span className="hero-kicker"><i /> 24/7 urgent &amp; care line</span>
-          <div className="hotline-row">
-            <span className="hotline-number">123</span>
-            <a className="hotline-call" href="tel:123"><Icon name="phone" size={17} /> Call now</a>
-          </div>
-          <h2 className="serif">Serious care, one call away.</h2>
-          <p>
-            Call the hotline or let our AI care agent assess the symptoms. A clinician reviews
-            every urgent case before care is arranged.
-          </p>
-          <div className="hero-actions">
-            <a className="btn b-co" href="tel:123"><Icon name="phone" size={17} /> Call the hotline</a>
-            <button type="button" className="btn hero-ghost" onClick={() => openTri()}>Start symptom check</button>
-            <button type="button" className="btn hero-ghost" onClick={() => go('care')}>Talk to a doctor</button>
+    <section className="pg fridge-home" id="home" aria-labelledby="home-greeting">
+      <div className="fridge-door">
+        <div className="door-panel">
+          <img className="door-mark" src="/wanes-logo-mark.png" alt="" aria-hidden="true" draggable="false" />
+          <p className="door-ar" dir="rtl" lang="ar">{greetAr}</p>
+          <h1 id="home-greeting" className="door-hello">{greetEn}</h1>
+          <p className="door-line">Tell us how you feel and a clinician reviews it within minutes. For anything urgent, call 123.</p>
+          <div className="door-actions">
+            <a className="fr-btn is-urgent" href="tel:123"><Icon name="phone" size={18} /> Call 123</a>
+            <button type="button" className="fr-btn is-paper" onClick={() => openTri()}>Describe your symptoms</button>
           </div>
         </div>
 
-        <aside className="ai-panel">
-          <div className="ai-status"><span className="ai-dot" /> AI care agent · online</div>
-          <h3 className="serif">How the agent works</h3>
-          <div className="ai-steps">
-            {[
-              ['Describe the symptoms', 'Four short questions, no forms to fill.'],
-              ['Warning signs are checked', 'If something is urgent, we tell you to call 123 immediately.'],
-              ['The right team is arranged', 'A coordinator confirms a doctor, caretaker or self-care plan.'],
-            ].map(([title, sub], i) => (
-              <div className="ai-step" key={title}><i>{i + 1}</i><div><b>{title}</b><small>{sub}</small></div></div>
-            ))}
+        <FridgeObject tilt={1} className="fr-plan">
+          <h2 className="obj-title">Family plan</h2>
+          <p className="obj-sub">{left} care hours left this month, for 4 family members.</p>
+          <Blister
+            total={PLAN_HOURS}
+            used={used}
+            fresh={moment === 'tear' ? used - 1 : -1}
+            label={`${used} of ${PLAN_HOURS} care hours used`}
+          />
+          <div className="obj-foot">
+            <span>Renews 1 January</span>
+            <button type="button" className="fr-link" onClick={() => go('plans')}>Manage plan</button>
           </div>
-          <button type="button" className="btn ai-launch" onClick={() => openTri()}>
-            Describe your symptoms <Icon name="arrow" size={16} />
-          </button>
-          <small className="ai-note">The AI suggests. A clinician decides. You can always call 123.</small>
-        </aside>
+        </FridgeObject>
 
-        <div className="hero-stats">
-          <div><b>24/7</b><small>Hotline coverage</small></div>
-          <div><b>&lt; 2 min</b><small>Average AI routing</small></div>
-          <div><b>180+</b><small>Doctors online</small></div>
-        </div>
-      </div>
-
-      <div className="g2 rise" style={{ '--i': 2 }}>
-        <Card className="f status-card">
-          <div className="hd">
-            <div>
-              <h3 className="serif">{booked ? 'Your caretaker today' : 'No caretaker booked yet'}</h3>
-              <small className="muted">{booked ? `Elderly sitting · ${S.ctFrom} – ${S.ctTo}` : 'Elderly sitting from EGP 120 / hour'}</small>
-            </div>
-            <div className="sp" />
-            <Badge tone={booked ? 'n' : 'c'}>{booked ? 'With you' : 'Available'}</Badge>
-          </div>
-          <div className="caretaker-row">
-            <Avatar o={caretaker.o} size={72} />
-            <div className="cr-copy">
-              <b>{caretaker.n}</b>
-              <small>{booked ? `${caretaker.s} · ★ ${caretaker.r}` : `Recommended · ${caretaker.s} · ★ ${caretaker.r}`}</small>
-            </div>
-            <b className="mono cr-rate">{booked ? `${S.ctFrom} – ${S.ctTo}` : `EGP ${caretaker.rate}/hr`}</b>
-          </div>
-          {booked ? (
-            <>
-              <Track avatar={<Avatar o={caretaker.o} size={50} />} />
-              <div className="steps">
-                <span className="d">Confirmed</span>
-                <span className="d">Assigned</span>
-                <span className="d">With you</span>
-                <span>Review</span>
-              </div>
-            </>
-          ) : (
-            <button type="button" className="btn b-vi online-cta" onClick={() => go('visits')}>
-              Book a caretaker <Icon name="arrow" size={16} />
+        <Ticket
+          tilt={-1.2}
+          className="fr-visit"
+          tearing={moment === 'tear'}
+          onTorn={() => { setMoment(null); setStubGone(true); }}
+          stub={!stubGone && (
+            <button type="button" className="tk-book" onClick={() => go('visits')} disabled={booked}>
+              <b>{booked ? 'Booked' : 'Book this visit'}</b>
+              <small>EGP {caretaker.rate} / hr</small>
             </button>
           )}
-        </Card>
-
-        <Card className="f plan-card">
-          <div className="hd">
-            <h3 className="serif">Family plan</h3>
-            <div className="sp" />
-            <Badge tone="n">Active</Badge>
-          </div>
-          <div className="plan-numbers">
-            <div><b>12</b><small>care hours left</small></div>
-            <div><b>4</b><small>family members</small></div>
-          </div>
-          <Progress value={12} max={24} tone="violet" label="Care hours remaining" />
-          <div className="plan-foot">
-            <span>Renews 1 January</span>
-            <button type="button" className="link-btn" onClick={() => go('plans')}>Manage plan <Icon name="arrow" size={14} /></button>
-          </div>
-        </Card>
-      </div>
-
-      <Section
-        eyebrow="One ecosystem"
-        title="Care built around the family"
-        sub="Every service joins the same record, the same team and the same care plan."
-      />
-
-      <div className="service-tiles rise" style={{ '--i': 3 }}>
-        {SERVICE_CATALOG.map((s, i) => (
-          <button
-            type="button"
-            key={s.id}
-            className={`service-tile tone-${s.tone} ${s.size || ''}`}
-            style={{ '--i': i }}
-            onClick={() => go(s.route)}
-          >
-            <span className="service-tile-top">
-              <ServiceIcon name={s.icon} size={24} />
-              <span className="service-kicker">{s.kicker}</span>
+        >
+          <small className="obj-kicker">{booked ? 'Your next visit' : 'Suggested visit'}</small>
+          <b className="tk-time">{booked ? `Thu · ${myVisit?.t || `${db.S.ctFrom} – ${db.S.ctTo}`}` : 'Thu 4:00 pm'}</b>
+          <span className="tk-where">At home in Giza{booked ? '' : ', about 6 hours'}</span>
+          <div className="tk-who">
+            <Avatar o={caretaker.o} size={52} />
+            <span>
+              <b>{caretaker.n}</b>
+              <small>{caretaker.s}</small>
             </span>
-            <b>{s.title}</b>
-            <small>{s.desc}</small>
-            <span className="service-price">{s.price}<Icon name="arrow" size={15} /></span>
-          </button>
-        ))}
-      </div>
-
-      <div className="home-bottom rise" style={{ '--i': 4 }}>
-        <Card className="f">
-          <HD badge={<Badge tone="n">Video or chat</Badge>}>Doctors available online</HD>
-          <div className="provider-strip">
-            {providers.filter((p) => p.k === 'Doctor').slice(0, 3).map((p) => (
-              <div className="mini-provider" key={p.id}>
-                <Avatar o={p} size={64} />
-                <div className="mp-copy">
-                  <b>{p.n}</b>
-                  <small>{p.s}</small>
-                  <span className="stars">★ {p.r} · {PROVIDER_META[p.id]?.exp || 8} yrs</span>
-                </div>
-                <button type="button" className="btn b-vi mp-btn" onClick={() => openBook(p)}>
-                  Book · EGP {p.p}
-                </button>
-              </div>
-            ))}
           </div>
-        </Card>
+          {booked && (
+            <button type="button" className="fr-link" onClick={() => go('visits')}>See the visit</button>
+          )}
+        </Ticket>
 
-        <Card className="f">
-          <HD badge={<span className="badge-soft">Today</span>}>For you</HD>
-          <div className="today-list">
-            {today.map((t) => (
-              <button type="button" className="today-item" key={t.title} onClick={t.run}>
-                <span className="ti-icon" style={{ background: t.bg }}><Icon name={t.icon} size={20} /></span>
-                <span className="ti-copy"><b>{t.title}</b><small>{t.sub}</small></span>
-                <Icon name="chevron" size={16} />
-              </button>
-            ))}
-          </div>
-          <Note tone="lavender" icon="shield">
-            Your care team can see every request you make here — no need to repeat your story.
-          </Note>
-        </Card>
-      </div>
+        <Slip tilt={0.8} className="fr-rx">
+          <span className="rx-mark" aria-hidden="true">℞</span>
+          <small className="obj-kicker">Dr. Nour Adel · Internal medicine</small>
+          <ul className="rx-lines">
+            <li><b>Amlodipine 5 mg</b><small>1 tablet at 8 am</small></li>
+            <li><b>Paracetamol 1 g</b><small>When needed, at 2 pm</small></li>
+          </ul>
+          <span className="hand rx-note">Refill by Tue</span>
+          <button type="button" className="fr-link" onClick={() => go('orders')}>Order the refill</button>
+        </Slip>
 
-      <Card className="rise" style={{ '--i': 5 }}>
-        <HD badge={<span className="badge-soft">Triage · doctors · caretakers · pharmacy</span>}>Case HC-1042 timeline</HD>
-        <div className="timeline">
-          {EV.filter((e) => e[4]).slice(0, 6).map((e, i) => (
-            <Row key={i} art={<Em e={e[0]} />} title={e[1]} sub={`${e[2]} · ${e[3]}`} />
-          ))}
+        <div className="fr-lab">
+          <Envelope
+            tilt={-0.6}
+            from="Care Lab · 9:30 am"
+            title="Blood test results"
+            note={`for ${first}`}
+            onOpen={() => go('rec')}
+          />
         </div>
-      </Card>
+
+        <PhoneList
+          tilt={-0.5}
+          className="fr-doctors"
+          note="Doctors on call tonight"
+          holder={(
+            <a className="fr-careline" href="tel:123" aria-label="Call the care line, 123">
+              <b>123</b>
+              <small>Care line</small>
+            </a>
+          )}
+          foot={<button type="button" className="fr-link" onClick={() => go('care')}>See all doctors</button>}
+        >
+          {doctors.map((p) => (
+            <li key={p.id}>
+              <Avatar o={p} size={46} />
+              <span className="pl-who">
+                <b>{p.n}</b>
+                <small>{p.s} · ★ {p.r} · {PROVIDER_META[p.id]?.exp || 8} yrs</small>
+              </span>
+              <span className="pl-price">EGP {p.p}</span>
+              <button type="button" className="fr-quiet" onClick={() => openBook(p)} aria-label={`Book ${p.n}, EGP ${p.p}`}>Book</button>
+            </li>
+          ))}
+        </PhoneList>
+
+        <Receipt
+          tilt={1.2}
+          className="fr-case"
+          head={(
+            <>
+              <span className="rc-brand" lang="ar" dir="rtl">ونيس</span>
+              <b>Case HC-1042</b>
+              <small>Mona Said · Giza</small>
+            </>
+          )}
+          foot="Your care team sees every line here, so you never repeat your story."
+        >
+          {events.length ? (
+            <ol className="rc-rows">
+              {events.map((e, i) => (
+                <li key={`${e[1]}-${i}`}>
+                  <time>{e[2]}</time>
+                  <span>{e[1]}</span>
+                  <small>{e[3]}</small>
+                </li>
+              ))}
+            </ol>
+          ) : (
+            <p className="rc-empty">Nothing yet. Your first request will print here.</p>
+          )}
+        </Receipt>
+      </div>
+
+      <div className="fr-services" aria-labelledby="svc-title">
+        <div className="svc-head">
+          <h2 id="svc-title" className="obj-title">Book a service</h2>
+          <p className="obj-sub">Each one joins the same record and the same care team.</p>
+        </div>
+        <ul className="svc-magnets">
+          {SERVICE_CATALOG.map((s) => (
+            <li key={s.id}>
+              <button type="button" className="svc-magnet" onClick={() => go(s.route)}>
+                <span className="svc-icon"><ServiceIcon name={s.icon} size={22} /></span>
+                <span>
+                  <b>{s.title}</b>
+                  <small>{s.price}</small>
+                </span>
+              </button>
+            </li>
+          ))}
+        </ul>
+      </div>
     </section>
   );
 }
@@ -993,7 +991,7 @@ export function PatientRecords() {
           <span className="vital-label">Heart rate</span>
           <div className="big serif"><span className="heart-icon"><Icon name="heart" size={24} /></span><CountUp to={v.hr} /><small>bpm</small></div>
           <svg className="ecg" viewBox="0 0 300 70" aria-hidden="true">
-            <path d="M0 40 H60 L70 40 L78 10 L88 62 L96 40 H150 L160 40 L168 14 L178 58 L186 40 H300" fill="none" stroke="var(--te)" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" />
+            <path d="M0 40 H60 L70 40 L78 10 L88 62 L96 40 H150 L160 40 L168 14 L178 58 L186 40 H300" fill="none" stroke="var(--accent)" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" />
           </svg>
         </Card>
         <Card className="vital-card warm">
@@ -1014,13 +1012,13 @@ export function PatientRecords() {
           <HD>Everything in one record</HD>
           <div className="today-list">
             {[
-              { icon: 'pill', title: 'Prescription', sub: 'Dr. Nour · today · 2 items', bg: 'var(--go-soft)', run: () => go('orders') },
-              { icon: 'flask', title: 'Blood test result', sub: 'Ready to view · Care Lab', bg: 'var(--lil)', run: () => toast('Opening latest CBC report…') },
-              { icon: 'file', title: 'Insurance and paperwork', sub: 'Upload or download signed remarks', bg: 'var(--te-soft)', run: () => toast('Opening paperwork…') },
-              { icon: 'pulse', title: 'Home radiology', sub: 'A doctor request is required', bg: 'var(--red-soft)', run: () => go('orders') },
+              { icon: 'pill', title: 'Prescription', sub: 'Dr. Nour · today · 2 items', run: () => go('orders') },
+              { icon: 'flask', title: 'Blood test result', sub: 'Ready to view · Care Lab', run: () => toast('Opening latest CBC report…') },
+              { icon: 'file', title: 'Insurance and paperwork', sub: 'Upload or download signed remarks', run: () => toast('Opening paperwork…') },
+              { icon: 'pulse', title: 'Home radiology', sub: 'A doctor request is required', run: () => go('orders') },
             ].map((t) => (
               <button type="button" className="today-item" key={t.title} onClick={t.run}>
-                <span className="ti-icon" style={{ background: t.bg }}><Icon name={t.icon} size={20} /></span>
+                <span className="ti-icon"><Icon name={t.icon} size={20} /></span>
                 <span className="ti-copy"><b>{t.title}</b><small>{t.sub}</small></span>
                 <Icon name="chevron" size={16} />
               </button>
@@ -1066,7 +1064,7 @@ export function PatientRecords() {
           <div className="today-list">
             {db.REM.slice(0, 4).map((t, i) => (
               <div className="today-item static" key={i}>
-                <span className="ti-icon" style={{ background: t[3] }}><Icon name={t[0] === '✅' ? 'check' : 'clock'} size={18} /></span>
+                <span className="ti-icon"><Icon name={t[0] === '✅' ? 'check' : 'clock'} size={18} /></span>
                 <span className="ti-copy"><b>{t[1]}</b><small>{t[2]}</small></span>
                 <button type="button" className="ob" aria-label={`Download ${t[1]}`} onClick={() => toast('Downloading…')}>
                   <Icon name="download" size={16} />
@@ -1087,7 +1085,7 @@ export function PatientPlans() {
   const price = db.PLP[plan] || db.PLP.Family;
   const avatars = [
     { ...MP, id: 'f0' },
-    { ...db.providers[0], id: 'f1', bg: '#FFD9C7', skin: '#C98F6B', hair: '#241B1B', style: 'short', scrub: '#6C4CF1' },
+    { ...db.providers[0], id: 'f1', bg: '#FFD9C7', skin: '#C98F6B', hair: '#241B1B', style: 'short', scrub: 'var(--accent)' },
     { ...db.providers[2], id: 'f2', bg: '#FFE9A8', skin: '#E3A97F', hair: '#FF6A3D', style: 'hijab', scrub: '#00A88F' },
     { ...db.providers[3], id: 'f3', bg: '#D8F5EF', skin: '#F0C4A0', hair: '#6B3A1E', style: 'bun', scrub: '#FF6A3D' },
   ];
@@ -1148,12 +1146,12 @@ export function PatientPlans() {
           <small className="muted">12 care hours left · renews 1 January</small>
           <div className="today-list">
             {[
-              ['hands', 'Caretaker hours', '12 hours left this month', 'var(--lil)'],
-              ['stethoscope', 'Doctor chats', 'Unlimited', 'var(--te-soft)'],
-              ['flask', 'Home labs', '1 used', 'var(--co-soft)'],
-            ].map(([icon, title, sub, bg]) => (
+              ['hands', 'Caretaker hours', '12 hours left this month'],
+              ['stethoscope', 'Doctor chats', 'Unlimited'],
+              ['flask', 'Home labs', '1 used'],
+            ].map(([icon, title, sub]) => (
               <div className="today-item static" key={title}>
-                <span className="ti-icon" style={{ background: bg }}><Icon name={icon} size={19} /></span>
+                <span className="ti-icon"><Icon name={icon} size={19} /></span>
                 <span className="ti-copy"><b>{title}</b><small>{sub}</small></span>
               </div>
             ))}

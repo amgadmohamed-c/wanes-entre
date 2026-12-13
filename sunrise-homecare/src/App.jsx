@@ -6,7 +6,7 @@ import Nav from './components/Nav';
 import AccountBar from './components/AccountBar';
 import Sheet from './components/Sheet';
 import Toast from './components/Toast';
-import { Blobs } from './components/art';
+import { FridgeWallpaper } from './components/fridge';
 import {
   PatientHome, PatientTriage, PatientCare, PatientVisits, PatientOrders, PatientRecords, PatientPlans,
 } from './pages/patient';
@@ -55,18 +55,18 @@ export default function App() {
 
   useEffect(() => {
     if (!user) {
-      document.title = 'WANES — Care that feels closer.';
+      document.title = 'WANES · Care that feels closer.';
       return;
     }
     const portal = user.role === 'patient' ? 'Homecare' : `${user.role[0].toUpperCase()}${user.role.slice(1)}`;
-    document.title = `${label} · ${portal} — WANES`;
+    document.title = `${label} · ${portal} · WANES`;
   }, [user, label]);
 
   if (!user) return <Login />;
 
   return (
     <>
-      <Blobs />
+      <FridgeWallpaper />
       <div className="app">
         <Nav />
         <main className="main">

@@ -20,9 +20,9 @@ function seed() {
     VIS: VIS_SEED.map((v) => ({ ...v })),
     NT: NT.map((n) => [...n]),
     REM: [
-      ['✅', 'Insurance remark', 'Signed by Dr. Nour · today', '#D8F5EF'],
-      ['✅', 'Sick leave paper', 'Signed by Dr. Omar · 2 Apr', '#D8F5EF'],
-      ['⏳', 'Referral form', 'Waiting for signature', '#FFF1CC'],
+      ['✅', 'Insurance remark', 'Signed by Dr. Nour · today', 'var(--accent-soft)'],
+      ['✅', 'Sick leave paper', 'Signed by Dr. Omar · 2 Apr', 'var(--accent-soft)'],
+      ['⏳', 'Referral form', 'Waiting for signature', 'var(--accent-soft)'],
     ],
     RS: [['Amoxicillin 500 mg', 85], ['Paracetamol 1 g', 40], ['Vitamin D3', 60]],
     TESTS: ['CBC', 'HbA1c'],
@@ -364,7 +364,7 @@ export function AppProvider({ children }) {
     setDb((d) => {
       const v = d.VIS[d.NS.v] || d.VIS[0];
       const NT = v?.me
-        ? [[now(), `BP ${d.NS.bp} · ${d.NS.temp} °C · wound ${d.NS.wd.toLowerCase()}${d.NS.note ? ` · ${d.NS.note}` : ''}`, '#D8F5EF', '🩹'], ...d.NT]
+        ? [[now(), `BP ${d.NS.bp} · ${d.NS.temp} °C · wound ${d.NS.wd.toLowerCase()}${d.NS.note ? ` · ${d.NS.note}` : ''}`, 'var(--accent-soft)', '🩹'], ...d.NT]
         : d.NT;
       return {
         ...d,
@@ -494,7 +494,7 @@ export function AppProvider({ children }) {
       if (me) {
         if (d.DP.d.length) next.RS = d.DP.d.map((x) => [x, DRG[x] || 0]);
         if (d.DP.t.length) next.TESTS = [...d.DP.t];
-        if (d.DP.r.length) next.REM = [...d.DP.r.map((r) => ['✅', r, 'Signed by Dr. Nour · today', '#D8F5EF']), ...d.REM];
+        if (d.DP.r.length) next.REM = [...d.DP.r.map((r) => ['✅', r, 'Signed by Dr. Nour · today', 'var(--accent-soft)']), ...d.REM];
         next.S = { ...d.S, medOrdered: false, labBooked: false, sub: '' };
       }
       return next;
@@ -544,7 +544,7 @@ export function AppProvider({ children }) {
     if (!p) return;
     setDb((d) => {
       let REM = d.REM;
-      if (yes && p.me) REM = [['✅', p.ty, 'Signed by Dr. Nour · today', '#D8F5EF'], ...d.REM];
+      if (yes && p.me) REM = [['✅', p.ty, 'Signed by Dr. Nour · today', 'var(--accent-soft)'], ...d.REM];
       return {
         ...d,
         PAP: d.PAP.map((x, k) => (k === i ? { ...x, st: yes ? 1 : 2 } : x)),

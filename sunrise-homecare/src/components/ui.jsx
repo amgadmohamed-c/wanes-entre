@@ -90,10 +90,11 @@ export const Row = ({ art, title, sub, right, style, onClick, className = '', gr
   );
 };
 
-export const Em = ({ e, size = 46, bg = 'var(--lil)' }) => (
+/* Icon chips are always accent-soft; the old bg prop is accepted and ignored. */
+export const Em = ({ e, size = 46 }) => (
   <span
     className="pv"
-    style={{ background: bg, width: size, height: size, flex: `0 0 ${size}px`, fontSize: Math.round(size * 0.44) }}
+    style={{ width: size, height: size, flex: `0 0 ${size}px`, fontSize: Math.round(size * 0.44) }}
   >
     <Glyph e={e} size={Math.round(size * 0.48)} />
   </span>
@@ -119,9 +120,9 @@ export function CountUp({ to, decimals = 0, duration = 1200 }) {
   return <b>{(+val || 0).toFixed(decimals)}</b>;
 }
 
-export const Stat = ({ e, bg = 'var(--lil)', value, label, count = false, decimals = 0, tone }) => (
+export const Stat = ({ e, value, label, count = false, decimals = 0, tone }) => (
   <div className={`card sc ${tone ? `sc-${tone}` : ''}`}>
-    <div className="ic" style={{ background: bg }}><Glyph e={e} size={24} /></div>
+    <div className="ic"><Glyph e={e} size={24} /></div>
     <div className="sc-copy">
       {count ? <CountUp to={value} decimals={decimals} /> : <b>{value}</b>}
       <small>{label}</small>
@@ -133,7 +134,7 @@ export const Stats = ({ items, cols = 4 }) => (
   <div className={cols === 3 ? 'st3' : 'st4'}>
     {items.map((it, i) => (
       <div key={i} className="rise" style={{ '--i': i }}>
-        <Stat e={it.e} bg={it.bg} value={it.value} label={it.label} count={it.count} decimals={it.decimals || 0} />
+        <Stat e={it.e} value={it.value} label={it.label} count={it.count} decimals={it.decimals || 0} />
       </div>
     ))}
   </div>
@@ -283,7 +284,7 @@ export function Track({ avatar, pct }) {
   );
 }
 
-export const Bars = ({ data, labels, color = 'var(--te)', height = 190 }) => {
+export const Bars = ({ data, labels, color = 'var(--accent)', height = 190 }) => {
   const max = Math.max(...data, 1);
   return (
     <div className="bars" style={{ height }}>
@@ -317,7 +318,7 @@ export const HBars = ({ items, colors = 'var(--vi)' }) => {
   );
 };
 
-export const Spark = ({ data, color = 'var(--co)' }) => {
+export const Spark = ({ data, color = 'var(--accent)' }) => {
   const min = Math.min(...data);
   const max = Math.max(...data);
   const r = max - min || 1;
@@ -338,7 +339,7 @@ export const RangeBar = ({ value, lo, hi }) => {
   const bad = value < lo || value > hi;
   return (
     <div className="range-bar" style={{ position: 'relative', height: 12, background: 'var(--line)', borderRadius: 8 }}>
-      <div style={{ position: 'absolute', left: `${p(lo)}%`, width: `${p(hi) - p(lo)}%`, height: '100%', background: '#BFEBDD', borderRadius: 8 }} />
+      <div style={{ position: 'absolute', left: `${p(lo)}%`, width: `${p(hi) - p(lo)}%`, height: '100%', background: 'var(--ok-soft)', borderRadius: 8 }} />
       <div style={{ position: 'absolute', left: `${p(value)}%`, top: -4, width: 20, height: 20, borderRadius: '50%', marginLeft: -10, background: bad ? 'var(--red)' : 'var(--te)', border: '3px solid var(--card)' }} />
     </div>
   );
