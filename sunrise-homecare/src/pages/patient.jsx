@@ -6,7 +6,7 @@ import {
 } from '../components/ui';
 import {
   PROVIDER_META, SERVICE_CATALOG, CARETAKERS, CARE_REVIEWS, WARN_SIGNS,
-  LAB_TECHS, DELIVERY_STAFF, EQUIP_SELLERS, EQUIPMENT, MP, MSG, TP, PLAN_FEATURES, PLAN_BG,
+  LAB_TECHS, DELIVERY_STAFF, EQUIP_SELLERS, EQUIPMENT, MP, MSG, TP, PLAN_FEATURES, PLAN_BG, SN,
 } from '../data';
 
 /* ---------------- Home ---------------- */
@@ -25,9 +25,9 @@ export function PatientHome() {
   return (
     <section className="pg" id="home">
       <Top
-        small="Mona Said · 72 · Family plan"
+        small="Ashraqat · 72 · Family plan"
         title="Good morning,"
-        em="Mona"
+        em="Ashraqat"
         right={(
           <div className="top-person">
             <Badge tone="n"><span className="live-dot" /> Care line open</Badge>
@@ -290,7 +290,7 @@ export function PatientTriage() {
 
 /* ---------------- Care ---------------- */
 export function PatientCare() {
-  const { db, go, openBook, bookClinic } = useApp();
+  const { db, go, openBook, bookClinic, toast } = useApp();
   const [msgs, setMsgs] = useState([]);
   const [typing, setTyping] = useState(false);
   const [showRx, setShowRx] = useState(false);
@@ -334,6 +334,7 @@ export function PatientCare() {
   };
 
   const doctors = db.providers.filter((p) => p.k === 'Doctor');
+  const nextAppt = db.APP.find((a) => a.me && a.st < 2);
 
   return (
     <section className="pg" id="care">
@@ -344,12 +345,28 @@ export function PatientCare() {
         right={<Badge tone="n">180+ doctors online</Badge>}
       />
 
+      {nextAppt && (
+        <Card className="f next-consult rise" style={{ '--i': 1 }}>
+          <HD badge={<Badge tone="n">Confirmed</Badge>}>Your next consultation</HD>
+          <Row
+            art={<Em e="📅" size={42} />}
+            title={`${nextAppt.d ? `${nextAppt.d} · ` : ''}${nextAppt.t} · ${nextAppt.k}`}
+            sub="Dr. Omar Samy · family medicine · case HC-1042"
+            right={(
+              <button type="button" className="ob" onClick={() => toast('We will remind you 15 minutes before your consultation')}>
+                Remind me
+              </button>
+            )}
+          />
+        </Card>
+      )}
+
       <div className="g2 rise" style={{ '--i': 1 }}>
         <Card className="f chat-card">
           <div className="hd">
             <Avatar o={db.providers[0]} size={58} />
             <div className="chat-doctor">
-              <b>Dr. Nour Adel</b>
+              <b>Dr. Neblo Adel</b>
               <small><span className="live-dot" /> Internal medicine · online now</small>
             </div>
             <div className="sp" />
@@ -701,6 +718,7 @@ export function PatientOrders() {
     + (S.sub === 'ok' ? 55 : 0) + db.PRC['Delivery fee'];
   const labTotal = db.TESTS.reduce((a, t) => a + (TP[t] || 0), 0);
   const eqs = EQUIPMENT.filter((e) => (S.cond === 'All' || e.condition === S.cond) && (S.mode === 'All' || e.mode === S.mode));
+  const myOrders = db.ORD.filter((o) => o.me);
 
   return (
     <section className="pg" id="orders">
@@ -736,7 +754,7 @@ export function PatientOrders() {
 
       {service === 'medicine' && (
         <Card className="f order-card rise" style={{ '--i': 3 }}>
-          <HD badge={<Badge tone="n">From Dr. Nour&apos;s prescription</Badge>}>Medicine delivery</HD>
+          <HD badge={<Badge tone="n">From Dr. Neblo&apos;s prescription</Badge>}>Medicine delivery</HD>
           <div className="order-columns">
             <div className="order-main">
               <div className="rx-list">
@@ -797,7 +815,7 @@ export function PatientOrders() {
 
       {service === 'labs' && (
         <Card className="f order-card rise" style={{ '--i': 3 }}>
-          <HD badge={<Badge tone="n">Ordered by Dr. Nour</Badge>}>Home lab tests</HD>
+          <HD badge={<Badge tone="n">Ordered by Dr. Neblo</Badge>}>Home lab tests</HD>
           <div className="order-columns">
             <div className="order-main">
               <div className="rx-list">
@@ -822,7 +840,7 @@ export function PatientOrders() {
                       </div>
                     ))}
                   </div>
-                  <Row title="Results sent to patient and Dr. Nour" sub="Care Lab · case HC-1042" art={<Em e="flask" />} />
+                  <Row title="Results sent to patient and Dr. Neblo" sub="Care Lab · case HC-1042" art={<Em e="flask" />} />
                 </>
               ) : (
                 <button type="button" className="btn b-vi online-cta" onClick={bookLab}>
@@ -923,7 +941,7 @@ export function PatientOrders() {
                   <b>Doctor request {S.rq ? 'received' : 'required'} {S.rq ? <Icon name="check" size={14} /> : null}</b>
                   <small>Portable equipment and trained staff come to your home.</small>
                 </div>
-                {!S.rq && <button type="button" className="ob" onClick={askRadiology}>Ask Dr. Nour</button>}
+                {!S.rq && <button type="button" className="ob" onClick={askRadiology}>Ask Dr. Neblo</button>}
               </div>
               <Row
                 art={<Em e="file" size={42} />}
@@ -957,6 +975,26 @@ export function PatientOrders() {
         </Card>
       )}
 
+      {myOrders.length > 0 && (
+        <Card className="f rise" style={{ '--i': 4 }}>
+          <HD badge={<span className="badge-soft">Case HC-1042</span>}>Your recent orders</HD>
+          <div className="today-list">
+            {myOrders.map((o) => (
+              <div className="today-item static" key={o.id}>
+                <span className="ti-icon" style={{ background: 'var(--go-soft)' }}>
+                  <Icon name={o.ic === '💊' ? 'pill' : o.ic === '🧪' ? 'flask' : 'wheelchair'} size={19} />
+                </span>
+                <span className="ti-copy">
+                  <b>{o.vendor} · {o.id}</b>
+                  <small>EGP {o.price} · delivered to Giza (home)</small>
+                </span>
+                <Badge tone={o.st === 3 ? 'n' : o.st >= 4 ? 'h' : 'c'}>{SN[o.st]}</Badge>
+              </div>
+            ))}
+          </div>
+        </Card>
+      )}
+
       <button type="button" className="help-link" onClick={() => toast('A care coordinator will call you shortly')}>
         Need help choosing? Ask the care team <Icon name="arrow" size={15} />
       </button>
@@ -982,10 +1020,10 @@ export function PatientRecords() {
   return (
     <section className="pg" id="rec">
       <Top
-        small="Mona, 72 · live vitals"
+        small="Ashraqat, 72 · live vitals"
         title="Your"
         em="records"
-        right={<Badge tone="n">Dr. Nour · care team</Badge>}
+        right={<Badge tone="n">Dr. Neblo · care team</Badge>}
       />
 
       <div className="vitals rise" style={{ '--i': 1 }}>
@@ -1014,7 +1052,7 @@ export function PatientRecords() {
           <HD>Everything in one record</HD>
           <div className="today-list">
             {[
-              { icon: 'pill', title: 'Prescription', sub: 'Dr. Nour · today · 2 items', bg: 'var(--go-soft)', run: () => go('orders') },
+              { icon: 'pill', title: 'Prescription', sub: 'Dr. Neblo · today · 2 items', bg: 'var(--go-soft)', run: () => go('orders') },
               { icon: 'flask', title: 'Blood test result', sub: 'Ready to view · Care Lab', bg: 'var(--lil)', run: () => toast('Opening latest CBC report…') },
               { icon: 'file', title: 'Insurance and paperwork', sub: 'Upload or download signed remarks', bg: 'var(--te-soft)', run: () => toast('Opening paperwork…') },
               { icon: 'pulse', title: 'Home radiology', sub: 'A doctor request is required', bg: 'var(--red-soft)', run: () => go('orders') },
@@ -1029,7 +1067,7 @@ export function PatientRecords() {
         </Card>
         <Card className="doctor-side">
           <Avatar o={db.providers[0]} size={104} />
-          <b>Dr. Nour reviewed today</b>
+          <b>Dr. Neblo reviewed today</b>
           <span>Everything you order joins case HC-1042.</span>
           <button type="button" className="btn b-vi" onClick={() => go('care')}>
             Message doctor <Icon name="chat" size={16} />

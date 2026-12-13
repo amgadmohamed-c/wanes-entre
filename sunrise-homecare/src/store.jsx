@@ -20,7 +20,7 @@ function seed() {
     VIS: VIS_SEED.map((v) => ({ ...v })),
     NT: NT.map((n) => [...n]),
     REM: [
-      ['✅', 'Insurance remark', 'Signed by Dr. Nour · today', '#D8F5EF'],
+      ['✅', 'Insurance remark', 'Signed by Dr. Neblo · today', '#D8F5EF'],
       ['✅', 'Sick leave paper', 'Signed by Dr. Omar · 2 Apr', '#D8F5EF'],
       ['⏳', 'Referral form', 'Waiting for signature', '#FFF1CC'],
     ],
@@ -56,7 +56,7 @@ function seed() {
       ct: 'a1', ctFrom: '9 am', ctTo: '3 pm', ctSame: true,
     },
     NS: { v: 0, temp: 37.2, sug: 120, bp: '120/80', wd: 'Clean', ck: [], note: '' },
-    JI: 1,
+    JI: 3,
     vitals: { hr: 78, temp: 38.4, sugar: 126 },
     uploaded: false,
   };
@@ -122,7 +122,7 @@ export function AppProvider({ children }) {
     setDb((d) => {
       const CS = d.CS.filter((c) => !c[6]);
       CS.push([
-        mine ? 'Mona Said (you)' : 'New patient',
+        mine ? 'Ashraqat (you)' : 'New patient',
         mine ? 72 : 40,
         condition,
         hi ? 1 : 0,
@@ -167,7 +167,7 @@ export function AppProvider({ children }) {
     if (i === 1 && j < 2) {
       setDb((d) => {
         const CS = d.CS.filter((c) => !c[6]);
-        CS.push(['Mona Said (you)', 72, 'Emergency warning sign', 1, 0, MP, 1]);
+        CS.push(['Ashraqat (you)', 72, 'Emergency warning sign', 1, 0, MP, 1]);
         return {
           ...d,
           CS,
@@ -191,7 +191,7 @@ export function AppProvider({ children }) {
       let JI = d.JI;
       if (provider.k === 'Nurse' || provider.k === 'Caretaker') {
         VIS = [...d.VIS.filter((v) => !v.me), {
-          n: 'Mona Said', a: 72, s: provider.s, t: time, ad: 'Giza (home)', st: 0, me: 1, o: provider.o || provider,
+          n: 'Ashraqat', a: 72, s: provider.s, t: time, ad: 'Giza (home)', st: 0, me: 1, o: provider.o || provider,
         }];
         JI = 2;
       }
@@ -215,7 +215,7 @@ export function AppProvider({ children }) {
   const bookHomeVisit = useCallback((sv, t) => {
     setDb((d) => ({
       ...d,
-      VIS: [...d.VIS.filter((v) => !v.me), { n: 'Mona Said', a: 72, s: sv, t, ad: 'Giza (home)', st: 0, me: 1, o: MP }],
+      VIS: [...d.VIS.filter((v) => !v.me), { n: 'Ashraqat', a: 72, s: sv, t, ad: 'Giza (home)', st: 0, me: 1, o: MP }],
       JI: 2,
       EV: [ev('🤝', `Caretaker visit booked · ${sv} · ${t}`, 'Patient'), ...d.EV],
     }));
@@ -232,7 +232,7 @@ export function AppProvider({ children }) {
     setDb((d) => ({
       ...d,
       VIS: [...d.VIS.filter((v) => !v.me), {
-        n: 'Mona Said', a: 72, s: `Caretaker · ${caretaker.s}`, t: `${from} – ${to}`,
+        n: 'Ashraqat', a: 72, s: `Caretaker · ${caretaker.s}`, t: `${from} – ${to}`,
         ad: 'Giza (home)', st: 0, me: 1, o: caretaker.o, ct: 1, same,
       }],
       JI: 2,
@@ -249,7 +249,7 @@ export function AppProvider({ children }) {
   const bookClinic = useCallback((mode, day, slot) => {
     setDb((d) => ({
       ...d,
-      APP: [...d.APP, { t: slot, n: 'Mona Said (you)', k: 'Online', st: 0, me: 1 }],
+      APP: [...d.APP, { t: slot, n: 'Ashraqat (you)', k: 'Online', st: 0, me: 1 }],
       EV: [ev('💬', `Online consultation booked · ${day} ${slot}`, 'Patient'), ...d.EV],
     }));
     setSheet({
@@ -266,7 +266,7 @@ export function AppProvider({ children }) {
       return {
         ...d,
         S: { ...d.S, medOrdered: true },
-        ORD: [{ id: `#${2046 + d.ORD.length}`, ic: '💊', pt: 'Mona Said (you)', vendor: 'Nile Pharmacy', price: tot, st: 2 }, ...d.ORD],
+        ORD: [{ id: `#${2046 + d.ORD.length}`, ic: '💊', pt: 'Ashraqat (you)', vendor: 'Nile Pharmacy', price: tot, st: 2 }, ...d.ORD],
         EV: [ev('🛵', 'Medicine ordered · medical delivery assigned', 'Pharmacy'), ...d.EV],
       };
     });
@@ -277,15 +277,15 @@ export function AppProvider({ children }) {
     setDb((d) => ({
       ...d,
       S: { ...d.S, labBooked: true },
-      ORD: [{ id: `#${2046 + d.ORD.length}`, ic: '🧪', pt: 'Mona Said (you)', vendor: 'Care Lab', price: d.TESTS.reduce((a, t) => a + (TP[t] || 0), 0), st: 1 }, ...d.ORD],
+      ORD: [{ id: `#${2046 + d.ORD.length}`, ic: '🧪', pt: 'Ashraqat (you)', vendor: 'Care Lab', price: d.TESTS.reduce((a, t) => a + (TP[t] || 0), 0), st: 1 }, ...d.ORD],
       EV: [ev('🧪', `Home lab booked · ${d.S.ls}`, 'Patient'), ...d.EV],
     }));
     toast(`Booked ${db.S.ls}`);
     setTimeout(() => {
       setDb((d) => ({
         ...d,
-        RESU: [{ pt: 'Mona Said (you)', test: d.TESTS.join(' + '), rows: d.TESTS.flatMap((t) => TR[t] || []), st: 0, me: 1 }, ...d.RESU],
-        EV: [ev('📊', 'Results ready · sent to Dr. Nour', 'Lab'), ...d.EV],
+        RESU: [{ pt: 'Ashraqat (you)', test: d.TESTS.join(' + '), rows: d.TESTS.flatMap((t) => TR[t] || []), st: 0, me: 1 }, ...d.RESU],
+        EV: [ev('📊', 'Results ready · sent to Dr. Neblo', 'Lab'), ...d.EV],
       }));
     }, 4000);
   }, [db.S.labBooked, db.S.ls, toast]);
@@ -294,7 +294,7 @@ export function AppProvider({ children }) {
     setDb((d) => ({
       ...d,
       ORD: [{
-        id: `#${2046 + d.ORD.length}`, ic: '🦽', pt: 'Mona Said (you)', vendor: 'MediRent',
+        id: `#${2046 + d.ORD.length}`, ic: '🦽', pt: 'Ashraqat (you)', vendor: 'MediRent',
         price: Number(String(price).replace(/\D/g, '')) || 0, st: 0,
       }, ...d.ORD],
       EV: [ev('🦽', `${name} ordered`, 'Patient'), ...d.EV],
@@ -306,7 +306,7 @@ export function AppProvider({ children }) {
     setDb((d) => ({
       ...d,
       S: { ...d.S, rq: 1 },
-      EV: [ev('🩻', 'Radiology request sent to Dr. Nour', 'Patient'), ...d.EV],
+      EV: [ev('🩻', 'Radiology request sent to Dr. Neblo', 'Patient'), ...d.EV],
     }));
   }, []);
 
@@ -328,7 +328,7 @@ export function AppProvider({ children }) {
     setDb((d) => ({
       ...d,
       uploaded: true,
-      PAP: [{ pt: 'Mona Said (you)', ty: 'Insurance claim form', st: 0, me: 1 }, ...d.PAP],
+      PAP: [{ pt: 'Ashraqat (you)', ty: 'Insurance claim form', st: 0, me: 1 }, ...d.PAP],
       EV: [ev('📎', 'Insurance paper uploaded', 'Patient'), ...d.EV],
     }));
   }, [db.uploaded]);
@@ -380,7 +380,7 @@ export function AppProvider({ children }) {
   const escalate = useCallback(() => {
     setDb((d) => {
       const v = d.VIS[d.NS.v] || d.VIS[0];
-      const pt = v.me ? 'Mona Said (you)' : v.n;
+      const pt = v.me ? 'Ashraqat (you)' : v.n;
       const CS = [...d.CS];
       const k = CS.findIndex((c) => c[0] === pt);
       if (k >= 0) CS[k] = [...CS[k].slice(0, 3), 1, 2, ...CS[k].slice(5)];
@@ -428,7 +428,7 @@ export function AppProvider({ children }) {
     setDb((d) => ({
       ...d,
       X: { ...d.X, mg: { ...d.X.mg, [patient + med]: state } },
-      EV: [ev(state === 1 ? '💊' : '⚠️', `${med} ${state === 1 ? 'given' : 'missed'} · ${patient}`, 'Nurse', patient === 'Mona Said' ? 1 : 0), ...d.EV],
+      EV: [ev(state === 1 ? '💊' : '⚠️', `${med} ${state === 1 ? 'given' : 'missed'} · ${patient}`, 'Nurse', patient === 'Ashraqat' ? 1 : 0), ...d.EV],
     }));
   }, []);
 
@@ -447,7 +447,7 @@ export function AppProvider({ children }) {
     setDb((d) => ({
       ...d,
       DS: { ...d.DS, cur: name },
-      EV: name.includes('you') ? [ev('🩺', 'Dr. Nour joined your consultation', 'Doctor'), ...d.EV] : d.EV,
+      EV: name.includes('you') ? [ev('🩺', 'Dr. Neblo joined your consultation', 'Doctor'), ...d.EV] : d.EV,
     }));
   }, []);
 
@@ -489,12 +489,12 @@ export function AppProvider({ children }) {
         ...d,
         D_RX: [[patient.replace(' (you)', ''), [...d.DP.d, ...d.DP.t].join(' · ') || 'Papers only', 'Sent', me ? 1 : 0], ...d.D_RX],
         DP: { pt: patient, d: [], t: [], r: [] },
-        EV: [ev('💊', `Dr. Nour sent ${n} items · prescription, tests, remarks`, 'Doctor', me ? 1 : 0), ...d.EV],
+        EV: [ev('💊', `Dr. Neblo sent ${n} items · prescription, tests, remarks`, 'Doctor', me ? 1 : 0), ...d.EV],
       };
       if (me) {
         if (d.DP.d.length) next.RS = d.DP.d.map((x) => [x, DRG[x] || 0]);
         if (d.DP.t.length) next.TESTS = [...d.DP.t];
-        if (d.DP.r.length) next.REM = [...d.DP.r.map((r) => ['✅', r, 'Signed by Dr. Nour · today', '#D8F5EF']), ...d.REM];
+        if (d.DP.r.length) next.REM = [...d.DP.r.map((r) => ['✅', r, 'Signed by Dr. Neblo · today', '#D8F5EF']), ...d.REM];
         next.S = { ...d.S, medOrdered: false, labBooked: false, sub: '' };
       }
       return next;
@@ -509,7 +509,7 @@ export function AppProvider({ children }) {
       return {
         ...d,
         APP: d.APP.map((x, k) => (k === i ? { ...x, st: x.st + 1 } : x)),
-        EV: a.me ? [ev('🩺', `Dr. Nour ${a.st + 1 === 1 ? 'started' : 'finished'} your appointment`, 'Doctor'), ...d.EV] : d.EV,
+        EV: a.me ? [ev('🩺', `Dr. Neblo ${a.st + 1 === 1 ? 'started' : 'finished'} your appointment`, 'Doctor'), ...d.EV] : d.EV,
       };
     });
   }, []);
@@ -534,7 +534,7 @@ export function AppProvider({ children }) {
         ...d,
         RESU: d.RESU.map((x, k) => (k === d.X.rs ? { ...x, st: 1 } : x)),
         X: { ...d.X, rc: [] },
-        EV: [ev('📊', `Dr. Nour reviewed ${r.test} · ${d.X.rc.join(', ') || 'no action needed'}`, 'Doctor', r.me ? 1 : 0), ...d.EV],
+        EV: [ev('📊', `Dr. Neblo reviewed ${r.test} · ${d.X.rc.join(', ') || 'no action needed'}`, 'Doctor', r.me ? 1 : 0), ...d.EV],
       };
     });
   }, []);
@@ -544,7 +544,7 @@ export function AppProvider({ children }) {
     if (!p) return;
     setDb((d) => {
       let REM = d.REM;
-      if (yes && p.me) REM = [['✅', p.ty, 'Signed by Dr. Nour · today', '#D8F5EF'], ...d.REM];
+      if (yes && p.me) REM = [['✅', p.ty, 'Signed by Dr. Neblo · today', '#D8F5EF'], ...d.REM];
       return {
         ...d,
         PAP: d.PAP.map((x, k) => (k === i ? { ...x, st: yes ? 1 : 2 } : x)),

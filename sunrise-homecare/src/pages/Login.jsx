@@ -19,7 +19,7 @@ export default function Login() {
   const submit = (e) => {
     e.preventDefault();
     if (!/^\S+@\S+\.\S+$/.test(email.trim())) {
-      setError('Enter a valid email address, for example dr.nour@wanes.health.');
+      setError('Enter a valid email address, for example dr.neblo@wanes.health.');
       return;
     }
     if (password.length < 4) {

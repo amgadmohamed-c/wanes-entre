@@ -12,7 +12,7 @@ const login = async (email) => {
   await p.click("button[type=submit]");
   await p.waitForTimeout(900);
 };
-for (const [role, email] of [["admin", "admin@sunrise.clinic"], ["doctor", "dr.nour@sunrise.clinic"], ["nurse", "nurse.hana@sunrise.clinic"]]) {
+for (const [role, email] of [["admin", "admin@sunrise.clinic"], ["doctor", "dr.neblo@sunrise.clinic"], ["nurse", "nurse.hana@sunrise.clinic"]]) {
   await login(email);
   const nav = await p.locator("nav").evaluate((el) => ({
     cls: el.className,

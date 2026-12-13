@@ -5,7 +5,7 @@ export const ROLE_META = {
     label: 'Patient portal',
     short: 'Patient',
     emoji: '🧑',
-    who: 'Mona Said',
+    who: 'Ashraqat',
     note: 'Homecare, triage, visits, orders and records',
     nav: 'home',
     avatar: MP,
@@ -14,7 +14,7 @@ export const ROLE_META = {
     label: 'Doctor portal',
     short: 'Doctor',
     emoji: '🩺',
-    who: 'Dr. Nour Adel',
+    who: 'Dr. Neblo',
     note: 'Consult queue, prescriptions, results and paperwork',
     nav: 'doc1',
     avatar: P[0],
@@ -42,8 +42,8 @@ export const ROLE_META = {
 export const ROLES = ['patient', 'nurse', 'doctor', 'admin'];
 
 export const DEMO_ACCOUNTS = [
-  { email: 'mona@wanes.health', password: '1234', role: 'patient' },
-  { email: 'dr.nour@wanes.health', password: '1234', role: 'doctor' },
+  { email: 'ashraqat@wanes.health', password: '1234', role: 'patient' },
+  { email: 'dr.neblo@wanes.health', password: '1234', role: 'doctor' },
   { email: 'nurse.hana@wanes.health', password: '1234', role: 'nurse' },
   { email: 'admin@wanes.health', password: '1234', role: 'admin' },
 ];

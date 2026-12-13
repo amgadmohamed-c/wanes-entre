@@ -16,7 +16,7 @@ export function DoctorQueue() {
   return (
     <section className="pg on" id="doc1">
       <div className="top rise">
-        <div><small>Dr. Nour · online now</small><h1 className="serif">Consult <em>queue</em></h1></div>
+        <div><small>Dr. Neblo · online now</small><h1 className="serif">Consult <em>queue</em></h1></div>
         <div className="sp" />
         <Avatar o={db.providers[0]} size={52} />
       </div>
@@ -432,7 +432,7 @@ export function DoctorInsights() {
               <HD>What patients say</HD>
               <div className="ls">
                 {[
-                  ['Quick and clear', 'Dr. Nour explained my medicine well.'],
+                  ['Quick and clear', 'Dr. Neblo explained my medicine well.'],
                   ['Very kind', 'Booked a follow-up in one tap.'],
                 ].map((r) => <Row key={r[0]} art={<Em e="⭐" />} title={r[0]} sub={r[1]} />)}
               </div>
