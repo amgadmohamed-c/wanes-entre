@@ -73,7 +73,7 @@ await page.evaluate(() => localStorage.clear());
 await page.reload({ waitUntil: 'networkidle' });
 log('login title:', await page.title());
 log('login demo buttons:', await page.locator('.auth-demo-grid > button').count());
-await page.fill('#email', 'mona@wanes.health');
+await page.fill('#email', 'ashraqat@wanes.health');
 await page.fill('#password', '12');
 await page.click('button[type=submit]');
 log('login validation:', (await page.locator('.auth-error').textContent()).slice(0, 48));
@@ -81,7 +81,7 @@ await auditViewport('login-390', 390, 844);
 await page.setViewportSize({ width: 1440, height: 1000 });
 
 /* patient all routes */
-await login('mona@wanes.health');
+await login('ashraqat@wanes.health');
 await page.locator('.roles button.rl', { hasText: 'Sign out' }).waitFor();
 log('sign-out button visible:', await page.locator('.roles button.rl').isVisible());
 const patientRoutes = await routesFor();
@@ -142,7 +142,7 @@ async function portal(email, roleLabel) {
   }
 }
 
-await portal('dr.nour@wanes.health', 'doctor');
+await portal('dr.neblo@wanes.health', 'doctor');
 await portal('nurse.hana@wanes.health', 'nurse');
 await portal('admin@wanes.health', 'admin');
 

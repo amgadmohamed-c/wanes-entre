@@ -3,7 +3,7 @@
 export const TAGLINE = 'Care that feels closer.';
 
 /* Arabic first names for the demo accounts, for the greeting. */
-export const AR_NAMES = { Mona: 'منى', Nour: 'نور', Hana: 'هنا', Dina: 'دينا' };
+export const AR_NAMES = { Ashraqat: 'أشرقت', Neblo: 'نبلو', Mona: 'منى', Nour: 'نور', Hana: 'هنا', Dina: 'دينا' };
 const TITLES = /^(dr\.?|nurse|mr\.?|mrs\.?|ms\.?)$/i;
 /* First real name in a display name, skipping titles like "Dr." or "Nurse". */
 export const firstName = (name = '') => name.split(/\s+/).find((w) => w && !TITLES.test(w)) || '';
@@ -12,7 +12,7 @@ export const arabicName = (name) => AR_NAMES[firstName(name)] || '';
 export const MP = { id: 'u', bg: '#EFE9FF', skin: '#E3B08C', hair: '#C9C4D9', style: 'bun', scrub: '#FF6A3D' };
 
 export const P = [
-  { id: 'n', k: 'Doctor', n: 'Dr. Nour Adel', s: 'Internal medicine', p: 250, r: 4.9, t: ['6:30 pm', '7:15 pm', '8:00 pm'], bg: '#FFD9C7', skin: '#EBB68F', hair: '#3A2A2A', style: 'bun', scrub: '#00A88F', steth: 1 },
+  { id: 'n', k: 'Doctor', n: 'Dr. Neblo', s: 'Internal medicine', p: 250, r: 4.9, t: ['6:30 pm', '7:15 pm', '8:00 pm'], bg: '#FFD9C7', skin: '#EBB68F', hair: '#3A2A2A', style: 'bun', scrub: '#00A88F', steth: 1 },
   { id: 'o', k: 'Doctor', n: 'Dr. Omar Samy', s: 'Family medicine', p: 200, r: 4.8, t: ['7:00 pm', '7:45 pm', '9:00 pm'], bg: '#DCD3FF', skin: '#C98F6B', hair: '#241B1B', style: 'short', scrub: 'var(--accent)', glasses: 1, steth: 1 },
   { id: 's', k: 'Doctor', n: 'Dr. Salma Hany', s: 'Geriatrics', p: 300, r: 4.9, t: ['8:15 pm', '9:00 pm', '9:30 pm'], bg: '#FFE9A8', skin: '#E3A97F', hair: '#FF6A3D', style: 'hijab', scrub: '#fff', steth: 1 },
   { id: 'h', k: 'Nurse', n: 'Nurse Hana', s: 'Wound care · home visits', p: 150, r: 4.9, t: ['5:00 pm', '6:00 pm', '7:00 pm'], bg: '#D8F5EF', skin: '#F0C4A0', hair: '#6B3A1E', style: 'cap', cap: 'var(--accent)', scrub: 'var(--accent)', mask: 1 },
@@ -24,7 +24,7 @@ export const P = [
 
 /* Extra, presentation-only provider details. */
 export const PROVIDER_META = {
-  n: { exp: 14, langs: 'Arabic · English', reviews: 214, next: 'Today, 6:30 pm', quals: 'MD, Internal medicine · Cairo University', bio: 'Nour focuses on complex adult care, wound recovery and long-term condition management. Known for clear explanations and calm follow-ups.' },
+  n: { exp: 14, langs: 'Arabic · English', reviews: 214, next: 'Today, 6:30 pm', quals: 'MD, Internal medicine · Cairo University', bio: 'Neblo focuses on complex adult care, wound recovery and long-term condition management. Known for clear explanations and calm follow-ups.' },
   o: { exp: 9, langs: 'Arabic · English · French', reviews: 168, next: 'Today, 7:00 pm', quals: 'MD, Family medicine · Ain Shams University', bio: 'Omar cares for the whole family, from everyday illness to preventive check-ups and coordinating specialist referrals.' },
   s: { exp: 16, langs: 'Arabic · English', reviews: 301, next: 'Today, 8:15 pm', quals: 'MD, Geriatrics · Cairo University', bio: 'Salma specialises in memory care, frailty and medication reviews for older adults, with a gentle, family-first approach.' },
   h: { exp: 11, langs: 'Arabic · English', reviews: 189, next: 'Today, 5:00 pm', quals: 'Registered nurse · Wound care certified', bio: 'Hana handles wound dressings, injections and post-operative checks at home. Families describe her as punctual, gentle and thorough.' },
@@ -96,7 +96,7 @@ export const NT = [
 ];
 
 export const REM = [
-  ['✅', 'Insurance remark', 'Signed by Dr. Nour · today', 'var(--accent-soft)'],
+  ['✅', 'Insurance remark', 'Signed by Dr. Neblo · today', 'var(--accent-soft)'],
   ['✅', 'Sick leave paper', 'Signed by Dr. Omar · 2 Apr', 'var(--accent-soft)'],
   ['⏳', 'Referral form', 'Waiting for signature', 'var(--accent-soft)'],
 ];
@@ -155,7 +155,7 @@ export const CARETAKERS = [
 ];
 
 export const CARE_REVIEWS = [
-  { n: 'Omar Said', rel: 'Son of Mona', r: 5, d: '2 days ago', t: 'Amina arrived early, explained everything and stayed the full four hours. Mona felt safe and comfortable.' },
+  { n: 'Omar Said', rel: 'Son of Ashraqat', r: 5, d: '2 days ago', t: 'Amina arrived early, explained everything and stayed the full four hours. Ashraqat felt safe and comfortable.' },
   { n: 'Layla Hassan', rel: 'Patient', r: 5, d: '6 days ago', t: 'Kind, patient and very professional. The same caretaker came twice, which made a real difference.' },
   { n: 'Hoda Mahmoud', rel: 'Patient', r: 4, d: '2 weeks ago', t: 'Very good care. We asked for the same caretaker next time and the team arranged it.' },
 ];
@@ -182,7 +182,7 @@ export const EQUIP_SELLERS = [
 export const SAF = { ai: 1, age: 65, idle: 15, ws: [1, 1, 1, 1, 1], qa: [1, 1, 0], pd: [1, 1, 1, 1] };
 
 export const TQ = [
-  ['Who needs care?', ['Mona, 72', 'Someone else']],
+  ['Who needs care?', ['Ashraqat, 72', 'Someone else']],
   ['What is happening?', ['Chest pain or trouble breathing', 'Fainting or heavy bleeding', 'Wound, injection or dressing', 'Fever, cough or pain', 'Mild cold or a question']],
   ['How long has it lasted?', ['Since this morning', 'A few days', 'More than a week']],
   ['Any long-term condition?', ['Diabetes', 'Heart or blood pressure', 'None']],
@@ -208,22 +208,23 @@ export const D_RX_SEED = [
 ];
 export const MSG = [
   ['p', 'Fever since this morning and the wound looks red.'],
-  ['d', 'Thanks Mona. I saw your triage answers. Any pain when you walk?'],
+  ['d', 'Thanks Ashraqat. I saw your triage answers. Any pain when you walk?'],
   ['p', 'A little, around the stitches.'],
   ['d', 'Okay. Here is your summary 👇'],
 ];
-export const TIPS = ["Hi! I'm Pilly 💊", 'Drink water, Mona 💧', 'Nurse Hana arrives at 5!', 'Tap “I don’t feel well” 💗'];
+export const TIPS = ["Hi! I'm Pilly 💊", 'Drink water, Ashraqat 💧', 'Nurse Hana arrives at 5!', 'Tap “I don’t feel well” 💗'];
 
 export const EV_SEED = [
   ['🧪', 'Blood test result ready · Care Lab', '9:30 am', 'Lab', 1],
   ['💊', 'Prescription issued · 3 items', '9:10 am', 'Doctor', 1],
-  ['👩‍⚕️', 'Dr. Nour reviewed your case', '8:55 am', 'Doctor', 1],
+  ['👩‍⚕️', 'Dr. Neblo reviewed your case', '8:55 am', 'Doctor', 1],
   ['🧭', 'Triage: caretaker visit suggested', '8:40 am', 'AI', 1],
   ['✅', 'Caretaker visit completed · Hoda M.', '2:10 pm', 'Care team', 0],
   ['🛡️', 'Admin verified Care Lab', 'Yesterday', 'Admin', 0],
 ];
 
 export const CS_SEED = [
+  ['Ashraqat', 72, 'Wound care · blood pressure', 1, 2, MP, 1],
   ['Hoda Mahmoud', 78, 'Heart condition', 1, 0, mk('q1', '#FFD9C7', '#C98F6B', '#C9C4D9', 'hijab', 'var(--accent)')],
   ['Ibrahim Fawzy', 81, 'Diabetes', 1, 1, mk('q2', '#DCD3FF', '#E3B08C', '#C9C4D9', 'short', '#00A88F')],
   ['Sara Ali', 34, 'Fever 2 days', 0, 2, mk('q3', '#FFE9A8', '#E8B18B', '#3A2A2A', 'bun', '#FF6A3D')],
@@ -234,18 +235,19 @@ export const CS_SEED = [
 ];
 
 export const VIS_SEED = [
-  { n: 'Hoda Mahmoud', a: 78, s: 'Wound dressing', t: '3:00 pm', ad: 'Dokki', st: 3, o: CS_SEED[0][5] },
-  { n: 'Ibrahim Fawzy', a: 81, s: 'Insulin injection', t: '4:00 pm', ad: 'Agouza', st: 1, o: CS_SEED[1][5] },
-  { n: 'Sara Ali', a: 34, s: 'Blood pressure check', t: '5:30 pm', ad: 'Giza', st: 0, o: CS_SEED[2][5] },
+  { n: 'Hoda Mahmoud', a: 78, s: 'Wound dressing', t: '3:00 pm', ad: 'Dokki', st: 3, o: CS_SEED[1][5] },
+  { n: 'Ashraqat', a: 72, s: 'Caretaker · elderly sitting', t: '9 am – 3 pm', ad: 'Giza (home)', st: 2, me: 1, ct: 1, same: 1, o: CARETAKERS[0].o },
+  { n: 'Ibrahim Fawzy', a: 81, s: 'Insulin injection', t: '4:00 pm', ad: 'Agouza', st: 1, o: CS_SEED[2][5] },
+  { n: 'Sara Ali', a: 34, s: 'Blood pressure check', t: '5:30 pm', ad: 'Giza', st: 0, o: CS_SEED[3][5] },
 ];
 
 export const PT_SEED = [
-  { n: 'Mona Said', a: 72, c: 'Wound care · blood pressure', al: 'None known', m: [['Amlodipine 5 mg', '8 am'], ['Paracetamol 1 g', '2 pm']], v: [37.6, 38.0, 38.4, 38.1, 37.8], g: [119, 121, 126, 124, 118], o: MP },
-  { n: 'Hoda Mahmoud', a: 78, c: 'Heart condition', al: 'Penicillin', m: [['Bisoprolol 5 mg', '8 am'], ['Aspirin 75 mg', '9 pm']], v: [36.8, 36.9, 37.0, 36.8, 36.9], g: [110, 115, 112, 118, 114], o: CS_SEED[0][5] },
-  { n: 'Ibrahim Fawzy', a: 81, c: 'Diabetes', al: 'None known', m: [['Insulin', '7 am'], ['Metformin 500 mg', '8 pm']], v: [36.9, 37.1, 36.8, 37.0, 36.9], g: [180, 165, 150, 142, 138], o: CS_SEED[1][5] },
-  { n: 'Sara Ali', a: 34, c: 'Fever 2 days', al: 'None known', m: [['Paracetamol 1 g', '8 am']], v: [38.6, 38.9, 38.2, 37.9, 37.5], g: [95, 92, 98, 94, 96], o: CS_SEED[2][5] },
-  { n: 'Karim Adel', a: 27, c: 'Mild cough', al: 'Dust', m: [['Cough syrup', '9 pm']], v: [36.7, 36.8, 36.9, 36.7, 36.8], g: [90, 92, 91, 93, 90], o: CS_SEED[3][5] },
-  { n: 'Mariam Tarek', a: 66, c: 'Blood pressure', al: 'None known', m: [['Amlodipine 5 mg', '8 am']], v: [36.8, 36.9, 36.8, 37.0, 36.9], g: [104, 108, 110, 106, 109], o: CS_SEED[4][5] },
+  { n: 'Ashraqat', a: 72, c: 'Wound care · blood pressure', al: 'None known', m: [['Amlodipine 5 mg', '8 am'], ['Paracetamol 1 g', '2 pm']], v: [37.6, 38.0, 38.4, 38.1, 37.8], g: [119, 121, 126, 124, 118], o: MP },
+  { n: 'Hoda Mahmoud', a: 78, c: 'Heart condition', al: 'Penicillin', m: [['Bisoprolol 5 mg', '8 am'], ['Aspirin 75 mg', '9 pm']], v: [36.8, 36.9, 37.0, 36.8, 36.9], g: [110, 115, 112, 118, 114], o: CS_SEED[1][5] },
+  { n: 'Ibrahim Fawzy', a: 81, c: 'Diabetes', al: 'None known', m: [['Insulin', '7 am'], ['Metformin 500 mg', '8 pm']], v: [36.9, 37.1, 36.8, 37.0, 36.9], g: [180, 165, 150, 142, 138], o: CS_SEED[2][5] },
+  { n: 'Sara Ali', a: 34, c: 'Fever 2 days', al: 'None known', m: [['Paracetamol 1 g', '8 am']], v: [38.6, 38.9, 38.2, 37.9, 37.5], g: [95, 92, 98, 94, 96], o: CS_SEED[3][5] },
+  { n: 'Karim Adel', a: 27, c: 'Mild cough', al: 'Dust', m: [['Cough syrup', '9 pm']], v: [36.7, 36.8, 36.9, 36.7, 36.8], g: [90, 92, 91, 93, 90], o: CS_SEED[4][5] },
+  { n: 'Mariam Tarek', a: 66, c: 'Blood pressure', al: 'None known', m: [['Amlodipine 5 mg', '8 am']], v: [36.8, 36.9, 36.8, 37.0, 36.9], g: [104, 108, 110, 106, 109], o: CS_SEED[5][5] },
 ];
 
 export const REQ_SEED = [
@@ -256,6 +258,7 @@ export const REQ_SEED = [
 ];
 
 export const APP_SEED = [
+  { t: '6:30 pm', n: 'Ashraqat (you)', k: 'Online', d: 'Sat', st: 0, me: 1 },
   { t: '6:30 pm', n: 'Layla S.', k: 'Online', st: 0 },
   { t: '7:15 pm', n: 'Youssef A.', k: 'Online', st: 0 },
   { t: '8:00 pm', n: 'Fatma Osman', k: 'Online', st: 0 },
@@ -263,7 +266,7 @@ export const APP_SEED = [
 
 export const RESU_SEED = [
   { pt: 'Layla S.', test: 'HbA1c', rows: [['HbA1c', 8.1, 4, 5.7, '%']], st: 0 },
-  { pt: 'Mona Said (you)', test: 'CBC', rows: TR.CBC, st: 0, me: 1 },
+  { pt: 'Ashraqat (you)', test: 'CBC', rows: TR.CBC, st: 0, me: 1 },
   { pt: 'Hoda Mahmoud', test: 'Lipid profile', rows: [['LDL', 162, 0, 130, 'mg/dL'], ['HDL', 48, 40, 100, 'mg/dL']], st: 0 },
   { pt: 'Youssef A.', test: 'CBC', rows: [['Hemoglobin', 14.2, 12, 16, 'g/dL'], ['WBC', 6.8, 4, 11, 'k/µL']], st: 1 },
 ];
@@ -275,6 +278,9 @@ export const PAP_SEED = [
 ];
 
 export const ORD_SEED = [
+  { id: '#2046', ic: '💊', pt: 'Ashraqat (you)', vendor: 'Nile Pharmacy', price: 125, st: 3, me: 1 },
+  { id: '#2047', ic: '🧪', pt: 'Ashraqat (you)', vendor: 'Care Lab', price: 90, st: 1, me: 1 },
+  { id: '#2048', ic: '🦽', pt: 'Ashraqat (you)', vendor: 'MediRent', price: 150, st: 3, me: 1 },
   { id: '#2041', ic: '💊', pt: 'Sara Ali', vendor: 'Nile Pharmacy', price: 165, st: 1 },
   { id: '#2042', ic: '🧪', pt: 'Hoda Mahmoud', vendor: 'Care Lab', price: 200, st: 2 },
   { id: '#2043', ic: '🦽', pt: 'Fatma Osman', vendor: 'MediRent', price: 600, st: 0 },
@@ -283,11 +289,11 @@ export const ORD_SEED = [
 ];
 
 export const USR_SEED = [
-  { name: 'Mona Said', role: 'Patient', active: 1 },
+  { name: 'Ashraqat', role: 'Patient', active: 1 },
   { name: 'Hoda Mahmoud', role: 'Patient', active: 1 },
   { name: 'Nurse Hana', role: 'Nurse', active: 1 },
   { name: 'Nurse Karim', role: 'Nurse', active: 1 },
-  { name: 'Dr. Nour Adel', role: 'Doctor', active: 1 },
+  { name: 'Dr. Neblo', role: 'Doctor', active: 1 },
   { name: 'Dr. Omar Samy', role: 'Doctor', active: 1 },
   { name: 'Nile Pharmacy', role: 'Vendor', active: 1 },
   { name: 'Care Lab', role: 'Vendor', active: 1 },
@@ -298,7 +304,7 @@ export const USR_SEED = [
 
 export const PAYO_SEED = [
   { name: 'Nurse Hana', amount: 1640, paid: 0 },
-  { name: 'Dr. Nour Adel', amount: 3250, paid: 0 },
+  { name: 'Dr. Neblo', amount: 3250, paid: 0 },
   { name: 'Care Lab', amount: 4120, paid: 0 },
   { name: 'Nile Pharmacy', amount: 2890, paid: 0 },
 ];
@@ -312,7 +318,7 @@ export const PV_SEED = [
 
 export const VF_SEED = [
   ['Care Lab', 'Lab', '✓ 2 Apr'],
-  ['Dr. Nour Adel', 'Doctor', '✓ 28 Mar'],
+  ['Dr. Neblo', 'Doctor', '✓ 28 Mar'],
   ['Nurse Hana', 'Nurse', '✓ 20 Mar'],
 ];
 
@@ -354,6 +360,90 @@ export const NAVS = {
     ['asaf', 'Safety', 'M12 2l8 4v6c0 5-3.5 8.5-8 10-4.5-1.5-8-5-8-10V6z'],
   ],
 };
+
+/* ---------- Patient guided demo ---------- */
+export const TOUR_STEPS = [
+  {
+    route: 'home',
+    icon: 'home',
+    title: 'Welcome to your care home',
+    text: 'Everything about your care lives on this page and joins one case, HC-1042.',
+    points: [
+      'Call the 24/7 care line from the hero at any time',
+      'See today\'s caretaker, your plan and the live case timeline',
+    ],
+  },
+  {
+    route: 'tri',
+    icon: 'pulse',
+    title: 'Care line and symptom check',
+    text: 'Answer four short questions and the AI care agent checks for warning signs before a clinician decides the next step.',
+    points: [
+      'Tell it who needs care and what is happening',
+      'If a warning sign appears, call 123 immediately',
+    ],
+  },
+  {
+    route: 'care',
+    icon: 'stethoscope',
+    title: 'Talk to a doctor online',
+    text: 'Start a chat or video consultation with a licensed doctor. The summary, prescription and test requests are saved to your record.',
+    points: [
+      'Your next consultation is Sat at 6:30 pm',
+      'Online only · no home visit needed for a consult',
+    ],
+  },
+  {
+    route: 'visits',
+    icon: 'hands',
+    title: 'Book a caretaker at home',
+    text: 'Choose a trained caretaker, pick the hours, and request the same person for every visit if you prefer.',
+    points: [
+      'Caretakers from EGP 120 per hour',
+      'Follow the visit: confirmed, assigned, with you',
+    ],
+  },
+  {
+    route: 'orders',
+    icon: 'bag',
+    title: 'Labs, medicine and equipment',
+    text: 'Order medicine delivery, book a home lab test, rent equipment or request radiology from one place.',
+    points: [
+      'Home lab visits and medical couriers',
+      'Your recent orders and their status are listed here',
+    ],
+  },
+  {
+    route: 'rec',
+    icon: 'folder',
+    title: 'Your health record',
+    text: 'Live vitals, prescriptions, lab results, insurance papers and signed remarks stay together in one record your care team can see.',
+    points: [
+      'Upload insurance papers here',
+      'No need to repeat your story to every provider',
+    ],
+  },
+  {
+    route: 'plans',
+    icon: 'sparkle',
+    title: 'One plan for the whole family',
+    text: 'Solo, Family and Care Plus plans bundle caretaker hours, doctor chats and labs into one monthly bill.',
+    points: [
+      'Your Family plan is active',
+      '12 caretaker hours are left this month',
+    ],
+  },
+  {
+    route: 'home',
+    icon: 'check',
+    title: 'You are all set',
+    text: 'That is the whole demo. Use the sidebar to move around, or start with the symptom check when you need care.',
+    points: [
+      'Press "Demo tour" in the top bar to replay it',
+      'Call 123 for anything urgent, day or night',
+    ],
+  },
+];
 
 export const PTS = [[40, 160], [120, 80], [200, 140], [270, 60], [300, 150]];
 export const SLOTS = ['6:30 pm', '7:15 pm', '8:00 pm', '8:45 pm'];

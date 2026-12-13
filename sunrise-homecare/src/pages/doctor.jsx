@@ -32,8 +32,8 @@ export function DoctorQueue() {
       <DoorPanel
         id="doc-hello"
         className="w-12"
-        ar={isMorning() ? 'صباح الخير يا دكتورة نور' : 'مساء الخير يا دكتورة نور'}
-        hello={`${isMorning() ? 'Good morning' : 'Good evening'}, Dr. Nour.`}
+        ar={isMorning() ? 'صباح الخير يا دكتورة نبلو' : 'مساء الخير يا دكتورة نبلو'}
+        hello={`${isMorning() ? 'Good morning' : 'Good evening'}, Dr. Neblo.`}
         line={line}
       />
 
@@ -156,7 +156,7 @@ export function DoctorPrescribe() {
 
       <Pad mark="℞" tilt={-0.4} className="w-7 rx-pad">
         <header className="rx-top">
-          <b>Dr. Nour Adel</b>
+          <b>Dr. Neblo</b>
           <small>Internal medicine · WANES Clinic, Giza</small>
         </header>
         <label className="rx-for">
@@ -179,7 +179,7 @@ export function DoctorPrescribe() {
           <section><h3 className="rx-h">Papers</h3><Ticks label="Papers" options={['Insurance remark', 'Sick leave 3 days', 'Referral form']} value={DP.r} onToggle={(v) => toggle('r', v)} /></section>
         </div>
         <div className="sh-foot rx-sign">
-          <span className="rx-line"><span className="hand">Nour Adel</span><small>Signature</small></span>
+          <span className="rx-line"><span className="hand">Neblo</span><small>Signature</small></span>
           <button type="button" className="wl-btn" disabled={!count} onClick={sendRx}>
             {count ? `Sign and send ${count} ${count === 1 ? 'item' : 'items'}` : 'Tick something to send'}
           </button>
@@ -407,7 +407,7 @@ export function DoctorPapers() {
         <h2 className="form-title">{p0.ty}</h2>
         <dl className="form-fields">
           <div><dt>Patient</dt><dd>{clean(p0.pt)}</dd></div>
-          <div><dt>Doctor</dt><dd>Dr. Nour Adel</dd></div>
+          <div><dt>Doctor</dt><dd>Dr. Neblo</dd></div>
           <div><dt>Date</dt><dd>{new Date().toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' })}</dd></div>
         </dl>
         <span className="form-lines" aria-hidden="true">{Array.from({ length: 5 }, (_, i) => <i key={i} />)}</span>
@@ -445,7 +445,7 @@ export function DoctorInsights() {
       </Paper>
       <ul className="w-12 thanks" aria-label="What patients say">
         {[
-          ['Quick and clear.', 'Dr. Nour explained my medicine well.', 'Sara A.'],
+          ['Quick and clear.', 'Dr. Neblo explained my medicine well.', 'Sara A.'],
           ['Very kind.', 'Booked a follow-up in one tap.', 'Tamer N.'],
         ].map((r, i) => (
           <li key={r[0]}>

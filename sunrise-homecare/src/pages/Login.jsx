@@ -19,7 +19,7 @@ const clamp1 = (n) => Math.max(-1, Math.min(1, n));
 const progressOf = (email, password) =>
   Math.min(email.trim().length / 14, 1) * 50 + Math.min(password.length / 4, 1) * 50;
 
-/* "Mona Said" -> "Mona", "Dr. Nour Adel" -> "Dr. Nour", unknown -> local part of the email. */
+/* "Ashraqat" -> "Ashraqat", "Dr. Neblo Adel" -> "Dr. Neblo", unknown -> local part of the email. */
 function shortName(email) {
   const demo = DEMO_ACCOUNTS.find((a) => a.email === email);
   if (demo) {
@@ -162,7 +162,7 @@ export default function Login() {
 
     const finish = () => {
       if (!/^\S+@\S+\.\S+$/.test(addr)) {
-        fail('email', 'Enter a full email address, for example dr.nour@wanes.health.');
+        fail('email', 'Enter a full email address, for example dr.neblo@wanes.health.');
         return;
       }
       if (password.length < 4) {

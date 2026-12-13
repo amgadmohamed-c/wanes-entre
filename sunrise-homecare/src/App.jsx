@@ -7,6 +7,7 @@ import AccountBar from './components/AccountBar';
 import Sheet from './components/Sheet';
 import Toast from './components/Toast';
 import { FridgeWallpaper } from './components/fridge';
+import Tour from './components/Tour';
 import {
   PatientHome, PatientTriage, PatientCare, PatientVisits, PatientOrders, PatientRecords, PatientPlans,
 } from './pages/patient';
@@ -76,6 +77,7 @@ export default function App() {
       </div>
       <Sheet />
       <Toast />
+      <Tour />
     </>
   );
 }

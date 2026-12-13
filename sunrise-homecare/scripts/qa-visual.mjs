@@ -24,7 +24,7 @@ const shot = async (name) => {
   await page.screenshot({ path: `shots/${name}.png`, fullPage: true });
 };
 
-await login('mona@wanes.health');
+await login('ashraqat@wanes.health');
 await nav('Care line');
 await shot('qa-careline');
 await nav('Homecare');

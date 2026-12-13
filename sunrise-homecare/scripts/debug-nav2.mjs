@@ -4,7 +4,7 @@ const p = await b.newPage({ viewport: { width: 390, height: 844 } });
 await p.goto("http://localhost:5173/", { waitUntil: "networkidle" });
 await p.evaluate(() => localStorage.clear());
 await p.reload({ waitUntil: "networkidle" });
-await p.fill("#email", "mona@sunrise.clinic");
+await p.fill("#email", "ashraqat@sunrise.clinic");
 await p.fill("#password", "1234");
 await p.click("button[type=submit]");
 await p.waitForTimeout(600);

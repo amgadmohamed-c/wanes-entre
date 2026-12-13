@@ -101,7 +101,7 @@ export function NurseNotes() {
     'Hoda Mahmoud': 'Heart condition',
     'Ibrahim Fawzy': 'Diabetes',
     'Sara Ali': 'None noted',
-    'Mona Said': 'Wound care, blood pressure',
+    'Ashraqat': 'Wound care, blood pressure',
   }[v.n] || 'None noted';
   const CK = ['Wash hands and verify patient', 'Check vitals', 'Dress wound or give injection', 'Explain next steps to family', 'Sign out of visit'];
   const lastNote = v.me ? db.NT[0]?.[1] : 'Wound clean, patient comfortable';
@@ -237,7 +237,7 @@ export function PatientChart({ role = 'nurse' }) {
   const [sel, setSel] = useState(0);
   const list = db.PT.filter((p) => p.n.toLowerCase().includes(q.toLowerCase()));
   const p = db.PT[sel] || db.PT[0];
-  const cn = p.n === 'Mona Said' ? 'Mona Said (you)' : p.n;
+  const cn = p.n === 'Ashraqat' ? 'Ashraqat (you)' : p.n;
 
   return (
     <>
@@ -310,7 +310,7 @@ export function PatientChart({ role = 'nurse' }) {
           </>
         ) : (
           <>
-            {p.n === 'Mona Said' && (
+            {p.n === 'Ashraqat' && (
               <>
                 <h3 className="rx-h">Latest nurse notes</h3>
                 <ul className="ruled">{db.NT.slice(0, 2).map((n, i) => <li key={i}><span>{n[0]}</span><b>{n[1]}</b></li>)}</ul>

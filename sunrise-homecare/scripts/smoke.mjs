@@ -50,7 +50,7 @@ await shot('01-login');
 log('login card present:', await page.locator('.auth-form').count());
 
 /* invalid password error */
-await page.fill('#email', 'mona@wanes.health');
+await page.fill('#email', 'ashraqat@wanes.health');
 await page.fill('#password', '12');
 await page.click('button[type=submit]');
 await page.waitForTimeout(200);
@@ -58,14 +58,14 @@ log('validation error:', await page.locator('.auth-error').textContent().catch((
 await page.fill('#password', '1234');
 
 /* ---------- patient ---------- */
-await login('mona@wanes.health', 'patient');
+await login('ashraqat@wanes.health', 'patient');
 await shot('02-patient-home');
 
 // triage emergency branch
 await nav('Care line');
 await page.getByRole('button', { name: /Start the symptom check|Start symptom check/ }).click();
 await page.waitForTimeout(250);
-await page.locator('.pane .op').first().click(); // Mona, 72
+await page.locator('.pane .op').first().click(); // Ashraqat, 72
 await page.waitForTimeout(250);
 await page.locator('.pane .op').first().click(); // chest pain -> emergency
 await page.waitForTimeout(300);
@@ -129,7 +129,7 @@ await nav('Labs & shop');
 await page.getByRole('button', { name: /Order delivery/ }).click().catch(() => {});
 await page.waitForTimeout(400);
 await page.locator('.order-pick', { hasText: 'Radiology' }).click();
-await page.getByRole('button', { name: /Ask Dr. Nour/ }).click().catch(() => {});
+await page.getByRole('button', { name: /Ask Dr. Neblo/ }).click().catch(() => {});
 await page.getByRole('button', { name: /Book home X-ray/ }).click().catch(() => {});
 await page.waitForTimeout(400);
 await page.locator('.pane .x').click().catch(() => {});
@@ -137,7 +137,7 @@ await shot('08-patient-orders-actions');
 
 /* ---------- doctor ---------- */
 await signOut();
-await login('dr.nour@wanes.health', 'doctor');
+await login('dr.neblo@wanes.health', 'doctor');
 await shot('09-doctor-queue');
 await page.locator('.qr .ob', { hasText: 'Accept' }).first().click();
 await page.waitForTimeout(400);
