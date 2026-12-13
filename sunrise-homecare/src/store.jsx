@@ -2,7 +2,7 @@ import React, { createContext, useCallback, useContext, useEffect, useState } fr
 import {
   APP_SEED, CS_SEED, D_RX_SEED, EV_SEED, MP, NT, ORD_SEED, OUT, P, PAP_SEED, PAYO_SEED,
   PLP, PRC, PV_SEED, REQ_SEED, RESU_SEED, SAF, SUBS, TR, TP, USR_SEED, VF_SEED, VIS_SEED,
-  PT_SEED, DS_SEEN, DRG, mk, CARETAKERS,
+  PT_SEED, DS_SEEN, DRG, mk, CARETAKERS, TOUR_STEPS,
 } from './data';
 import { ROLE_META, detectRole, loadSession, saveSession } from './auth';
 
@@ -67,6 +67,7 @@ export function AppProvider({ children }) {
   const [page, setPage] = useState(() => (user ? ROLE_META[user.role].nav : null));
   const [db, setDb] = useState(seed);
   const [sheet, setSheet] = useState(null);
+  const [tour, setTour] = useState(null);
   const [toastState, setToastState] = useState(null);
 
   useEffect(() => {
@@ -86,6 +87,16 @@ export function AppProvider({ children }) {
     if (typeof window !== 'undefined') window.scrollTo({ top: 0, behavior: 'smooth' });
   }, []);
 
+  /* ---------- guided patient demo ---------- */
+  const startTour = useCallback(() => setTour(0), []);
+  const tourNext = useCallback(() => {
+    setTour((t) => (t == null ? null : Math.min(t + 1, TOUR_STEPS.length - 1)));
+  }, []);
+  const tourPrev = useCallback(() => {
+    setTour((t) => (t == null ? null : Math.max(t - 1, 0)));
+  }, []);
+  const tourClose = useCallback(() => setTour(null), []);
+
   const emit = useCallback((ic, tx, who, mine = 1) => {
     setDb((d) => ({ ...d, EV: [ev(ic, tx, who, mine), ...d.EV] }));
   }, []);
@@ -96,6 +107,7 @@ export function AppProvider({ children }) {
     saveSession(u);
     setUser(u);
     setPage(ROLE_META[role].nav);
+    setTour(role === 'patient' ? 0 : null);
   }, []);
 
   const signOut = useCallback(() => {
@@ -103,6 +115,7 @@ export function AppProvider({ children }) {
     setUser(null);
     setPage(null);
     setSheet(null);
+    setTour(null);
   }, []);
 
   /* ---------- shared sheets ---------- */
@@ -633,7 +646,8 @@ export function AppProvider({ children }) {
 
   const value = {
     user, page, go, db, setDb, sheet, setSheet, toastState, toast, emit,
-    signIn, signOut, openSos, openBook, openTri, triPick, confirmBooking,
+    signIn, signOut, tour, startTour, tourNext, tourPrev, tourClose,
+    openSos, openBook, openTri, triPick, confirmBooking,
     setForm, bookHomeVisit, bookCaretaker, bookClinic, orderMedicine, bookLab, orderEquipment,
     askRadiology, bookRadiology, uploadInsurance,
     advanceVisit, toggleCheck, setNs, saveVitals, escalate, acceptRequest, declineRequest,

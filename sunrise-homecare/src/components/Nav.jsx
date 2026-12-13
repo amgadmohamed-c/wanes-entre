@@ -1,5 +1,5 @@
 import React, { useEffect, useRef } from 'react';
-import { NAVS } from '../data';
+import { NAVS, TOUR_STEPS } from '../data';
 import { useApp } from '../store';
 import { Icon, Wordmark } from './art';
 
@@ -33,9 +33,10 @@ const GROUPS = {
 };
 
 export default function Nav() {
-  const { user, page, go, openSos } = useApp();
+  const { user, page, go, openSos, tour } = useApp();
   const scrollRef = useRef(null);
   const items = NAVS[user.role] || NAVS.patient;
+  const tourKey = tour != null ? TOUR_STEPS[tour]?.route : null;
   const byKey = Object.fromEntries(items.map((item) => [item[0], item]));
   const groups = (GROUPS[user.role] || GROUPS.patient)
     .map(([label, keys]) => [label, keys.map((k) => byKey[k]).filter(Boolean)])
@@ -65,7 +66,7 @@ export default function Nav() {
               <button
                 key={key}
                 type="button"
-                className={`nb ${isOn(key, index) ? 'on' : ''}`}
+                className={`nb ${isOn(key, index) ? 'on' : ''} ${tourKey === key ? 'tour-focus' : ''}`}
                 aria-current={page === key ? 'page' : undefined}
                 onClick={() => go(key)}
               >

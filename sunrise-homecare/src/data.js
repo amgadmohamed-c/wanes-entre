@@ -354,6 +354,90 @@ export const NAVS = {
   ],
 };
 
+/* ---------- Patient guided demo ---------- */
+export const TOUR_STEPS = [
+  {
+    route: 'home',
+    icon: 'home',
+    title: 'Welcome to your care home',
+    text: 'Everything about your care lives on this page and joins one case, HC-1042.',
+    points: [
+      'Call the 24/7 care line from the hero at any time',
+      'See today\'s caretaker, your plan and the live case timeline',
+    ],
+  },
+  {
+    route: 'tri',
+    icon: 'pulse',
+    title: 'Care line and symptom check',
+    text: 'Answer four short questions and the AI care agent checks for warning signs before a clinician decides the next step.',
+    points: [
+      'Tell it who needs care and what is happening',
+      'If a warning sign appears, call 123 immediately',
+    ],
+  },
+  {
+    route: 'care',
+    icon: 'stethoscope',
+    title: 'Talk to a doctor online',
+    text: 'Start a chat or video consultation with a licensed doctor. The summary, prescription and test requests are saved to your record.',
+    points: [
+      'Your next consultation is Sat at 6:30 pm',
+      'Online only · no home visit needed for a consult',
+    ],
+  },
+  {
+    route: 'visits',
+    icon: 'hands',
+    title: 'Book a caretaker at home',
+    text: 'Choose a trained caretaker, pick the hours, and request the same person for every visit if you prefer.',
+    points: [
+      'Caretakers from EGP 120 per hour',
+      'Follow the visit: confirmed, assigned, with you',
+    ],
+  },
+  {
+    route: 'orders',
+    icon: 'bag',
+    title: 'Labs, medicine and equipment',
+    text: 'Order medicine delivery, book a home lab test, rent equipment or request radiology from one place.',
+    points: [
+      'Home lab visits and medical couriers',
+      'Your recent orders and their status are listed here',
+    ],
+  },
+  {
+    route: 'rec',
+    icon: 'folder',
+    title: 'Your health record',
+    text: 'Live vitals, prescriptions, lab results, insurance papers and signed remarks stay together in one record your care team can see.',
+    points: [
+      'Upload insurance papers here',
+      'No need to repeat your story to every provider',
+    ],
+  },
+  {
+    route: 'plans',
+    icon: 'sparkle',
+    title: 'One plan for the whole family',
+    text: 'Solo, Family and Care Plus plans bundle caretaker hours, doctor chats and labs into one monthly bill.',
+    points: [
+      'Your Family plan is active',
+      '12 caretaker hours are left this month',
+    ],
+  },
+  {
+    route: 'home',
+    icon: 'check',
+    title: 'You are all set',
+    text: 'That is the whole demo. Use the sidebar to move around, or start with the symptom check when you need care.',
+    points: [
+      'Press "Demo tour" in the top bar to replay it',
+      'Call 123 for anything urgent, day or night',
+    ],
+  },
+];
+
 export const PTS = [[40, 160], [120, 80], [200, 140], [270, 60], [300, 150]];
 export const SLOTS = ['6:30 pm', '7:15 pm', '8:00 pm', '8:45 pm'];
 export const WEEK = ['Sat', 'Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri'];

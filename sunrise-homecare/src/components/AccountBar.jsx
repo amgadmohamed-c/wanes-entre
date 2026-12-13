@@ -17,7 +17,7 @@ const NOTIF_ROUTE = {
 };
 
 export default function AccountBar() {
-  const { user, page, go, db, signOut, openBook, setSheet, toast } = useApp();
+  const { user, page, go, db, signOut, openBook, setSheet, toast, startTour } = useApp();
   const [searchOpen, setSearchOpen] = useState(false);
   const [q, setQ] = useState('');
   const [notifOpen, setNotifOpen] = useState(false);
@@ -116,6 +116,13 @@ export default function AccountBar() {
       </div>
 
       <div className="tb-actions">
+        {user.role === 'patient' && (
+          <button type="button" className="tb-tour" onClick={startTour} title="Replay the guided demo">
+            <Icon name="play" size={14} />
+            <span>Demo tour</span>
+          </button>
+        )}
+
         <button type="button" className="tb-search" onClick={() => setSearchOpen(true)} aria-label="Search Wanes">
           <Icon name="search" size={18} />
           <span className="tb-search-text">Search services, people, equipment…</span>

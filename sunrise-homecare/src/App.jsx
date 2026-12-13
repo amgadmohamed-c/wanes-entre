@@ -6,6 +6,7 @@ import Nav from './components/Nav';
 import AccountBar from './components/AccountBar';
 import Sheet from './components/Sheet';
 import Toast from './components/Toast';
+import Tour from './components/Tour';
 import { Blobs } from './components/art';
 import {
   PatientHome, PatientTriage, PatientCare, PatientVisits, PatientOrders, PatientRecords, PatientPlans,
@@ -76,6 +77,7 @@ export default function App() {
       </div>
       <Sheet />
       <Toast />
+      <Tour />
     </>
   );
 }
